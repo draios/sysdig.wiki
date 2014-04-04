@@ -4,6 +4,9 @@ www.sysdig.org
 Sysdig is proudly supported by Draios, Inc.  
 www.draios.com  
 
+For support using sysdig, please contact the official mailing list:
+https://groups.google.com/forum/#!forum/sysdig
+
 ####Overview
 * [About Sysdig](Sysdig Overview) - Why we built it, and what it can do.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
