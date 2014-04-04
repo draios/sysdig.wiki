@@ -400,9 +400,9 @@ Please just remember that the list changes with every new release, so make sure 
 Did you take some time to experiment with filtering and filter fields? Good, because now we’re going to learn how to use the same fields to customize what sysdig prints to the screen. Another really nice benefit of the type system sysdig uses to encode fields is that they can all be used to customize the program output. Output customization happens with the –p command line flag, and works somewhat similarly to the C printf syntax. Here’s an example:
 
 >$ sysdig -p"user:%user.name dir:%evt.arg.path" evt.type=chdir  
-user:ubuntu dir:/root
-user:ubuntu dir:/root/tmp
-user:ubuntu dir:/root/Download
+user:ubuntu dir:/root  
+user:ubuntu dir:/root/tmp  
+user:ubuntu dir:/root/Download  
 
 This one-liner filters on the chdir system calls (the ones that get called every time a user does a cd), and prints the user name and the directory where the user is going. Essentially, it lets you follow a user as she moves in the file system.
 
