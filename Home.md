@@ -1,11 +1,11 @@
 Welcome to **sysdig** - an open source system-level exploration and troubleshooting tool! Here you can find information about the tool and its APIs. If this is your first time hearing about sysdig, we recommend you start with the website:  
 www.sysdig.org
 
+For support using sysdig, please contact the official mailing list:  
+https://groups.google.com/forum/#!forum/sysdig  
+
 Sysdig is proudly supported by Draios, Inc.  
 www.draios.com  
-
-For support using sysdig, please contact the official mailing list:
-https://groups.google.com/forum/#!forum/sysdig
 
 ####Overview
 * [About Sysdig](Sysdig Overview) - Why we built it, and what it can do.
