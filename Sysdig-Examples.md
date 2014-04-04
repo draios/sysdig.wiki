@@ -29,6 +29,9 @@ as ASCII:
 > in terms of total bytes  
 > sysdig -c fdbytes_by fd.cip
 
+* See queries made via apache to an external MySQL server happening in real time
+> sysdig -A -c echo_fds fd.sip=192.168.30.5 and proc.name=apache2 and evt.buffer contains SELECT
+
 ####Disk I/O
 * See the top processes in terms of disk bandwidth usage
 > sysdig -c topprocs_file
