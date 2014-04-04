@@ -8,10 +8,12 @@ The following distributions are supported:
 
 * Debian, from 6.0
 * Ubuntu, from 10.04
-* CentOS, from 6.3
-* RHEL, from 6.3
+* CentOS, from 6
+* RHEL, from 6
 * Fedora, from 13
 * Amazon Linux, any version available from the AWS Marketplace 
+* Oracle Linux, from 6
+* Linux Mint, from 9
 
 ## Automatic Installation  
 To install sysdig automatically in one step, simply run the following command. This is the recommended installation method.
