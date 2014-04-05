@@ -449,11 +449,11 @@ shows user, command name and arguments for every program launched by a real user
 
 shows the directories that interactive users visit
 
->$ sysdig -p"user:%user.name process:%proc.name file:%fd.name" "evt.type=write and fd.name contains /etc/”
+>$ sysdig -p"user:%user.name process:%proc.name file:%fd.name" "evt.type=write and fd.name contains /etc/"
 
 prints user, process, and file name for all the accesses to the /etc directory.
 
->$ sysdig -p"%fd.name" “proc.name=apache and evt.type=accept"
+>$ sysdig -p"%fd.name" "proc.name=apache and evt.type=accept"
 
 lists TCP/IP endpoint information for all the connections received by apache.
 I can go on and on, but, well, you get the idea. :-)
