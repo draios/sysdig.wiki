@@ -20,7 +20,7 @@ make
 make install
 ```
 
-This will just install sysdig, the compiled kernel module will stay in `build/driver/sysdig-probe.ko` (which can be manually loaded with `insmod`).
+This will just install sysdig and chisels, the compiled kernel module (needed for live capture) will stay in `build/driver/sysdig-probe.ko` (which can be manually loaded with `insmod`).
 If you want to install the driver in the current kernel modules directory, then use (as root):
 
 ```
