@@ -46,7 +46,7 @@ as ASCII:
 > sysdig -c topfiles_bytes proc.name=httpd
 
 ####Processes and CPU usage
-* See the top processes in terms of disk bandwidth usage
+* See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
 
 * See the top processes for CPU 0
