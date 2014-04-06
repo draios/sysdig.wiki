@@ -27,7 +27,7 @@ If you want to install the driver in the current kernel modules directory, then 
 make install_driver
 ```
 
-To manually specify the installation directory, use the CMAKE_INSTALL_PREFIX variable:
+To manually specify the installation target directory, use:
 
 ```
 cmake -DCMAKE_INSTALL_PREFIX=/my/prefix ..
