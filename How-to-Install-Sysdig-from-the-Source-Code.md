@@ -33,7 +33,7 @@ To manually specify the installation directory, use the CMAKE_INSTALL_PREFIX var
 cmake -DCMAKE_INSTALL_PREFIX=/my/prefix ..
 ```
 
-By default the bundled version of LuaJIT will be built an linked statically, ensuring that it will compile fine on every platform without too much effort required from the user. If you prefer to use the system one (that you manually have to install) then you can do:
+By default the bundled version of LuaJIT will be built and linked statically. If you prefer to use the system one, then you can do:
 
 ```
 cmake -DUSE_BUNDLED_LUAJIT=OFF ..
@@ -45,6 +45,17 @@ Or, if LuaJIT is installed in a non-standard path:
 cmake -DUSE_BUNDLED_LUAJIT=OFF -DLUAJIT_PREFIX=/opt/superluajit ..
 ```
 
+By default the bundled version of jsoncpp will be built and linked statically. If you prefer to use the system one, then you can do:
+
+```
+cmake -DUSE_BUNDLED_JSONCPP=OFF ..
+```
+
+Or, if jsoncpp is installed in a non-standard path:
+
+```
+cmake -DUSE_BUNDLED_JSONCPP=OFF -DJSONCPP_PREFIX=/opt/superjson ..
+```
 If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
 
 ```
