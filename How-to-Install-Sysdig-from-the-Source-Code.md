@@ -20,6 +20,13 @@ make
 make install
 ```
 
+This will just install sysdig, the compiled kernel module will stay in `build/driver/sysdig-probe.ko` (which can be manually loaded with `insmod`).
+If you want to install the driver in the current kernel modules directory, then use (as root):
+
+```
+make install_driver
+```
+
 To manually specify the installation directory, use the CMAKE_INSTALL_PREFIX variable:
 
 ```
