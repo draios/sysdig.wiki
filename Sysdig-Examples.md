@@ -45,6 +45,9 @@ as ASCII:
 * Print the top files that apache has been reading from or writing to
 > sysdig -c topfiles_bytes proc.name=httpd
 
+* Basic opensnoop: snoop file opens as they occur
+> sysdig -p "%12user.name %6proc.pid %12proc.name %3fd.num %fd.typechar %fd.name" evt.type=open
+
 ####Processes and CPU usage
 * See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
@@ -77,6 +80,9 @@ as ASCII:
 
 * See the top system calls returning errors
 > sysdig -c topscalls "evt.failed=true"
+
+* snoop failed file opens as they occur
+> sysdig -p "%12user.name %6proc.pid %12proc.name %3fd.num %fd.typechar %fd.name" evt.type=open and evt.failed=true
 
 ####Security
 
