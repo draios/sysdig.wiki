@@ -24,6 +24,13 @@ To install sysdig automatically in one step, simply run the following command. T
 curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sudo bash
 ```
 
+## Automatic Installation with Ansible
+To install Sysdig with Ansible use the following role:
+
+```
+https://galaxy.ansible.com/list#/roles/692
+``` 
+
 ## Manual Installation
  
 **Debian, Ubuntu**
