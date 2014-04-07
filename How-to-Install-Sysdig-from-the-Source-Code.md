@@ -79,5 +79,11 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 mkdir build
 cd build
 cmake -G "Visual Studio 12" ..
-msbuild sysdig.sln
+msbuild sysdig.sln /p:Configuration=Release
 ````
+
+If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
+
+```
+msbuild sysdig.sln /p:Configuration=Release
+```
