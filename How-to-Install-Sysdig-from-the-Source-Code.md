@@ -85,5 +85,5 @@ msbuild sysdig.sln /p:Configuration=Release
 If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
 
 ```
-msbuild sysdig.sln /p:Configuration=Release
+msbuild sysdig.sln /p:Configuration=Debug
 ```
