@@ -27,12 +27,12 @@ And answer the prompts to your liking (I answered 'y' to all of them).
 
 Go to the base sysdig source directory (the directories and files should look [similar to the file listings here](https://github.com/draios/sysdig)) and make a build directory:
 
-    $ mkdir build 
-    $ cd build
+    ~/sysdig:$ mkdir build 
+    ~/sysdig/build:$ cd build
 
-Modify your path prior to running the `cmake` command in order to use the newer OpenCSW g++:
+In order to use the newer OpenCSW g++, modify your path on the command line, prior to the `cmake` command, like so:
 
-    $ PATH=/opt/csw/bin:$PATH cmake ..
+    ~/sysdig/build:$ PATH=/opt/csw/bin:$PATH cmake ..
     ...
     -- Check for working CXX compiler: /opt/csw/bin/c++
     -- Check for working CXX compiler: /opt/csw/bin/c++ -- works
@@ -43,13 +43,13 @@ Notice how our output tells us that that Cmake is going to correctly be using th
 ### Build the userspace sysdig
 Now, we cross all of our fingers, put on our lucky pink feather boa, and run make:
 
-    $ make
+    ~/sysdig/build:$ make
 
 You may get a few embarrassing warnings, but it's all going to be ok. I assure you.
 
 ### Smoketest it
 After all is done you should be able to run
 
-    $ ./userspace/sysdig/sysdig -l
+    ~/sysdig/build:$ ./userspace/sysdig/sysdig -l
 
-And have it run.  Yes! we win again!
+And have it run.  Yes! we win again! Feel free to run a `sudo make install` if desired.
