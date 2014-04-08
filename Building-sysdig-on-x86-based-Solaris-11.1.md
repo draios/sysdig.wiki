@@ -1,4 +1,4 @@
-The following instructions are to build the userspace side of sysdig on `SunOS solaris 5.11 (11.1) i86pc`.  We use the GNU build chain (gmake, g++ and friends).  sysdig **does not** have any kernel modules available for SunOS at the time of this writing and the product that will be compiled below is limited to analyzing scap files created on other systems.
+The following instructions are to build the userspace side of sysdig on `SunOS solaris 5.11 (11.1) i86pc`.  We use the GNU build chain (ie., gmake, g++ and friends).  sysdig **does not** have any kernel modules available for SunOS at the time of this writing and the product that will be compiled below is limited to analyzing scap files created on other systems.
 
  * Goal: Userspace sysdig application.
  * Operating System: Intel-based Solaris 5.11.
