@@ -1,4 +1,4 @@
-The following instructions are to build the userspace side of sysdig on `SunOS solaris 5.11 (11.1) i86pc`.  We use the GNU build chain.  sysdig **does not** have any kernel modules available for SunOS at the time of this writing and the product that will be compiled below is limited to analyzing scap files created on other systems.
+The following instructions are to build the userspace side of sysdig on `SunOS solaris 5.11 (11.1) i86pc`.  We use the GNU build chain (gmake, g++ and friends).  sysdig **does not** have any kernel modules available for SunOS at the time of this writing and the product that will be compiled below is limited to analyzing scap files created on other systems.
 
  * Goal: Userspace sysdig application.
  * Operating System: Intel-based Solaris 5.11.
@@ -18,7 +18,7 @@ After following the instructions above, execute
 
     # pkgutil -i gcc4g++
 
-And answer the prompts to your liking (I answered 'y' to all of them)
+And answer the prompts to your liking (I answered 'y' to all of them).
 
 ### Tell Cmake to use OpenCSW's g++
 > Note: If you had already tried to build sysdig prior to reading this and failed, make sure to clean out your build directory with an `rm -fr *` inside the build directory prior to continuing (or create a new build directory if you aren't comfortable issuing that command).  
