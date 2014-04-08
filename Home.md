@@ -1,12 +1,18 @@
 Welcome to **sysdig** - an open source system-level exploration and troubleshooting tool! Here you can find information about the tool and its APIs. If this is your first time hearing about sysdig, we recommend you start with the website:  
 www.sysdig.org
 
-For support using sysdig, please contact the official mailing list:  
-https://groups.google.com/forum/#!forum/sysdig  
+Support / Join the Community
+---
+* For support using sysdig, please see the documentation below or [contact the official mailing list] (https://groups.google.com/forum/#!forum/sysdig).  
+* Follow us on [Twitter] (https://twitter.com/sysdig) for the Chisel of the Week!
+* This is our [blog] (http://draios.com/blog/). There are many like it, but this one is ours.
 
-Sysdig is proudly supported by Draios, Inc.  
-www.draios.com  
+Draios
+---
+Sysdig is proudly supported by [www.draios.com] (www.draios.com).  
 
+Sysdig Documentation Wiki
+---
 ####Overview
 * [About Sysdig](Sysdig Overview) - Why we built it, and what it can do.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
