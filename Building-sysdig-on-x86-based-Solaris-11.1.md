@@ -28,7 +28,7 @@ Go to the base sysdig source directory and make a build directory:
     $ mkdir build 
     $ cd build
 
-Modify your path prior to running the Cmake command, in order to use the newer g++:
+Modify your path prior to running the `cmake` command in order to use the newer OpenCSW g++:
 
     $ PATH=/opt/csw/bin:$PATH cmake ..
     ...
