@@ -21,7 +21,7 @@ After following the instructions above, execute
 And answer the prompts to your liking (I answered 'y' to all of them)
 
 ### Tell Cmake to use OpenCSW's g++
-> Note: If you had already tried to build sysdig prior to reading this and failed, make sure to clean out your build directory with an `rm -fr *` prior to continuing.  
+> Note: If you had already tried to build sysdig prior to reading this and failed, make sure to clean out your build directory with an `rm -fr *` inside the build directory prior to continuing (or create a new build directory if you aren't comfortable issuing that command).  
 
 Go to the base sysdig source directory and make a build directory:
 
