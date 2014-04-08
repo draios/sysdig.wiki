@@ -39,7 +39,7 @@ Modify your path prior to running the `cmake` command in order to use the newer 
 Notice how our output tells us that that Cmake is going to correctly be using the c++ compiler in the `/opt/csw/bin/` path as opposed to the incorrect one in `/usr/bin`.
 
 ### Build the userspace sysdig
-Now, we cross all of our fingers and run make:
+Now, we cross all of our fingers, put on our lucky pink feather boa, and run make:
 
     $ make
 
