@@ -9,7 +9,9 @@ The following instructions are to build the userspace side of sysdig on `SunOS s
 g++ 4.5 which is offered at the time of this authorship through the official solaris repositories (April 7, 2014) does not support some of the C++11 styles in sysdig's userspace code.  Thus, you'll need a newer version of g++ (4.8 is known to work).
 
 #### Add and configure the OpenCSW repository
-g++ 4.8 can be installed through the OpenCSW repository with the `pkgutil` program [through the getting started guide on the OpenCSW site](http://www.opencsw.org/manual/for-administrators/getting-started.html).  As of this writing, g++ 4.8 can be found in the "unstable" branch (how to specify this branch is discussed in the [instructions linked to](http://www.opencsw.org/manual/for-administrators/getting-started.html) above).  Check the current [list of packages](https://www.opencsw.org/get-it/packages/) to see the latest g++ offerings.
+g++ 4.8 can be installed through the OpenCSW repository with the `pkgutil` program. You can use [the getting started guide on the OpenCSW site](http://www.opencsw.org/manual/for-administrators/getting-started.html) to find out how to install and configure the OpenCSW repository.  
+
+As of this writing, g++ 4.8 can be found in the "unstable" branch (how to specify this branch is discussed in the [instructions linked to](http://www.opencsw.org/manual/for-administrators/getting-started.html) above).  Check the current [list of packages](https://www.opencsw.org/get-it/packages/) to see the latest g++ offerings.
 
 #### Install g++ 4.8
 After following the instructions above, execute
