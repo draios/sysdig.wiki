@@ -2,7 +2,7 @@ The following instructions are to build the userspace side of sysdig on `SunOS s
 
  * Goal: Userspace sysdig application.
  * Operating System: Intel-based Solaris 5.11.
- * Duration: 20 minutes ~ 3 hours depending on network and system speed.
+ * Duration: 20 minutes ~ 2 hours depending on network and system speed.
 
 ## Building
 ### Install g++ 4.8 or greater
