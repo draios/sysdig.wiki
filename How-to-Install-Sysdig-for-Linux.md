@@ -80,3 +80,25 @@ yum -y install kernel-devel-$(uname -r)
 ``` 
 yum -y install sysdig
 ``` 
+
+##Use sysdig as non-root##
+
+Sysdig relies on a couple of files only root has access to (e.g. in /proc/), so it has to run as root.
+However, there is a solution that allows non-root users to run sysdig by using `sudo`.
+
+0) Create a group you want to give the right to run sysdig.
+
+```
+groupadd sysdig
+```
+
+1) Add the user(s) which shall be able to run sysdig to that group.
+
+```
+usermod -aG sysdig alice
+usermod -aG sysdig bob
+```
+
+2) Use `visudo` to edit the sudo-config. Add the line `%sysdig ALL= /path/to/sysdig` and save. The path is most likely `/usr/local/bin/sysdig`, but you can make sure by running `which sysdig`.
+
+3) Every member of the group sysdig is now allowed to use the `sudo` command, but only for the sysdig binary.
