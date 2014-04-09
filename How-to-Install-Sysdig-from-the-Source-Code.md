@@ -6,6 +6,9 @@
 * GCC/G++ > 4.4 (Linux) or Clang (for OSX)
 * Linux kernel headers
 * CMake > 2.8
+* For Linux, the following kernel options must be enabled (usually they are, unless a custom built kernel is used):
+ * `CONFIG_TRACEPOINTS`
+ * `CONFIG_HAVE_SYSCALL_TRACEPOINTS`
 
 **Installation Instructions**  
 1. Download the sysdig github repository to your local machine  
