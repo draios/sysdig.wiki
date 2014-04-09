@@ -7,7 +7,7 @@ Chisels talk with sysdig using three separate interfaces:
 
 This page documents each of these interfaces.
 
-## Mondatory Globals
+## Mandatory Globals
 In order to be recognized as a chisel, a Lua script *must* export the following global variables:
 * _description_: a string containing the chisel verbose description
 * _short_description_: a string that explains what the chisel does in a few words, and can be used in a list
