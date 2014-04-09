@@ -24,13 +24,6 @@ To install sysdig automatically in one step, simply run the following command. T
 curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sudo bash
 ```
 
-## Automatic Installation with Ansible
-To install Sysdig with Ansible use the following role:
-
-```
-https://galaxy.ansible.com/list#/roles/692
-``` 
-
 ## Manual Installation
  
 **Debian, Ubuntu**
@@ -81,9 +74,20 @@ yum -y install kernel-devel-$(uname -r)
 yum -y install sysdig
 ``` 
 
+## Installation with Ansible
+To install Sysdig with Ansible use the following role:
+
+```
+https://galaxy.ansible.com/list#/roles/692
+``` 
+
 ##Use sysdig as non-root##
 
-Sysdig relies on a couple of files only root has access to (e.g. in `/proc/`), so it has to run as root.
+Sysdig must be run as root, because:
+ * It needs to scan the full `/proc` file system
+ * It needs to access to `/dev/sysdig*` devices
+ * It needs to automatically load the `sysdig-probe` kernel module in case it's not loaded yet
+
 However, there is a solution that allows non-root users to run sysdig by using `sudo`.
 
 0) Create a group you want to give the right to run sysdig.
