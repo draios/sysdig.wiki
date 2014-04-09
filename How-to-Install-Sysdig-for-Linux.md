@@ -1,4 +1,4 @@
-**NOTE**: Run all commands as root or with sudo  
+**NOTE**: Run all commands as root or with sudo. See bottom of the page for instructions on how to use sysdig as non-root after installation.
 
 ## Requirements
 
