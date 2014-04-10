@@ -34,4 +34,4 @@ Sysdig Documentation Wiki
 * [Chisel API Reference Manual](Sysdig Chisel API Reference Manual)
 
 ####Releases
-The list of sysdig releases can be found [here](https://github.com/draios/sysdig/releases)
+* The list of sysdig releases can be found [here](https://github.com/draios/sysdig/releases)
