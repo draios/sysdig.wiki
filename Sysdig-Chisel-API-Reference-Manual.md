@@ -94,6 +94,11 @@ The returned table has this fields:
 
 _Note_: this call works with file captures as well, because the machine info is stored in the trace files. In that case, the returned machine info is the one of the machine where the capture happened.
 
+**sysdig.get_output_format()**
+
+Return a string with the output format that the user specified on the command line.
+The return value can be "normal" or "json".
+
 **sysdig.islive()**
 
 Return true if the current capture is live, i.e. if the events are coming from a the system and not from a trace file.
