@@ -38,6 +38,12 @@ To manually specify the installation target directory, use:
 cmake -DCMAKE_INSTALL_PREFIX=/my/prefix ..
 ```
 
+By default the `make` target will compile the kernel module as well. If you prefer to not do that (e.g. you're not interested in the live capture feature or you are making a package), then you can do:
+
+```
+cmake -DBUILD_DRIVER=OFF
+```
+
 By default the bundled version of LuaJIT will be built and linked statically. If you prefer to use the system one, then you can do:
 
 ```
