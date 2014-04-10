@@ -9,7 +9,7 @@ Support / Join the Community
 
 Draios
 ---
-Sysdig is proudly supported by [www.draios.com] (www.draios.com).  
+Sysdig is proudly supported by [www.draios.com] (http://draios.com).  
 
 Sysdig Documentation Wiki
 ---
