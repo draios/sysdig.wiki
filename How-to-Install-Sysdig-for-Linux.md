@@ -1,5 +1,11 @@
 **NOTE**: Run all commands as root or with sudo. See bottom of the page for instructions on how to use sysdig as non-root after installation.
 
+## Table of Contents
+* [Automatic Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#automatic-installation)
+* [Manual Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#manual-installation)
+* [Installation with Ansible](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#installation-with-ansible)
+* [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
+
 ## Requirements
 
 ### Distributions
