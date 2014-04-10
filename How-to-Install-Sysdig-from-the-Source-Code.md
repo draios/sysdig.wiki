@@ -30,7 +30,7 @@ If you want to install the driver in the current kernel modules directory, then 
 make install_driver
 ```
 
-** Build options **
+**Build options**
 
 To manually specify the installation target directory, use:
 
