@@ -18,14 +18,14 @@ _sysdig -cl_
 
 ### OSX Installation
 
-**Homebrew**
+#### Homebrew
 
 ```
 brew update
 brew install sysdig
 ```
 
-**MacPorts**
+#### MacPorts
 
 ``
 sudo port install sysdig
