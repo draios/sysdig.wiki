@@ -84,7 +84,7 @@ as ASCII:
 * snoop failed file opens as they occur
 > sysdig -p "%12user.name %6proc.pid %12proc.name %3fd.num %fd.typechar %fd.name" evt.type=open and evt.failed=true
 
-* Print the file I/O calls that have a latency latency greater than 1ms:
+* Print the file I/O calls that have a latency greater than 1ms:
 > sysdig -c fileslower 1
 
 ####Security
