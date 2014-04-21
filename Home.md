@@ -36,3 +36,6 @@ Sysdig Documentation Wiki
 
 ####Releases
 * The list of sysdig releases can be found [here](https://github.com/draios/sysdig/releases)
+
+####Other Resources
+* [Intro to troubleshooting with sysdig (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
