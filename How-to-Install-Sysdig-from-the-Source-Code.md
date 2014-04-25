@@ -56,17 +56,30 @@ Or, if LuaJIT is installed in a non-standard path:
 cmake -DUSE_BUNDLED_LUAJIT=OFF -DLUAJIT_PREFIX=/opt/superluajit ..
 ```
 
-By default the bundled version of jsoncpp will be built and linked statically. If you prefer to use the system one, then you can do:
+By default the bundled version of JsonCpp will be built and linked statically. If you prefer to use the system one, then you can do:
 
 ```
 cmake -DUSE_BUNDLED_JSONCPP=OFF ..
 ```
 
-Or, if jsoncpp is installed in a non-standard path:
+Or, if JsonCpp is installed in a non-standard path:
 
 ```
 cmake -DUSE_BUNDLED_JSONCPP=OFF -DJSONCPP_PREFIX=/opt/superjson ..
 ```
+
+By default the bundled version of zlib will be built and linked statically. If you prefer to use the system one, then you can do:
+
+```
+cmake -DUSE_BUNDLED_ZLIB=OFF ..
+```
+
+Or, if zlib is installed in a non-standard path:
+
+```
+cmake -DUSE_BUNDLED_ZLIB=OFF -DZLIB_PREFIX=/opt/superzlib ..
+```
+
 If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
 
 ```
