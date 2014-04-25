@@ -14,6 +14,7 @@ Like what sysdig is doing? [Draios is hiring] (http://www.draios.com/about+jobs)
   
 Sysdig Documentation Wiki
 ---
+<!-- note: everything above this comment (which must remain so) will not be mirrored on the sysdig.org website's wiki home page -->
 ####Overview
 * [About Sysdig](Sysdig Overview) - Why we built it, and what it can do.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
