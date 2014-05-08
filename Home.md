@@ -35,7 +35,10 @@ Sysdig Documentation Wiki
 * [Chisel API Reference Manual](Sysdig Chisel API Reference Manual)
 
 ####Releases
-* The list of sysdig releases can be found [here](https://github.com/draios/sysdig/releases)
+* [List of sysdig releases](https://github.com/draios/sysdig/releases)
+
+####Integrations
+* [Logstash config to parse sysdig output and ship it to ElasticSearch] (https://gist.github.com/jordansissel/5f260954e95085294096)
 
 ####Other Resources
 * [Intro to troubleshooting with sysdig (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
