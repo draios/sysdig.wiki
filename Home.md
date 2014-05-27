@@ -42,3 +42,5 @@ Sysdig Documentation Wiki
 
 ####Other Resources
 * [Intro to troubleshooting with sysdig (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
+* [Introducción a Sysdig en español]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
+* [введение в Sysdig в России]  (http://habrahabr.ru/company/selectel/blog/222839/)
