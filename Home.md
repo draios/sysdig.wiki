@@ -41,6 +41,9 @@ Sysdig Documentation Wiki
 * [Logstash config to parse sysdig output and ship it to ElasticSearch] (https://gist.github.com/jordansissel/5f260954e95085294096)
 
 ####Other Resources
-* [Intro to troubleshooting with sysdig (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
-* [Introducción a Sysdig en español]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
-* [введение в Sysdig в России]  (http://habrahabr.ru/company/selectel/blog/222839/)
+* English
+ * [Using Sysdig to Troubleshoot like a Boss (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
+* Spanish / Español
+ * [Sysdig ¿La Herramienta Definitiva del Sysadmin en Linux? (agente404.com)]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
+* Russian / русский язык
+ * [Sysdig — инструмент для диагностики Linux-систем (habrahabr.ru)]  (http://habrahabr.ru/company/selectel/blog/222839/)
