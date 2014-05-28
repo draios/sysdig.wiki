@@ -40,7 +40,8 @@ Sysdig Documentation Wiki
 ####Integrations
 * [Logstash config to parse sysdig output and ship it to ElasticSearch] (https://gist.github.com/jordansissel/5f260954e95085294096)
 
-####Other Resources
+Other Resources
+---
 * English
  * [Using Sysdig to Troubleshoot like a Boss (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
 * Spanish / Español
