@@ -1,3 +1,5 @@
+[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-User-Guide)
+
 ###Table of Contents  
 * [The Basics](#wiki-the-basics)  
 * [Trace Files](#wiki-trace-files)  

@@ -1,3 +1,5 @@
+[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Building-sysdig-on-x86-based-Solaris-11.1)
+
 The following instructions are to build the userspace side of sysdig on `SunOS solaris 5.11 (11.1) i86pc`.  We use the GNU build chain (ie., gmake, g++ and friends).  
 
 > Notes: sysdig **does not** have any kernel modules available for SunOS at the time of this writing. The product that will be compiled below is limited to analyzing scap files created on other systems.
