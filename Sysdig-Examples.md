@@ -1,7 +1,8 @@
 [](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Examples)
 
-This is an ever growing list of cool things you can do with sysdig commands.  
-Is there anything that you would find useful and that is not in this list? Send us an email at info@draios.com!
+####This is an ever growing list of cool things you can do with sysdig commands.  
+
+Got another interesting idea? Anything that you would find useful and that isn't here? Feel free to add to this list, or send a message to the [sysdig mailing](https://groups.google.com/forum/#!forum/sysdig) list to discuss!
   
 _Note_: the command lines on this page return live data. However, you can use them with trace files too by just adding the -r<filename> switch.  
 _Note_: if you need a list of basic sysdig commands, for instance to learn how to create a trace file, see the [quick reference guide](sysdig Quick Reference Guide#wiki-basic-command-list)
