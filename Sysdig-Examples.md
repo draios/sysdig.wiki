@@ -8,17 +8,14 @@ _Note_: the command lines on this page return live data. However, you can use th
 _Note_: if you need a list of basic sysdig commands, for instance to learn how to create a trace file, see the [quick reference guide](sysdig Quick Reference Guide#wiki-basic-command-list)
   
 ####Networking
-* List all the incoming connections that are not served by apache.
-> sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
+* See the top processes in terms of network bandwidth usage
+> sysdig -c topprocs_net
 
 * Show the network data exchanged with the host 192.168.0.1  
 > as binary:  
 > sysdig -s2000 -X -c echo_fds fd.cip=192.168.0.1  
 as ASCII:  
 > sysdig -s2000 -A -c echo_fds fd.cip=192.168.0.1
-
-* See the top processes in terms of network bandwidth usage
-> sysdig -c topprocs_net
 
 * See the top local server ports  
 > in terms of established connections:  
@@ -31,6 +28,9 @@ as ASCII:
 > sysdig -c fdcount_by fd.cip "evt.type=accept"  
 > in terms of total bytes  
 > sysdig -c fdbytes_by fd.cip
+
+* List all the incoming connections that are not served by apache.
+> sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
 
 * See queries made via apache to an external MySQL server happening in real time
 > sysdig -A -c echo_fds fd.sip=192.168.30.5 and proc.name=apache2 and evt.buffer contains SELECT
