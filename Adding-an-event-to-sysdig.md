@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Adding-an-event-to-sysdig)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Adding-an-event-to-sysdig?pixel)
 
 This document contains the list of steps to follow in order to add a new event to sysdig. It's very rough and will be improved in the future. For the moment, its goal is acting as a reference, showing all of the places that need to be modified.
 

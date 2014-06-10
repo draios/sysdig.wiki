@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Update-and-Uninstall)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Update-and-Uninstall?pixel)
 
 ##Update
 

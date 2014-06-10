@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Other-Languages-Material)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Other-Languages-Material?pixel)
 
 # Sysdig Tutorial, en Español
 http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/

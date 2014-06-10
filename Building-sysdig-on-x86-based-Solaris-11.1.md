@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Building-sysdig-on-x86-based-Solaris-11.1)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Building-sysdig-on-x86-based-Solaris-11.1?pixel)
 
 The following instructions are to build the userspace side of sysdig on `SunOS solaris 5.11 (11.1) i86pc`.  We use the GNU build chain (ie., gmake, g++ and friends).  
 

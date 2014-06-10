@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Examples)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Examples?pixel)
 
 ####This is an ever growing list of cool things you can do with sysdig commands.  
 

@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Writing-a-Sysdig-Chisel,-a-Tutorial)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Writing-a-Sysdig-Chisel,-a-Tutorial?pixel)
 
 This page will guide you through creating a simple but fully featured sysdig chisel. We're going to create a chisel that takes a system call name as a parameter and prints how many times that system call has been called.
 

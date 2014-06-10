@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-User-Guide)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-User-Guide?pixel)
 
 ###Table of Contents  
 * [The Basics](#wiki-the-basics)  

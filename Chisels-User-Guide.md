@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Chisels-User-Guide)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Chisels-User-Guide?pixel)
 
 Sysdig’s chisels are little scripts that analyze the sysdig event stream to perform useful actions. 
 If you’ve used system tracing tools like dtrace, you’re probably familiar with running scripts that trace OS events. Usually, with dtrace-like tools you write your scripts using a domain-specific language that gets compiled into bytecode and injected in the kernel. Draios uses a different approach: events are efficiently brought to user-level, enriched with context, and then scripts can be applied to them. This brings several benefits:

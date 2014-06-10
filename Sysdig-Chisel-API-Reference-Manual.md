@@ -1,4 +1,4 @@
-[](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Chisel-API-Reference-Manual)
+![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Chisel-API-Reference-Manual?pixel)
 
 sysdig chisels are Lua scripts that can be invoked from the sysdig command line, hook into the sysdig engine, and can be used to extend sysdig with advanced funcionality.
 
