@@ -28,7 +28,7 @@ Sysdig Documentation Wiki
 
 ####Sysdig Documentation
 * [User Guide](Sysdig User Guide)  
-* [Manual Page](Sysdig manual)  
+* [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
 * [Cool Examples](Sysdig Examples)
 
 ####Chisels Documentation
