@@ -42,6 +42,9 @@ Sysdig Documentation Wiki
 ####Integrations
 * [Logstash config to parse sysdig output and ship it to ElasticSearch] (https://gist.github.com/jordansissel/5f260954e95085294096)
 
+####Coding Conventions
+* [Sysdig User Level Coding Conventions] (https://github.com/draios/sysdig/blob/master/coding_conventions.md)
+
 Other Resources
 ---
 * English
