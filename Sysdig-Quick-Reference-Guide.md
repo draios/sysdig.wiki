@@ -125,10 +125,10 @@ To get the list of available chisels, type
 
 For each chisel, you get the description and the list of arguments it expects. 
 To run one of the chisels, you use the –c flag, e.g.:
-> $ sysdig –c topfiles
+> $ sysdig –c topfiles_bytes
 
 If a chisel needs arguments, you specify them after the chisel name:
 > $ sysdig –c spy_ip 192.168.1.157
 
 Chiesls can be combined with filters:
-> $ sysdig -c topfiles "not fd.name contains /dev"
+> $ sysdig -c topfiles_bytes "not fd.name contains /dev"
