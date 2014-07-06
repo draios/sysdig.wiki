@@ -60,7 +60,7 @@ as ASCII:
 * Observe the I/O activity on all the files named 'passwd'
 > sysdig -A –c echo_fds "fd.filename=passwd"
 
-"####Processes and CPU usage
+####Processes and CPU usage
 * See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
 
