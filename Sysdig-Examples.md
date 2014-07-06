@@ -60,6 +60,9 @@ as ASCII:
 * Observe the I/O activity on all the files named 'passwd'
 > sysdig -A –c echo_fds "fd.filename=passwd"
 
+* Display I/O activity by FD type  
+> sysdig –c fdbytes_by fd.type
+
 ####Processes and CPU usage
 * See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
@@ -120,8 +123,4 @@ as ASCII:
   * [Fishing for Hackers: Analysis of a Linux Server Attack](http://draios.com/fishing-for-hackers/)
   * [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
 
-####Misc
-
-* Display I/O activity by FD type  
-> sysdig –c fdbytes_by fd.type
 
