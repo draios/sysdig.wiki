@@ -120,7 +120,7 @@ as ASCII:
   * [Fishing for Hackers: Analysis of a Linux Server Attack](http://draios.com/fishing-for-hackers/)
   * [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
 
-####Misc
+####Security
 
 * Display I/O activity by FD type
 > sysdig –c fdbytes_by fd.type
