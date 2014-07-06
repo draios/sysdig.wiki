@@ -100,3 +100,13 @@ as ASCII:
 
 * Show every file open that happens in /etc
 > sysdig evt.type=open and fd.name contains /etc
+
+* Show the ID of all the login shells that have launched the "tar" command
+> sysdig.exe -r file.scap -c list_login_shells tar
+
+* Show all the commands executed by the login shell with the given ID
+> sysdig.exe -r trace.scap.gz -c spy_users proc.loginshellid=5459
+
+* This two blog posts show applied use of sysdig for forensics analysis  
+- [Fishing for Hackers: Analysis of a Linux Server Attack](http://draios.com/fishing-for-hackers/)
+- [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
