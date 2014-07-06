@@ -122,6 +122,9 @@ as ASCII:
 
 ####Security
 
+* Show all the commands executed by the login shell with the given ID
+> sysdig.exe -r trace.scap.gz -c spy_users proc.loginshellid=5459
+
 * Display I/O activity by FD type  
 > sysdig –c fdbytes_by fd.type
 
