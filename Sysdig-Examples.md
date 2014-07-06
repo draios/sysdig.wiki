@@ -51,7 +51,16 @@ as ASCII:
 * Basic opensnoop: snoop file opens as they occur
 > sysdig -p "%12user.name %6proc.pid %12proc.name %3fd.num %fd.typechar %fd.name" evt.type=open
 
-####Processes and CPU usage
+* See the top directories in terms of R+W disk activity
+> sysdig –c fdbytes_by fd.directory "fd.type=file
+
+* See the top files in terms of R+W disk activity in the /tmp directory
+> sysdig –c fdbytes_by fd.filename "fd.directory=/tmp/"
+
+* Observe the I/O activity on all the files named 'passwd'
+> sysdig -A –c echo_fds "fd.filename=passwd"
+
+"####Processes and CPU usage
 * See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
 
@@ -110,3 +119,8 @@ as ASCII:
 * Applied use of sysdig for forensics analysis:
   * [Fishing for Hackers: Analysis of a Linux Server Attack](http://draios.com/fishing-for-hackers/)
   * [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
+
+####Misc
+
+* Display I/O activity by FD type
+> sysdig –c fdbytes_by fd.type
