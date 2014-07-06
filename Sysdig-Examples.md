@@ -124,3 +124,4 @@ as ASCII:
 
 * Display I/O activity by FD type
 > sysdig –c fdbytes_by fd.type
+
