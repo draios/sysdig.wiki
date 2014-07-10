@@ -75,9 +75,6 @@ as ASCII:
 
 ####Performance and Errors
 
-* See all the failed file opens by httpd
-> sysdig "proc.name=httpd and evt.type=open and evt.failed=true"
-
 * See the files where most time has been spent
 > sysdig -c topfiles_time
 
@@ -89,6 +86,12 @@ as ASCII:
 
 * See the top files in terms of I/O errors
 > sysdig -c topfiles_errors
+
+* See all the failed disk I/O calls
+> sysdig fd.type=file and evt.failed=true
+
+* See all the failed file opens by httpd
+> sysdig "proc.name=httpd and evt.type=open and evt.failed=true"
 
 * See the system calls where most time has been spent
 > sysdig -c topscalls_time
@@ -122,5 +125,4 @@ as ASCII:
 * Applied use of sysdig for forensics analysis:
   * [Fishing for Hackers: Analysis of a Linux Server Attack](http://draios.com/fishing-for-hackers/)
   * [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
-
 
