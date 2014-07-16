@@ -102,7 +102,7 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 3. Run the following commands:
 
 ````
-mkdir build
+md build
 cd build
 cmake -G "Visual Studio 12" ..
 msbuild sysdig.sln /p:Configuration=Release
