@@ -9,7 +9,7 @@ If you’ve used system tracing tools like dtrace, you’re probably familiar wi
 
 To get the list of available chisels, just type
 
->$ sysdig –cl  
+>$ sysdig -cl  
 
 You will get a short description for each of the available chisels.  
 If you need a detailed description and the list of arguments for one of the chisels, you use the -i command line switch:
