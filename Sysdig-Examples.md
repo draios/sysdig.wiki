@@ -52,16 +52,16 @@ as ASCII:
 > sysdig -p "%12user.name %6proc.pid %12proc.name %3fd.num %fd.typechar %fd.name" evt.type=open
 
 * See the top directories in terms of R+W disk activity
-> sysdig –c fdbytes_by fd.directory "fd.type=file
+> sysdig -c fdbytes_by fd.directory "fd.type=file"
 
 * See the top files in terms of R+W disk activity in the /tmp directory
-> sysdig –c fdbytes_by fd.filename "fd.directory=/tmp/"
+> sysdig -c fdbytes_by fd.filename "fd.directory=/tmp/"
 
 * Observe the I/O activity on all the files named 'passwd'
-> sysdig -A –c echo_fds "fd.filename=passwd"
+> sysdig -A -c echo_fds "fd.filename=passwd"
 
 * Display I/O activity by FD type  
-> sysdig –c fdbytes_by fd.type
+> sysdig -c fdbytes_by fd.type
 
 ####Processes and CPU usage
 * See the top processes in terms of CPU usage
