@@ -106,6 +106,11 @@ The return value can be "normal" or "json".
 
 Return true if the current capture is live, i.e. if the events are coming from a the system and not from a trace file.
 
+**sysdig.set_fatfile_dump_mode(mode)**
+
+Enable/disable fatfile mode. The _mode_ argument is a boolean value. 'true' enables fatfile mode, 'false' disables it.
+Refer to the the -F flag in the sysdig manual for details about fatfile mode.  
+
 **sysdig.set_filter(filter)**
 
 Configure the sysdig capture engine to apply the given filter before parsing the captured events. This has the same result as setting the filter from the sysdig command line, and will override the command line filter if one is specified.
