@@ -20,16 +20,16 @@ Sysdig Documentation Wiki
 * [About Sysdig](Sysdig Overview) - Why we built it, and what it can do.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
 
+####Sysdig Documentation
+* [User Guide](Sysdig User Guide)  
+* [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
+* [Cool Examples](Sysdig Examples)
+
 ####Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
 * [Install Sysdig (limited Windows/OSX version)](How to Install Sysdig for Windows and OSX)  
 * [Compile the Source Code](How to Install Sysdig from the Source Code)  
 * [Update/Uninstall Sysdig](Sysdig Update and Uninstall)  
-
-####Sysdig Documentation
-* [User Guide](Sysdig User Guide)  
-* [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
-* [Cool Examples](Sysdig Examples)
 
 ####Chisels Documentation
 * [User Guide](Chisels User Guide)
