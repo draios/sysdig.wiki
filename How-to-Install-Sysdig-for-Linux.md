@@ -81,13 +81,6 @@ yum -y install kernel-devel-$(uname -r)
 yum -y install sysdig
 ``` 
 
-## Installation with Ansible
-To install Sysdig with Ansible use the following role:
-
-```
-https://galaxy.ansible.com/list#/roles/692
-``` 
-
 ##Use sysdig as non-root##
 
 Sysdig must be run as root, because:
