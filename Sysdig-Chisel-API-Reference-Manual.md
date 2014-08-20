@@ -86,6 +86,12 @@ The function receives the following arguments:
 ## sysdig library
 The functions in this library can be used to get or set global sysdig configuration, like the snaplen or the program capture filter.
 
+**sysdig.end_capture()**
+
+_Available from version 0.1.88_
+
+This call causes sysdig to stop receving events and makes it initiate the end of capture cleanup.
+
 **sysdig.get_machine_info()**
 
 Return a table with information about the machine generating the events.
@@ -97,16 +103,76 @@ The returned table has this fields:
 
 _Note_: this call works with file captures as well, because the machine info is stored in the trace files. In that case, the returned machine info is the one of the machine where the capture happened.
 
+**sysdig.get_filter()**
+
+_Available from version 0.1.87_
+
+Return a string containing the filter that was passed to sysdig on the command line.
+
+**sysdig.get_evtsource_name()**
+
+_Available from version 0.1.87_
+
+Return a string containing the name of the event source, either the trace file name (if the events are coming from a trace file), or "" (if this is a live capture).
+
 **sysdig.get_output_format()**
 
 Return a string with the output format that the user specified on the command line.
 The return value can be "normal" or "json".
 
+**sysdig.get_thread_table(filter)**
+
+_Available from version 0.1.88_
+
+Return the sysdig process table.
+
+A filter can be optionally passed as an input parameter to restrict the returned elements. The syntax of the filter is the one used for regular sysdig filters, but only the fd, proc, user and group filter families can be used.
+
+The return value is a table with the thread PID as key and a table with the following fields as value:
+* tid: the thread id.
+* pid: the process id. Same as tid for single thread processes.
+* ptid: the PID of the process that created this one.
+* comm: the command name (e.g. top)
+* exe: the command full executable name (e.g. /bin/top)
+* args: an array of strings containing the process arguments
+* fdlimit: the maximum number of FDs that this process can open.
+* uid: the ID of the user that started this process.
+* username: the name of the user that started this process. 
+* gid: the user group ID of the user that started this process.
+* vmsize_kb: the process' virtual memory size.
+* vmrss_kb: the process' resident memory size.
+* vmswap_kb: the process' swap memory size.
+* pfmajor: the number of major page faults that this thread generated since it was started.
+* pfminor: the number of minor page faults that this thread generated since it was started.
+* fdtable: the file descriptor table for this process. This field is a table with the FD number as key and a table with the following fields as value:
+ * name: the FD name. The format of this field depends on the FD type and can be empty. For example, this field contains the full name for files, and the tuple for sockets.
+ * type: the FD type. Can have one of the following values: file, directory, ipv4, ipv6, unix, pipe, event, signalfd, eventpoll, inotify, timerfd.
+ * sip: if the FD is a socket, the server IP address.
+ * sport: if the FD is a socket, the server IP port. 
+ * cip:  if the FD is a socket, the client IP address.
+ * cport:  if the FD is a socket, the client port.
+ * is_server: _true_ if the FD is a socket and the server side is on this machine.
+ * l4proto: if the FD is a socket, the transport protocol. Can have one of these values: tcp, udp, icmp, raw.	
+
+**sysdig.is_tty()**
+
+_Available from version 0.1.87_
+
+Return true if the sysdig is run in an interactive terminal that has ANSI capabilities. Can be used by a chisel to determine if it's possible to use color on the screen.
+
 **sysdig.islive()**
 
 Return true if the current capture is live, i.e. if the events are coming from a the system and not from a trace file.
 
+**sysdig.run_sysdig(args)**
+
+_Available from version 0.1.87_
+
+Exits from this sysdig execution and starts another one, with the arguments given in the _args_ string. It can be used by a chisel to run another one on a different capture, or to start sysdig again to perform a different task (for example saving some events to file).
+
 **sysdig.set_fatfile_dump_mode(mode)**
+
+_Available from version 0.1.87_
 
 Enable/disable fatfile mode. The _mode_ argument is a boolean value. 'true' enables fatfile mode, 'false' disables it.
 Refer to the the -F flag in the sysdig manual for details about fatfile mode.  
