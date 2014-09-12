@@ -109,115 +109,183 @@ shows all the files that are opened by programs that are not cat. Filter fields 
 
 >$ sysdig -l
 
-As a reference, here’s a list of the fields you can use:
+As a reference, here’s a list of the fields you can use (*Note: The list changes with every new release, so make sure to use the program for the most updated one*):
+
 ```
 ----------------------
 Field Class: fd
 
-fd.num            the unique number identifying the file descriptor.
-fd.type           type of FD. Can be 'file', 'ipv4', 'ipv6', 'unix', 'pipe', 'e
-                  vent', 'signalfd', 'eventpoll', 'inotify' or 'signalfd'.
-fd.typechar       type of FD as a single character. Can be 'f' for file, 4 for 
-                  IPv4 socket, 6 for IPv6 socket, 'u' for unix socket, p for pi
-                  pe, 'e' for eventfd, 's' for signalfd, 'l' for eventpoll, 'i'
-                   for inotify, or 's' for signalfd, 'o' for uknown.
-fd.name           FD full name. If the fd is a file, this field contains the fu
-                  ll path. If the FD is a socket, this field contain the connec
-                  tion tuple.
-fd.ip             matches the ip address (client or server) of the fd.
-fd.cip            client IP address.
-fd.sip            server IP address.
-fd.port           matches the port (client or server) of the fd.
-fd.cport          for TCP/UDP FDs, the client port.
-fd.sport          for TCP/UDP FDs, server port.
-fd.l4proto        the IP protocol of a socket. Can be 'tcp', 'udp', 'icmp' or '
-                  raw'.
-fd.sockfamily     the socket family for socket events. Can be 'ip' or 'unix'.
-fd.is_server      'true' if the process owning this FD is the server endpoint i
-                  n the connection.
+fd.num              the unique number identifying the file descriptor.
+fd.type             type of FD. Can be 'file', 'directory', ipv4', 'ipv6', 'uni
+                    x', 'pipe', 'event', 'signalfd', 'eventpoll', 'inotify' or 
+                    'signalfd'.
+fd.typechar         type of FD as a single character. Can be 'f' for file, 4 fo
+                    r IPv4 socket, 6 for IPv6 socket, 'u' for unix socket, p fo
+                    r pipe, 'e' for eventfd, 's' for signalfd, 'l' for eventpol
+                    l, 'i' for inotify, 'o' for uknown.
+fd.name             FD full name. If the fd is a file, this field contains the 
+                    full path. If the FD is a socket, this field contain the co
+                    nnection tuple.
+fd.directory        If the fd is a file, the directory that contains it.
+fd.filename         If the fd is a file, the filename without the path.
+fd.ip               matches the ip address (client or server) of the fd.
+fd.cip              client IP address.
+fd.sip              server IP address.
+fd.port             (FILTER ONLY) matches the port (either client or server) of
+                     the fd.
+fd.cport            for TCP/UDP FDs, the client port.
+fd.sport            for TCP/UDP FDs, server port.
+fd.l4proto          the IP protocol of a socket. Can be 'tcp', 'udp', 'icmp' or
+                     'raw'.
+fd.sockfamily       the socket family for socket events. Can be 'ip' or 'unix'.
+fd.is_server        'true' if the process owning this FD is the server endpoint
+                     in the connection.
 
 ----------------------
 Field Class: process
 
-proc.pid          the id of the process generating the event.
-proc.exe          the full name (including the path) of the executable generati
-                  ng the event.
-proc.name         the name (excluding thr path) of the executable generating th
-                  e event.
-proc.args         the arguments passed on the command line when starting the pr
-                  ocess generating the event.
-proc.cwd          the current working directory of the event.
-proc.nchilds      the number of child threads of that the process generating th
-                  e event currently has.
-proc.parentname   the name (excluding thr path) of the parent of the process ge
-                  nerating the event.
-thread.tid        the id of the thread generating the event.
-thread.ismain     'true' if the thread generating the event is the main one in 
-                  the process.
-thread.exectime   Thread execution time. Exported only by switch events.
+proc.pid            the id of the process generating the event.
+proc.exe            the full name (including the path) of the executable genera
+                    ting the event.
+proc.name           the name (excluding the path) of the executable generating 
+                    the event.
+proc.args           the arguments passed on the command line when starting the 
+                    process generating the event.
+proc.cmdline        full process command line, i.e name + arguments.
+proc.cwd            the current working directory of the event.
+proc.nchilds        the number of child threads of that the process generating 
+                    the event currently has.
+proc.ppid           the pid of the parent of the process generating the event.
+proc.pname          the name (excluding the path) of the parent of the process 
+                    generating the event.
+proc.apid           the pid of one of the process ancestors. E.g. proc.apid[1] 
+                    returns the parent pid, proc.apid[2] returns the grandparen
+                    t pid, and so on. proc.apid[0] is the pid of the current pr
+                    ocess. proc.apid without arguments can be used in filters o
+                    nly and matches any of the process ancestors, e.g. proc.api
+                    d=1234.
+proc.aname          the name (excluding the path) of one of the process ancesto
+                    rs. E.g. proc.aname[1] returns the parent name, proc.aname[
+                    2] returns the grandparent name, and so on. proc.aname[0] i
+                    s the name of the current process. proc.aname without argum
+                    ents can be used in filters only and matches any of the pro
+                    cess ancestors, e.g. proc.aname=bash.
+proc.loginshellid   the pid of the oldest shell among the ancestors of the curr
+                    ent process, if there is one. This field can be used to sep
+                    arate different user sessions, and is useful in conjunction
+                     with chisels like spy_user.
+proc.duration       number of nanoseconds since the process started.
+proc.fdopencount    number of open FDs for the process
+proc.fdlimit        maximum number of FDs the process can open.
+proc.fdusage        the ratio between open FDs and maximum available FDs for th
+                    e process.
+proc.vmsize         total virtual memory for the process (as kb).
+proc.vmrss          resident non-swapped memory for the process (as kb).
+proc.vmswap         swapped memory for the process (as kb).
+thread.pfmajor      number of major page faults since thread start.
+thread.pfminor      number of minor page faults since thread start.
+thread.tid          the id of the thread generating the event.
+thread.ismain       'true' if the thread generating the event is the main one i
+                    n the process.
+thread.exectime     CPU time spent by the last scheduled thread, in nanoseconds
+                    . Exported by switch events only.
+thread.totexectime  Total CPU time, in nanoseconds since the beginning of the c
+                    apture, for the current thread. Exported by switch events o
+                    nly.
 
 ----------------------
 Field Class: evt
 
-evt.num           event number.
-evt.time          event timestamp as a time string that includes the nanosecond
-                   part.
-evt.time.s        event timestamp as a time string with no nanoseconds.
-evt.datetime      event timestamp as a time string that inclused the date.
-evt.rawtime       absolute event timestamp, i.e. nanoseconds from epoch.
-evt.rawtime.s     integer part of the event timestamp (e.g. seconds since epoch
-                  ).
-evt.rawtime.ns    fractional part of the absolute event timestamp.
-evt.reltime       number of nanoseconds from the beginning of the capture.
-evt.reltime.s     number of seconds from the beginning of the capture.
-evt.reltime.ns    fractional part (in ns) of the time from the beginning of the
-                   capture.
-evt.latency       delta between an exit event and the correspondent enter event
-                  .
-evt.latency.s     integer part of the event latency delta.
-evt.latency.ns    fractional part of the event latency delta.
-evt.dir           event direction can be either '>' for enter events or '<' for
-                   exit events.
-evt.type          For system call events, this is the name of the system call (
-                  e.g. 'open').
-evt.cpu           number of the CPU where this event happened.
-evt.args          all the event arguments, aggregated into a single string.
-evt.arg           one of the event arguments specified by name or by number. So
-                  me events (e.g. return codes or FDs) will be converted into a
-                   text representation when possible. E.g. 'resarg.fd' or 'resa
-                  rg[0]'.
-evt.rawarg        one of the event arguments specified by name. E.g. 'arg.fd'.
-evt.buffer        the binary data buffer for events that have one, like read(),
-                   recvfrom(), etc. Use this field in filters with 'contains' t
-                  o search into I/O data buffers.
-evt.res           event return value, as an error code string (e.g. 'ENOENT').
-evt.rawres        event return value, as a number (e.g. -2). Useful for range c
-                  omparisons.
-evt.failed        'true' for events that returned an error status.
-evt.is_io         'true' for events that read or write to FDs, like read(), sen
-                  d, recvfrom(), etc.
-evt.is_io_read    'true' for events that read from FDs, like read(), recv(), re
-                  cvfrom(), etc.
-evt.is_io_write   'true' for events that write to FDs, like write(), send(), et
-                  c.
-evt.is_wait       'true' for events that make the thread wait, e.g. sleep(), se
-                  lect(), poll().
-evt.count         This filter field always returns 1 and can be used to count e
-                  vents from inside chisels.
+evt.num             event number.
+evt.time            event timestamp as a time string that includes the nanoseco
+                    nd part.
+evt.time.s          event timestamp as a time string with no nanoseconds.
+evt.datetime        event timestamp as a time string that includes the date.
+evt.rawtime         absolute event timestamp, i.e. nanoseconds from epoch.
+evt.rawtime.s       integer part of the event timestamp (e.g. seconds since epo
+                    ch).
+evt.rawtime.ns      fractional part of the absolute event timestamp.
+evt.reltime         number of nanoseconds from the beginning of the capture.
+evt.reltime.s       number of seconds from the beginning of the capture.
+evt.reltime.ns      fractional part (in ns) of the time from the beginning of t
+                    he capture.
+evt.latency         delta between an exit event and the correspondent enter eve
+                    nt.
+evt.latency.s       integer part of the event latency delta.
+evt.latency.ns      fractional part of the event latency delta.
+evt.deltatime       delta between this event and the previous event.
+evt.deltatime.s     integer part of the delta between this event and the previo
+                    us event.
+evt.deltatime.ns    fractional part of the delta between this event and the pre
+                    vious event.
+evt.dir             event direction can be either '>' for enter events or '<' f
+                    or exit events.
+evt.type            For system call events, this is the name of the system call
+                     (e.g. 'open').
+evt.cpu             number of the CPU where this event happened.
+evt.args            all the event arguments, aggregated into a single string.
+evt.arg             (FILTER ONLY) one of the event arguments specified by name 
+                    or by number. Some events (e.g. return codes or FDs) will b
+                    e converted into a text representation when possible. E.g. 
+                    'resarg.fd' or 'resarg[0]'.
+evt.rawarg          (FILTER ONLY) one of the event arguments specified by name.
+                     E.g. 'arg.fd'.
+evt.info            for most events, this field returns the same value as evt.a
+                    rgs. However, for some events (like writes to /dev/log) it 
+                    provides higher level information coming from decoding the 
+                    arguments.
+evt.buffer          the binary data buffer for events that have one, like read(
+                    ), recvfrom(), etc. Use this field in filters with 'contain
+                    s' to search into I/O data buffers.
+evt.res             event return value, as an error code string (e.g. 'ENOENT')
+                    .
+evt.rawres          event return value, as a number (e.g. -2). Useful for range
+                     comparisons.
+evt.failed          'true' for events that returned an error status.
+evt.is_io           'true' for events that read or write to FDs, like read(), s
+                    end, recvfrom(), etc.
+evt.is_io_read      'true' for events that read from FDs, like read(), recv(), 
+                    recvfrom(), etc.
+evt.is_io_write     'true' for events that write to FDs, like write(), send(), 
+                    etc.
+evt.io_dir          'r' for events that read from FDs, like read(); 'w' for eve
+                    nts that write to FDs, like write().
+evt.is_wait         'true' for events that make the thread wait, e.g. sleep(), 
+                    select(), poll().
+evt.is_syslog       'true' for events that are writes to /dev/log.
+evt.count           This filter field always returns 1 and can be used to count
+                     events from inside chisels.
+evt.around          (FILTER ONLY) Accepts the event if it's around the specifie
+                    d time interval. The syntax is evt.around[T]=D, where T is 
+                    the value returned by %evt.rawtime for the event and D is a
+                     delta in milliseconds. For example, evt.around[14049969347
+                    93590564]=1000 will return the events with timestamp with o
+                    ne second before the timestamp and one second after it, for
+                     a total of two seconds of capture.
 
 ----------------------
 Field Class: user
 
-user.id           user ID.
-user.name         user name.
-user.homedir      home directory of the user.
-user.shell        user's shell.
+user.uid            user ID.
+user.name           user name.
+user.homedir        home directory of the user.
+user.shell          user's shell.
 
 ----------------------
 Field Class: group
 
-group.gid         group ID.
-group.name        group name.
+group.gid           group ID.
+group.name          group name.
+
+----------------------
+Field Class: syslog
+
+syslog.facility.str facility as a string.
+syslog.facility     facility as a number (0-23).
+syslog.severity.str severity as a string. Can have one of these values: emerg, 
+                    alert, crit, err, warn, notice, info, debug
+syslog.severity     severity as a number (0-7).
+syslog.message      message sent to syslog.
 ```
 
 As you can see, enough to do plenty of creative digging. For example, thanks to the fact that sysdig resolves file descriptors, you can do stuff like this:
@@ -244,13 +312,13 @@ To get a list of all the events you can use in your filters, plus their paramete
 
 >$ sysdig –L
 
-And, for your reference, here’s the list, where ‘>’ indicates and enter event and ‘<’ indicates an exit event:
+And, for your reference, here’s the list, where ‘>’ indicates and enter event and ‘<’ indicates an exit event (*Note: The list changes with every new release, so make sure to use the program for the most updated one*):
 
 ```
 > syscall(SYSCALLID ID, UINT16 nativeID)
 < syscall(SYSCALLID ID)
 > open()
-< open(FD fd, FSPATH name, UINT32 flags, UINT32 mode)
+< open(FD fd, FSPATH name, FLAGS32 flags, UINT32 mode)
 > close(FD fd)
 < close(ERRNO res)
 > read(FD fd, UINT32 size)
@@ -262,9 +330,9 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 > execve()
 < execve(ERRNO res, CHARBUF exe, BYTEBUF args, PID tid, PID pid, PID ptid, CHARBUF cwd, UINT64 fdlimit)
 > clone()
-< clone(PID res, CHARBUF exe, BYTEBUF args, PID tid, PID pid, PID ptid, CHARBUF cwd, INT64 fdlimit, UINT32 flags, UINT32 uid, UINT32 gid)
+< clone(PID res, CHARBUF exe, BYTEBUF args, PID tid, PID pid, PID ptid, CHARBUF cwd, INT64 fdlimit, FLAGS32 flags, UINT32 uid, UINT32 gid)
 > procexit()
-> socket(UINT32 domain, UINT32 type, UINT32 proto)
+> socket(FLAGS32 domain, UINT32 type, UINT32 proto)
 < socket(FD fd)
 > bind(FD fd)
 < bind(ERRNO res, SOCKADDR addr)
@@ -282,13 +350,13 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 < recv(ERRNO res, BYTEBUF data)
 > recvfrom(FD fd, UINT32 size)
 < recvfrom(ERRNO res, BYTEBUF data, SOCKTUPLE tuple)
-> shutdown(FD fd, UINT8 how)
+> shutdown(FD fd, FLAGS8 how)
 < shutdown(ERRNO res)
 > getsockname()
 < getsockname()
 > getpeername()
 < getpeername()
-> socketpair(UINT32 domain, UINT32 type, UINT32 proto)
+> socketpair(FLAGS32 domain, UINT32 type, UINT32 proto)
 < socketpair(ERRNO res, FD fd1, FD fd2, UINT64 source, UINT64 peer)
 > setsockopt()
 < setsockopt()
@@ -308,9 +376,9 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 < creat(FD fd, FSPATH name, UINT32 mode)
 > pipe()
 < pipe(ERRNO res, FD fd1, FD fd2, UINT64 ino)
-> eventfd(UINT64 initval, UINT32 flags)
+> eventfd(UINT64 initval, FLAGS32 flags)
 < eventfd(FD res)
-> futex(UINT64 addr, UINT16 op, UINT64 val)
+> futex(UINT64 addr, FLAGS16 op, UINT64 val)
 < futex(ERRNO res)
 > stat()
 < stat(ERRNO res, FSPATH path)
@@ -330,11 +398,11 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 < poll(ERRNO res, FDLIST fds)
 > select()
 < select(ERRNO res)
-> newselect()
-< newselect(ERRNO res)
-> lseek(FD fd, UINT64 offset, UINT8 whence)
+> select()
+< select(ERRNO res)
+> lseek(FD fd, UINT64 offset, FLAGS8 whence)
 < lseek(ERRNO res)
-> llseek(FD fd, UINT64 offset, UINT8 whence)
+> llseek(FD fd, UINT64 offset, FLAGS8 whence)
 < llseek(ERRNO res)
 > ioctl(FD fd, UINT64 request)
 < ioctl(ERRNO res)
@@ -348,7 +416,7 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 < mkdir(ERRNO res)
 > rmdir(FSPATH path)
 < rmdir(ERRNO res)
-> openat(FD dirfd, CHARBUF name, UINT32 flags, UINT32 mode)
+> openat(FD dirfd, CHARBUF name, FLAGS32 flags, UINT32 mode)
 < openat(FD fd)
 > link(FSPATH oldpath, FSPATH newpath)
 < link(ERRNO res)
@@ -372,7 +440,7 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 < pwritev(ERRNO res, BYTEBUF data)
 > dup(FD fd)
 < dup(FD res)
-> signalfd(FD fd, UINT32 mask, UINT8 flags)
+> signalfd(FD fd, UINT32 mask, FLAGS8 flags)
 < signalfd(FD res)
 > kill(PID pid, SIGTYPE sig)
 < kill(ERRNO res)
@@ -382,20 +450,39 @@ And, for your reference, here’s the list, where ‘>’ indicates and enter ev
 < tgkill(ERRNO res)
 > nanosleep(RELTIME interval)
 < nanosleep(ERRNO res)
-> timerfd_create(UINT8 clockid, UINT8 flags)
+> timerfd_create(UINT8 clockid, FLAGS8 flags)
 < timerfd_create(FD res)
-> inotify_init(UINT8 flags)
+> inotify_init(FLAGS8 flags)
 < inotify_init(FD res)
-> getrlimit(UINT8 resource)
+> getrlimit(FLAGS8 resource)
 < getrlimit(ERRNO res, INT64 cur, INT64 max)
-> setrlimit(UINT8 resource)
+> setrlimit(FLAGS8 resource)
 < setrlimit(ERRNO res, INT64 cur, INT64 max)
-> prlimit(PID pid, UINT8 resource)
+> prlimit(PID pid, FLAGS8 resource)
 < prlimit(ERRNO res, INT64 newcur, INT64 newmax, INT64 oldcur, INT64 oldmax)
 > switch(PID next)
+> drop(UINT32 ratio)
+< drop(UINT32 ratio)
+> fcntl(FD fd, FLAGS8 cmd)
+< fcntl(FD res)
+> switch(PID next, UINT64 pgft_maj, UINT64 pgft_min, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap)
+> execve()
+< execve(ERRNO res, CHARBUF exe, BYTEBUF args, PID tid, PID pid, PID ptid, CHARBUF cwd, UINT64 fdlimit, UINT64 pgft_maj, UINT64 pgft_min, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap)
+> clone()
+< clone(PID res, CHARBUF exe, BYTEBUF args, PID tid, PID pid, PID ptid, CHARBUF cwd, INT64 fdlimit, UINT64 pgft_maj, UINT64 pgft_min, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap, FLAGS32 flags, UINT32 uid, UINT32 gid)
+> brk(UINT64 addr)
+< brk(UINT64 res, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap)
+> mmap(UINT64 addr, UINT64 length, FLAGS32 prot, FLAGS32 flags, FD fd, UINT64 offset)
+< mmap(UINT64 res, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap)
+> mmap2(UINT64 addr, UINT64 length, FLAGS32 prot, FLAGS32 flags, FD fd, UINT64 pgoffset)
+< mmap2(UINT64 res, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap)
+> munmap(UINT64 addr, UINT64 length)
+< munmap(ERRNO res, UINT32 vm_size, UINT32 vm_rss, UINT32 vm_swap)
+> splice(FD fd_in, FD fd_out, UINT64 size, FLAGS32 flags)
+< splice(ERRNO res)
+> ptrace(FLAGS16 request, PID pid)
+< ptrace(ERRNO res, DYNAMIC addr, DYNAMIC data)
 ```
-
-Please just remember that the list changes with every new release, so make sure to use the program for the most updated one.
 
 ###Output Formatting 
 
