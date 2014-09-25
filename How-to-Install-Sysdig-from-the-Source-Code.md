@@ -104,14 +104,14 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 ````
 md build
 cd build
-cmake -G "Visual Studio 12" ..
+cmake -G "Visual Studio 12 Win64" ..
 msbuild sysdig.sln /p:Configuration=Release
 ````
 
-The previous steps compile sysdig as a 32bit executable. If you want to build a 64bit executable, replace the third command with
+The previous steps compile sysdig as a 64bit executable. If you want to build a 32bit executable, replace the `cmake` command with
 
 ````
-cmake -G"Visual Studio 12 Win64" ..
+cmake -G"Visual Studio 12" ..
 ````
 
 If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
@@ -119,3 +119,9 @@ If you plan on making changes to the sysdig code, it can be handy to compile eve
 ```
 msbuild sysdig.sln /p:Configuration=Debug
 ```
+
+Also, if you want to use Visual Studio IDE, it is suggested to change the following settings:
+
+1. **Default project**: Make the project `sysdig` the *StartUp Project*
+1. **Command**: Change the *Debugging* / *Command* parameter to `$(SolutionDir)$(Configuration)\$(TargetFileName)`
+1. **Working Directory**: Change the *Debugging* / *Working Directory* parameter to `$(SolutionDir)$(Configuration)\`
