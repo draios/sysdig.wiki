@@ -5,6 +5,7 @@
 ## Table of Contents
 * [Automatic Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#automatic-installation)
 * [Manual Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#manual-installation)
+* [Packages](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#packages)
 * [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
 
 ## Requirements
