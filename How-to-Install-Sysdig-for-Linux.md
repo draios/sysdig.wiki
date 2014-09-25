@@ -85,8 +85,8 @@ yum -y install sysdig
 ##Packages
 Here are the URL for the packages, for offline installations:
 
-RPM: [i386](https://s3.amazonaws.com/download.draios.com/stable/rpm/i386/sysdig-0.1.88-i686.rpm) [x86_64]( https://s3.amazonaws.com/download.draios.com/stable/rpm/x86_64/sysdig-0.1.88-x86_64.rpm)  
-DEB: [i386](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-i386/sysdig-0.1.88-i686.deb) [x86_64](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-amd64/sysdig-0.1.88-x86_64.deb)
+RPM: [i386](https://s3.amazonaws.com/download.draios.com/stable/rpm/i386/sysdig-0.1.89-i686.rpm) [x86_64]( https://s3.amazonaws.com/download.draios.com/stable/rpm/x86_64/sysdig-0.1.89-x86_64.rpm)  
+DEB: [i386](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-i386/sysdig-0.1.89-i686.deb) [x86_64](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-amd64/sysdig-0.1.89-x86_64.deb)
   
 ##Use sysdig as non-root##
 
