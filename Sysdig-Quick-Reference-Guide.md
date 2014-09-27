@@ -14,6 +14,9 @@
 
 ###Command Options
 
+**-b**, **--print-base64** 
+  Print data buffers in base64. This is useful for encoding binary data that needs to be used over media designed to handle textual data (i.e., terminal or json).
+  
 **-c** _chiselname_ _chiselargs_, **--chisel**=_chiselname_ _chiselargs_  
   run the specified chisel. If the chisel require arguments, they must be specified in the command line after the name.
   
@@ -27,7 +30,7 @@
   Print this page
   
 **-j**, **--json**         
-  Emit output as json
+  Emit output as json, data buffer encoding will depend from the print format selected.
   
 **-l**, **--list**  
   List the fields that can be used for filtering and output formatting. Use -lv to get additional information for each field.
