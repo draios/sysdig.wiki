@@ -14,7 +14,7 @@
 
 ###Command Options
 
-**-b**, **--print-base64** 
+**-b**, **--print-base64**  
   Print data buffers in base64. This is useful for encoding binary data that needs to be used over media designed to handle textual data (i.e., terminal or json).
   
 **-c** _chiselname_ _chiselargs_, **--chisel**=_chiselname_ _chiselargs_  
