@@ -51,9 +51,8 @@ Other Resources
 ---
 * English
  * [Using Sysdig to Troubleshoot like a Boss (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
+ * [How to Monitor and Troubleshoot a Linux server using sysdig (xmodulo.com)] (http://xmodulo.com/monitor-troubleshoot-linux-server-sysdig.html) 
 * Spanish / Español
  * [Sysdig ¿La Herramienta Definitiva del Sysadmin en Linux? (agente404.com)]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
 * Russian / русский язык
  * [Sysdig — инструмент для диагностики Linux-систем (habrahabr.ru)]  (http://habrahabr.ru/company/selectel/blog/222839/)
-* Monitoring/Troubleshooting Linux Servers with sysdig
-  *  http://xmodulo.com/monitor-troubleshoot-linux-server-sysdig.html
