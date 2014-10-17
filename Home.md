@@ -56,3 +56,7 @@ Other Resources
  * [Sysdig ¿La Herramienta Definitiva del Sysadmin en Linux? (agente404.com)]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
 * Russian / русский язык
  * [Sysdig — инструмент для диагностики Linux-систем (habrahabr.ru)]  (http://habrahabr.ru/company/selectel/blog/222839/)
+* Turkish / Türk
+ * [sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı] 
+(http://www.syslogs.org/sysdig-sistem-seviyesi-analiz-ve-sorun-giderme-araci/)
+ 
