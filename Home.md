@@ -57,6 +57,6 @@ Other Resources
 * Russian / русский язык
  * [Sysdig — инструмент для диагностики Linux-систем (habrahabr.ru)]  (http://habrahabr.ru/company/selectel/blog/222839/)
 * Turkish / Türk
- * [sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı] 
+ * [Sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı] 
 (http://www.syslogs.org/sysdig-sistem-seviyesi-analiz-ve-sorun-giderme-araci/)
  
