@@ -54,9 +54,11 @@ Other Resources
  * [How to Monitor and Troubleshoot a Linux server using sysdig (xmodulo.com)] (http://xmodulo.com/monitor-troubleshoot-linux-server-sysdig.html) 
 * Spanish / Español
  * [Sysdig ¿La Herramienta Definitiva del Sysadmin en Linux? (agente404.com)]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
+* Portuguese / Português
+ * [LinuxTips: Entendendo e utilizando o Sysdig (youtube.com)]  (https://www.youtube.com/watch?v=fwTB0NCeGQ8&feature=youtu.be)
 * Russian / русский язык
  * [Sysdig — инструмент для диагностики Linux-систем (habrahabr.ru)]  (http://habrahabr.ru/company/selectel/blog/222839/)
 * Turkish / Türk
- * [Sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı] 
+ * [Sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı (syslogs.org)] 
 (http://www.syslogs.org/sysdig-sistem-seviyesi-analiz-ve-sorun-giderme-araci/)
  
