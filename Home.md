@@ -28,6 +28,7 @@ Sysdig Documentation Wiki
 ####Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
 * [Install Sysdig (limited Windows/OSX version)](How to Install Sysdig for Windows and OSX)  
+* [Latest Packages] (Latest Packages)
 * [Compile the Source Code](How to Install Sysdig from the Source Code)  
 * [Update/Uninstall Sysdig](Sysdig Update and Uninstall)  
 
