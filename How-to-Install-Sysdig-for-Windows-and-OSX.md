@@ -10,8 +10,8 @@ Windows Vista, Windows 7, Windows 8, Windows 8.1, Windows Server 2003, Windows S
 
 #### Installation
 
-1. Download and install the Visual Studio 2013 **x86** Redistributable from http://www.microsoft.com/en-us/download/details.aspx?id=40784 (vcredist_x86.exe)
-2. Download the sysdig zip file from here http://download.draios.com/stable/windows/sysdig-0.1.86.zip
+1. Download and install the Visual Studio 2013 **x86** Redistributable from: http://www.microsoft.com/en-us/download/details.aspx?id=40784 (vcredist_x86.exe)
+2. Download the sysdig zip file from here: https://github.com/draios/sysdig/wiki/Latest-packages
 3. Unzip the file  
 4. Open a command prompt and navigate to the unzipped folder  
 5. you can now run sysdig, e.g.  
