@@ -1,4 +1,4 @@
-Here are the URL for the packages, for offline installations:
+Here are URLs for the latest packages, for offline installations:
 
 ###Linux
 RPM: [i386](https://s3.amazonaws.com/download.draios.com/stable/rpm/i386/sysdig-0.1.89-i686.rpm) [x86_64]( https://s3.amazonaws.com/download.draios.com/stable/rpm/x86_64/sysdig-0.1.89-x86_64.rpm)  
