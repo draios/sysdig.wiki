@@ -1,0 +1,8 @@
+Here are the URL for the packages, for offline installations:
+
+###Linux
+RPM: [i386](https://s3.amazonaws.com/download.draios.com/stable/rpm/i386/sysdig-0.1.89-i686.rpm) [x86_64]( https://s3.amazonaws.com/download.draios.com/stable/rpm/x86_64/sysdig-0.1.89-x86_64.rpm)  
+DEB: [i386](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-i386/sysdig-0.1.89-i686.deb) [x86_64](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-amd64/sysdig-0.1.89-x86_64.deb)
+
+###Windows
+[Zip](http://download.draios.com/stable/windows/sysdig-0.1.90.zip)
