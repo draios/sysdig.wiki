@@ -5,7 +5,6 @@
 ## Table of Contents
 * [Automatic Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#automatic-installation)
 * [Manual Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#manual-installation)
-* [Packages](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#packages)
 * [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
 
 ## Requirements
@@ -81,12 +80,6 @@ yum -y install kernel-devel-$(uname -r)
 ``` 
 yum -y install sysdig
 ``` 
-
-##Packages
-Here are the URL for the packages, for offline installations:
-
-RPM: [i386](https://s3.amazonaws.com/download.draios.com/stable/rpm/i386/sysdig-0.1.89-i686.rpm) [x86_64]( https://s3.amazonaws.com/download.draios.com/stable/rpm/x86_64/sysdig-0.1.89-x86_64.rpm)  
-DEB: [i386](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-i386/sysdig-0.1.89-i686.deb) [x86_64](https://s3.amazonaws.com/download.draios.com/stable/deb/stable-amd64/sysdig-0.1.89-x86_64.deb)
   
 ##Use sysdig as non-root##
 
