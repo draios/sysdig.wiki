@@ -244,7 +244,7 @@ Return the incremental event number.
 
 **evt.get_ts()**
 
-Returns two integers representing the raw event timestamp. The first integer is the second part of the timestamp, and the second integer is the nanosecond part of the timestamp.
+Returns two integers representing the second and nanosecond parts of the raw event timestamp respectively.
 
 **evt.get_type()**
 
