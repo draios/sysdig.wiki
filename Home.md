@@ -6,13 +6,13 @@ Support / Join the Community
 ---
 * For support using sysdig, please see the documentation below or [contact the official mailing list] (https://groups.google.com/forum/#!forum/sysdig).  
 * Follow us on [Twitter] (https://twitter.com/sysdig) for the [Dig of the Day] (https://twitter.com/search?f=realtime&q=%23digoftheday%20from%3Asysdig)!
-* This is our [blog] (http://draios.com/blog/). There are many like it, but this one is ours.
+* This is our [blog] (http://sysdigcloud.com/blog/). There are many like it, but this one is ours.
 
-Draios
+Sysdig Cloud
 ---
-Sysdig is proudly supported by [Draios, Inc] (http://www.draios.com).  
+Sysdig is proudly supported by [Sysdig Cloud] (http://sysdigcloud.com).  
   
-Like what sysdig is doing? [Draios is hiring] (http://www.draios.com/about+jobs).  
+Like what sysdig is doing? [Sysdig Cloud is hiring] (http://sysdigcloud.com/jobs/).  
   
 Sysdig Documentation Wiki
 ---
