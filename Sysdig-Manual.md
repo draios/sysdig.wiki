@@ -184,7 +184,7 @@ Bugs?
 AUTHOR
 ------
 
-Draios inc. <info@draios.com>
+Sysdig Cloud (info@sysdigcloud.com)
 
 SEE ALSO
 --------
