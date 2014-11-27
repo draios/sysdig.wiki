@@ -43,7 +43,7 @@ The tracepoint callback will need to interpret the tracepoint parameters and the
 
 ## Step 4: Register your tracepoint
 
-Add a call to compat_register_trace in ppm_open ([driver/main.c](https://github.com/draios/sysdig/blob/master/driver/main.c)] to register your tracepoint and make it point to the callback defined in step 2.
+Add a call to compat_register_trace in ppm_open ([driver/main.c](https://github.com/draios/sysdig/blob/master/driver/main.c)) to register your tracepoint and make it point to the callback defined in step 2.
 
 Also make sure to call compat_unregister_trace in ppm_open and ppm_release to properly disconnect your tracepoint.
 
