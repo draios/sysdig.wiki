@@ -53,7 +53,7 @@ Other Resources
 * English
  * [Using Sysdig to Troubleshoot like a Boss (bencane.com)] (http://bencane.com/2014/04/18/using-sysdig-to-troubleshoot-like-a-boss/)
  * [How to Monitor and Troubleshoot a Linux server using sysdig (xmodulo.com)] (http://xmodulo.com/monitor-troubleshoot-linux-server-sysdig.html) 
- * [An Introduction to facter, osquery and sysdig (sysadvent.blogspot.com)
+ * [An Introduction to facter, osquery and sysdig (sysadvent.blogspot.com)]
 (http://sysadvent.blogspot.com/2014/12/day-3-so-server-tell-me-about-yourself.html)
 * Spanish / Español
  * [Sysdig ¿La Herramienta Definitiva del Sysadmin en Linux? (agente404.com)]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
