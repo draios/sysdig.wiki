@@ -61,6 +61,10 @@ where:
     * i for inotify FDs
     * t for timer FDs
 
+At this point you should be able to understand the basics of sysdig output, but of course sysdig is a powerful tool that can show a lot of interesting things. These two blog posts will give you more details and context:
+ * [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
+ * [The Fascinating World of Linux System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
+
 ###Trace Files
 Sysdig lets you save the captured events to disk so that they can be analyzed at a later time. The syntax is the following:
 
