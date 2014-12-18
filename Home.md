@@ -24,6 +24,8 @@ Sysdig Documentation Wiki
 * [User Guide](Sysdig User Guide)  
 * [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
 * [Cool Examples](Sysdig Examples)
+* [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
+* [Understanding System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
 
 ####Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
