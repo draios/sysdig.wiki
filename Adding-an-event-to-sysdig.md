@@ -5,7 +5,7 @@ This document contains the list of steps to follow in order to add a new event t
 Sysdig events can come from any place inside (and outside) the kernel, but for sake of simplicity we will make the assumption that the new event that we want to add comes from a tracepoint.
 
 ## Step 1: Define a new event ID
-The event ID needs to be added at the end of the ppm_event_type enumeration in [ppm_events_public.h](https://github.com/draios/sysdig/blob/master/driver/ppm_events_public.h). Make sure not to introduce gaps in the numbering, and make sure to always add **two** IDs, one for enter and one for exit. The exit event can be ignore, but it **needs** to be there.
+The event ID needs to be added at the end of the ppm_event_type enumeration in [ppm_events_public.h](https://github.com/draios/sysdig/blob/master/driver/ppm_events_public.h). Make sure not to introduce gaps in the numbering, and make sure to always add **two** IDs, one for enter and one for exit. The exit event can be ignored, but it **needs** to be there.
 
 Also, remember to increase PPM_EVENT_MAX.
 
