@@ -10,7 +10,7 @@ The event ID needs to be added at the end of the ppm_event_type enumeration in [
 Also, remember to increase PPM_EVENT_MAX.
 
 ## Step 2: Define the format of your event
-Add your event definition at the end of the g_event_info array in [driver/event_table.c](https://github.com/draios/sysdig/blob/master/driver/event_table.c) **AND** [libscap/event_table.c](https://github.com/draios/sysdig/blob/master/userspace/libscap/event_table.c). 
+Add your event definition at the end of the g_event_info array in [driver/event_table.c](https://github.com/draios/sysdig/blob/master/driver/event_table.c) **AND** [userspace/libscap/event_table.c](https://github.com/draios/sysdig/blob/master/userspace/libscap/event_table.c). 
 
 Yes, there are two copies of that file, and they need to be kept in sync. The reason is separation between user code and the kernel code, with the goal of potentially becoming part of the mainline kernel in the future.
 
