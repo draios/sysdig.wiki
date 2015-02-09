@@ -25,13 +25,13 @@ args =
 		name = "name1", 
 		description = "description1", 
 		argtype = "ipv4"
-                optional = true
+		optional = true
 	},
 	{
 		name = "name2", 
 		description = "description2", 
 		argtype = "string"
-                optional = false
+		optional = false
 	},
 }
 ```
