@@ -18,6 +18,10 @@ In order to be recognized as a chisel, a Lua script *must* export the following 
 * _args_: a table describing each of the chisel arguments, in the following format:
 
 ```lua 
+description = "a string containing the chisel verbose description"
+short_description = "a string that explains what the chisel does in a few words"
+category = "the chisel category"
+
 -- Chisel argument list
 args = 
 {
