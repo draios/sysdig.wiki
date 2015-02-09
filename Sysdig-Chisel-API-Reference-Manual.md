@@ -3,9 +3,10 @@
 sysdig chisels are Lua scripts that can be invoked from the sysdig command line, hook into the sysdig engine, and can be used to extend sysdig with advanced funcionality.
 
 Chisels talk with sysdig using three separate interfaces: 
-* the sysdig library, with functions to interact with the main program
-* the evt library, used to extract information from a captured event
-* a set of callbacks that get called when something interesting happens, e.g. when an event is received 
+* **Callbacks** a set of callbacks that get called when something interesting happens, e.g. when an event is received
+* **sysdig library**, with functions to interact with the main program
+* **evt library**, used to extract information from a captured event
+ 
 
 This page documents each of these interfaces.
 
@@ -17,25 +18,29 @@ In order to be recognized as a chisel, a Lua script *must* export the following 
 * _args_: a table describing each of the chisel arguments, in the following format:
 
 ```lua 
+-- Chisel argument list
 args = 
 {
 	{
 		name = "name1", 
 		description = "description1", 
 		argtype = "ipv4"
+                optional = true
 	},
 	{
 		name = "name2", 
 		description = "description2", 
 		argtype = "string"
+                optional = false
 	},
 }
 ```
 
 _Notes_: 
-* For each entry in the _args_ table, sysdig will expect an argument to be specified on the command line after the chisel name, and fail if the argument is not there.
-* Each argument in _args_ generates a call to the on_set_arg() callback.
+* If optional is set to true, sysdig expects the argument to be specified on the command line after the chisel name, and will fail if the argument is not there. 
+* Each argument in _args_ generates a call to the on_set_arg() callback. 
 * _args_ can be empty if the chisel doesn't require any argument. 
+* If more than 1 argument is provided the argument list for chisels must be encapsulated with "". E.g. sysdig -c chisel_name "arg1 arge2 arg3"
 
 ## Callbacks
 Callbacks are the way sysdig uses to notify a chisel that something has happened. Most callbacks don't need to be registered. Just include the function in the chisel and, if present, the engine will call it. The only exception is on_interval(), which needs to be registered with sysdig.set_interval_s() or sysdig.set_interval_ns().
