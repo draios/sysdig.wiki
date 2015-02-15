@@ -28,7 +28,7 @@ The simplest way to use sysdig is by invoking it without any argument. Doing thi
 
 By default, sysdig prints the information for each event on a single line, with the following format:
 
-```%evt.num %evt.time %evt.cpu %proc.name (%thread.tid) %evt.dir %evt.type %evt.args```
+```*%evt.num %evt.time %evt.cpu %proc.name (%thread.tid) %evt.dir %evt.type %evt.args```
 
 where:
 * evt.num is the incremental event number
