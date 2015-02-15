@@ -264,6 +264,34 @@ end
 
 We use chisel.set_filter() in on_init() to set a sysdig filter that keeps only enter events for the system call that we're interested in. At that point on_event is just a trivial counter increment. I recommend that you read the sysdig tutorial if you want to learn more about filtering.
 
+## Output
+
+Throughout this page we've used print to put information on the console.  Do that, make wonderful, custom-designed interfaces.  But, if you want to get lazy you can let sysdig do the work.
+
+```lua
+-- Chisel description
+description = "basic chisel"
+short_description = "basic"
+category = "misc"
+
+-- Chisel argument list
+args = {}
+
+-- initialization callback
+function on_init()
+    chisel.set_event_formatter("")
+
+    return true
+end
+
+-- Event parsing callback
+function on_event()
+    return true
+end
+```
+
+The empty string "" is equivalent to "default".  Otherwise, you can use the filtering syntax to specify which fields are displayed.
+
 That's it! I hope you enjoyed this tutorial. For more information, consult the [chisel API manual](sysdig Chisel API Reference Manual) and use the [existing chisels](https://github.com/draios/sysdig/tree/master/userspace/sysdig/chisels) as a reference. If you build something cool, don't forget to submit it to the community, through our [github repository](https://github.com/draios/sysdig) or the mailing list.
 
 Happy chiseling! 
