@@ -99,7 +99,7 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 **Installation Instructions**  
 1. Download the sysdig github repository to your local machine  
 2. Open a _Developer Command Prompt_ and navigate to the sysdig repository on your local machine  
-3. Run the following commands:
+3. Run the following commands (from the sysdig root dir e.g. <path/git>/sysdig/):
 
 ````
 md build
