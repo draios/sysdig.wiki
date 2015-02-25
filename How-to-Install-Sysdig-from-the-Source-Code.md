@@ -99,9 +99,13 @@ cmake -DCMAKE_BUILD_TYPE=Debug ..
 **Installation Instructions**  
 1. Download the sysdig github repository to your local machine  
 2. Open a _Developer Command Prompt_ and navigate to the sysdig repository on your local machine  
-3. Run the following commands (from the sysdig root dir e.g. <path/git>/sysdig/):
+3. Run the following below within the _Developer Command Prompt_ from the sysdig root dir  
+
+**Note:** _Developer Command Prompt_ normal location:  
+* "C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts"
 
 ````
+cd path_to/git/sysdig/
 md build
 cd build
 cmake -G "Visual Studio 12 Win64" ..
@@ -120,7 +124,7 @@ If you plan on making changes to the sysdig code, it can be handy to compile eve
 msbuild sysdig.sln /p:Configuration=Debug
 ```
 
-Also, if you want to use Visual Studio IDE, it is suggested to change the following settings:
+In addition, if you want to use the Visual Studio IDE then the following changes are suggested within settings:
 
 1. **Default project**: Make the project `sysdig` the *StartUp Project*
 1. **Command**: Change the *Debugging* / *Command* parameter to `$(SolutionDir)$(Configuration)\$(TargetFileName)`
