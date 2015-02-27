@@ -80,6 +80,33 @@ yum -y install kernel-devel-$(uname -r)
 ``` 
 yum -y install sysdig
 ``` 
+
+## Installation inside a Docker container
+
+sysdig can also run inside a Docker container.
+To guarantee a smooth deployment, the kernel headers must be installed in the host operating system, before running the agent.
+
+This can usually be done on Debian-like distributions with:
+
+```
+apt-get -y install linux-headers-$(uname -r)
+```
+
+Or, on RHEL-like distributions:
+
+```
+yum -y install kernel-devel-$(uname -r)
+```
+
+sysdig can then be run with:
+
+```
+docker pull sysdig/sysdig
+```
+
+```
+docker run --name sysdig --privileged -v /var/run/docker.sock:/host/var/run/docker.sock -v /dev:/host/dev -v /proc:/host/proc:ro -v /boot:/host/boot:ro -v /lib/modules:/host/lib/modules:ro -v /usr:/host/usr:ro sysdig/sysdig
+```
   
 ##Use sysdig as non-root##
 
