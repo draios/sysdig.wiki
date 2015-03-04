@@ -129,6 +129,27 @@ Return a string containing the name of the event source, either the trace file n
 Return a string with the output format that the user specified on the command line.
 The return value can be "normal" or "json".
 
+**sysdig.is_print_container_data()**
+
+_Available from version 0.1.98_
+
+A boolean value indicating if the -pc or -pcontainer sysdig flag has been provided.  Specifically this is used to switch the chisel from not printing or printing container information.  If true then the -pc or -pcontainer flag was used and false otherwise.
+
+**sysdig.get_container_table(filter)**
+
+_Available from version 0.1.98_
+
+Return the sysdig container table.
+
+A filter can be optionally passed as an input parameter to restrict the returned elements. The syntax of the filter is the one used for regular sysdig filters, but only the fd, proc, user and group filter families can be used.
+
+The following values are returned:
+* id: the container id. I.e. the unique identifier associated with this container.
+* name: the container name. I.e. the name provided by the creator.
+* image: the container image text. E.g. Ubuntu, mysql, haproxy, & etc
+* type: the container type. Supported types: (docker, lxc, & libvirt_lxc)
+* **Note**: (container.id == host) and/or (container.name == host) is the host and not any specific container.
+
 **sysdig.get_thread_table(filter)**
 
 _Available from version 0.1.88_
