@@ -7,6 +7,7 @@
 * [Manual Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#manual-installation)
 * [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
 * [Installation inside a Docker container](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#installation-inside-a-docker-container)
+* [Troubleshooting](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#troubleshooting)
 
 ## Requirements
 
@@ -52,13 +53,6 @@ apt-get -y install linux-headers-$(uname -r)
 3) Install sysdig
 ``` 
 apt-get -y install sysdig
-```
-
-Note: On Ubuntu 10.04 with customized upstream kernels (such as AWS) you may need to symlink the asm headers to the correct location:
-
-```
-ln -nsf /usr/src/linux-headers-`uname -r`/include/asm-x86 /usr/src/linux-headers-`uname -r`/include/asm
-apt-get -y install
 ```
 
 **CentOS, RHEL, Fedora, Amazon Linux**
@@ -141,3 +135,13 @@ usermod -aG sysdig bob
 2) Use `visudo` to edit the sudo-config. Add the line `%sysdig ALL= /path/to/sysdig` and save. The path is most likely `/usr/local/bin/sysdig`, but you can make sure by running `which sysdig`.
 
 3) Every member of the group sysdig is now allowed to use the `sudo` command, but only for the sysdig binary.
+
+##Troubleshooting##
+
+###Missing asm/asm-offsets.h###
+On Ubuntu 10.04 with customized upstream kernels (such as AWS) you may need to symlink the asm headers to the correct location:
+
+```
+ln -nsf /usr/src/linux-headers-`uname -r`/include/asm-x86 /usr/src/linux-headers-`uname -r`/include/asm
+apt-get -y install
+```
