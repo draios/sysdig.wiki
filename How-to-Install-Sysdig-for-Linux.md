@@ -52,7 +52,14 @@ apt-get -y install linux-headers-$(uname -r)
 3) Install sysdig
 ``` 
 apt-get -y install sysdig
-``` 
+```
+
+Note: On Ubuntu 10.04 with customized upstream kernels (such as AWS) you may need to symlink the asm headers to the correct location:
+
+```
+ln -nsf /usr/src/linux-headers-`uname -r`/include/asm-x86 /usr/src/linux-headers-`uname -r`/include/asm
+apt-get -y install
+```
 
 **CentOS, RHEL, Fedora, Amazon Linux**
 
