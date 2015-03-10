@@ -32,6 +32,33 @@ If you want to install the driver in the current kernel modules directory, then 
 make install_driver
 ```
 
+**Development Installation Instructions**  
+**Note:** It is suggested to develop from within a non-critical virtualized environment  
+1. Download the sysdig github repository to your local machine  
+2. From the command line, navigate to the sysdig repository on your local machine  
+3. Run the following commands to build, **but do not install**:  
+
+```
+mkdir build
+cd build
+cmake ..
+make
+```
+* Run sysdig from the following path as root {gitpath}/sysdig/build/userspace/sysdig
+
+**Development Kernel Module install/help**
+* sysdig-probe.ko is located in {gitpath}/sysdig/driver
+```
+# Check if the sysdig module is loaded
+lsmod | grep sysdig
+
+# Remove the sysdig kernel module
+rmmod sysdig_probe
+
+# Load the sysdig module
+insmod sysdig-probe.ko
+```
+
 **Build options**
 
 To manually specify the installation target directory, use:
