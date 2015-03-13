@@ -23,6 +23,7 @@ The following distributions are supported:
 * Amazon Linux, any version available from the AWS Marketplace 
 * Oracle Linux, from 6
 * Linux Mint, from 9
+* CoreOS
 
 ## Automatic Installation  
 To install sysdig automatically in one step, simply run the following command. This is the recommended installation method.
