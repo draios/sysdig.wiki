@@ -316,7 +316,7 @@ To get a list of all the events you can use in your filters, plus their paramete
 
 >$ sysdig –L
 
-And, for your reference, here’s the list, where ‘>’ indicates and enter event and ‘<’ indicates an exit event (*Note: The list changes with every new release, so make sure to use the program for the most updated one*):
+And, for your reference, here’s the list, where ‘>’ indicates an enter event and ‘<’ indicates an exit event (*Note: The list changes with every new release, so make sure to use the program for the most updated one*):
 
 ```
 > syscall(SYSCALLID ID, UINT16 nativeID)
