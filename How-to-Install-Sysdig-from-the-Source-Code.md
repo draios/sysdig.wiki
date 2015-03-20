@@ -114,6 +114,25 @@ If you plan on making changes to the sysdig code, it can be handy to compile eve
 ```
 cmake -DCMAKE_BUILD_TYPE=Debug ..
 ```
+## Vagrant
+
+This basic Vagrantfile will instantiate an Ubuntu 13.10 build environment, populating it with all necessary software requirements:
+```ruby
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+
+Vagrant.configure(2) do |config|
+
+  config.vm.box = "utopic64"
+  config.vm.box_url = "https://cloud-images.ubuntu.com/vagrant/utopic/current/utopic-server-cloudimg-amd64-vagrant-disk1.box"
+
+  config.vm.provision "shell", inline: <<-SHELL
+    sudo apt-get update
+    sudo apt-get -y install linux-headers-$(uname -r) cmake g++ git
+  SHELL
+end
+```
+You may now proceed with 'Installation Instructions' in the Linux section above.
 
 ## Windows
 
