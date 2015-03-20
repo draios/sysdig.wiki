@@ -32,8 +32,15 @@ as ASCII:
 * List all the incoming connections that are not served by apache.
 > sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
 
+####Application
+* See all the GET HTTP requests made by the machine
+> sudo sysdig -s 2000 -A -c echo_fds fd.port=80 and evt.buffer contains GET
+
+* See all the SQL select queries made by the machine
+> sudo sysdig -s 2000 -A -c echo_fds evt.buffer contains SELECT 
+
 * See queries made via apache to an external MySQL server happening in real time
-> sysdig -A -c echo_fds fd.sip=192.168.30.5 and proc.name=apache2 and evt.buffer contains SELECT
+> sysdig -s 2000 -A -c echo_fds fd.sip=192.168.30.5 and proc.name=apache2 and evt.buffer contains SELECT
 
 ####Disk I/O
 * See the top processes in terms of disk bandwidth usage
