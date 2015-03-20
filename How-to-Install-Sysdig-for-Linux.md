@@ -34,6 +34,22 @@ To install sysdig automatically in one step, simply run the following command. T
 curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sudo bash
 ```
 
+## Installation inside CoreOS
+1) Enter toolbox
+```
+toolbox --bind=/dev
+```
+
+2) Install the client binary
+```
+curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | bash
+```
+
+3) Load the kernel module
+```
+sysdig-probe-loader
+```
+
 ## Manual Installation
  
 **Debian, Ubuntu**
