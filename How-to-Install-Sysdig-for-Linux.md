@@ -7,7 +7,6 @@
 * [Manual Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#manual-installation)
 * [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
 * [Installation inside a Docker container](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#installation-inside-a-docker-container)
-* [Installation inside CoreOS](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#installation-inside-coreos)
 * [Troubleshooting](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#troubleshooting)
 
 ## Requirements
@@ -110,22 +109,6 @@ docker pull sysdig/sysdig
 
 ```
 docker run -i -t --name sysdig --privileged -v /var/run/docker.sock:/host/var/run/docker.sock -v /dev:/host/dev -v /proc:/host/proc:ro -v /boot:/host/boot:ro -v /lib/modules:/host/lib/modules:ro -v /usr:/host/usr:ro sysdig/sysdig
-```
-
-## Installation inside CoreOS
-1) Enter toolbox
-```
-toolbox --bind=/dev
-```
-
-2) Install the client binary
-```
-curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | bash
-```
-
-3) Load the kernel module
-```
-sysdig-probe-loader
 ```
 
 ##Use sysdig as non-root##
