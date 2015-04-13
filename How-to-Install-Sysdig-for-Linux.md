@@ -87,7 +87,7 @@ yum -y install sysdig
 ## Installation inside a Docker container
 
 sysdig can also run inside a Docker container.
-To guarantee a smooth deployment, the kernel headers must be installed in the host operating system, before running the agent.
+To guarantee a smooth deployment, the kernel headers must be installed in the host operating system, before running sysdig.
 
 This can usually be done on Debian-like distributions with:
 
