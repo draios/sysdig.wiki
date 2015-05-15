@@ -107,7 +107,10 @@ For numeric fields, this is the aggregation that the engine performs when adding
 **is_sorting**  
 If this field is set to _true_, the view will be sorted by this column.
 
-## Putting things together: a working example
+## Views Location
+Default csysdig views can be found in the sysdig chisel folder, _/usr/share/sysdig/chisels_. Alternatively, you can add your own views in ~/.chisels and csysdig will pick them up.
+
+## Putting Things Together: a Working Example
 Let's finish this manual with a simple working example: a view that will list all the processes that have opened files in /etc, sorted by the number of files that they opened.
 
 ```lua
