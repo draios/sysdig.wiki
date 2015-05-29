@@ -32,6 +32,25 @@ as ASCII:
 * List all the incoming connections that are not served by apache.
 > sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
 
+####Containers
+* View the CPU usage of the processes running inside the wordpress1 container 
+> sudo sysdig -pc -c topprocs_cpu container.name=wordpress1
+
+* View the network bandwidth usage of the processes running inside the wordpress1 container 
+> sudo sysdig -pc -c topprocs_net container.name=wordpress1
+
+* View the processes using most network bandwidth inside the wordpress1 container 
+> sudo sysdig -pc -c topprocs_net container.name=wordpress1
+
+* View the top files in terms of I/O bytes inside the wordpress1 container 
+> sudo sysdig -pc -c topfiles_bytes container.name=wordpress1
+
+* View the top network connections inside the wordpress1 container 
+> sudo sysdig -pc -c topconns container.name=wordpress1
+
+* Show all the interactive commands executed inside the wordpress1 container
+> sudo sysdig -pc -c spy_users container.name=wordpress1
+
 ####Application
 * See all the GET HTTP requests made by the machine
 > sudo sysdig -s 2000 -A -c echo_fds fd.port=80 and evt.buffer contains GET
