@@ -6,5 +6,5 @@ Csysdig is part of the sysdig package, so it will be included when you install s
 
 Here are some resources to get you started with csysdig:
 - A [3 minute video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8) offering a good overview of the tool functionality.
-- The [man page] https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md
+- The [man page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md)
 - An [overview of the csysdig architecture](Csysdig View Format Reference), including a tutorial that shows how to customize it.
