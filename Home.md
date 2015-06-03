@@ -1,6 +1,6 @@
 ![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Home?pixel)
 
-Welcome to **sysdig** - an open source system-level exploration and troubleshooting tool! Here you can find information about the tool and its APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
+Welcome to **sysdig** - an open source system-level exploration and troubleshooting tool! Here you can find information about the tool, its curses UI csysdig and their APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
 
 Support / Join the Community
 ---
@@ -17,7 +17,8 @@ Like what sysdig is doing? [Sysdig Cloud is hiring] (http://sysdigcloud.com/jobs
 Sysdig Documentation Wiki
 ---
 ####Overview
-* [About Sysdig](Sysdig Overview) - Why we built it, and what it can do.
+* [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
+* [About Csysdig](Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
 
 ####Sysdig Documentation
@@ -26,6 +27,10 @@ Sysdig Documentation Wiki
 * [Cool Examples](Sysdig Examples)
 * [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
 * [Understanding System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
+
+####Csysdig Documentation
+* [Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md)  
+* [Customizing and extending csysdig](Csysdig View Format Reference)
 
 ####Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
