@@ -109,6 +109,12 @@ Or, if zlib is installed in a non-standard path:
 cmake -DUSE_BUNDLED_ZLIB=OFF -DZLIB_PREFIX=/opt/superzlib ..
 ```
 
+By default the bundled version of ncurses will be built and linked statically. If you prefer to use the system one, then you can do:
+
+```
+cmake -DUSE_BUNDLED_NCURSES=OFF ..
+```
+
 If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
 
 ```
