@@ -2,6 +2,9 @@
 
 Csysdig leverages the sysdig collection system, but exports it in a user interface that you can imagine as a combination of many popular command line monitoring tools: tools like strace, tcpdump, htop, iftop and lsof.
 
-This [3 minute presentation video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8) offers a good introduction to sysdig.
-
 Csysdig is part of the sysdig package, so it will be included when you install sysdig on your machine.
+
+Here are some resources to get you started with csysdig:
+- A [3 minute video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8) offering a good overview of the tool functionality.
+- The [man page] https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md
+- An [overview of the csysdig architecture](Csysdig View Format Reference), including a tutorial that shows how to customize it.
