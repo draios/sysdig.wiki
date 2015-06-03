@@ -1,6 +1,6 @@
 ![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Home?pixel)
 
-Welcome to **sysdig** - an open source system-level exploration and troubleshooting tool! Here you can find information about the tool, its curses UI csysdig and their APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
+Welcome to **sysdig** - an open source system-level exploration and troubleshooting tool! Here you can find information about the tool, its curses UI **csysdig** and their APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
 
 Support / Join the Community
 ---
