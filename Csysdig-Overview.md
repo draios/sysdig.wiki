@@ -1,6 +1,6 @@
-###Universal System Visibility With Native Container Support
+##Universal System Visibility With Native Container Support
 
-##Csysdig is essentially a simple, intuitive, and fully customizable curses UI for sysdig
+####Csysdig is a simple, intuitive, and fully customizable curses UI for sysdig
 
 Csysdig leverages the sysdig collection system, but exports it in a user interface that you can imagine as a combination of many popular command line monitoring tools: tools like strace, tcpdump, htop, iftop and lsof.
 
