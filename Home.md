@@ -10,9 +10,9 @@ Support / Join the Community
 
 Sysdig Cloud
 ---
-Sysdig is proudly supported by [Sysdig Cloud] (http://sysdigcloud.com).  
+Want a distributed version of sysdig with dashboards and alerts? Check out [Sysdig Cloud] (http://sysdig.com).  
   
-Like what sysdig is doing? [Sysdig Cloud is hiring] (http://sysdigcloud.com/jobs/).  
+Like what sysdig is doing? [We are hiring] (http://sysdig.com/jobs/).  
   
 Sysdig Documentation Wiki
 ---
