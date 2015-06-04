@@ -1,4 +1,4 @@
-###csysdig offers a simple, intuitive, and fully customizable curses UI for sysdig
+###Csysdig offers a simple, intuitive, and fully customizable curses UI for sysdig
 
 Csysdig leverages the sysdig collection system, but exports it in a user interface that you can imagine as a combination of many popular command line monitoring tools: tools like strace, tcpdump, htop, iftop and lsof.
 
