@@ -1,12 +1,5 @@
 ![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Home?pixel)
 #Welcome to the **sysdig** wiki!
-
-**Sysdig** is a universal system visibility tool with native support for containers:  
-`~$ sysdig`
-
-**Csysdig** is a simple, intuitive, and fully customizable curses UI for sysdig:  
-`~$ csysdig`
-
 On this wiki, you can find information about sysdig, csysdig, and their APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
 
 Support / Join the Community
@@ -23,6 +16,12 @@ Like what sysdig is doing? [We are hiring] (http://sysdig.com/jobs/).
   
 Sysdig Documentation Wiki
 ---
+**Sysdig** is a universal system visibility tool with native support for containers:  
+`~$ sysdig`
+
+**Csysdig** is a simple, intuitive, and fully customizable curses UI for sysdig:  
+`~$ csysdig`
+
 ####Getting Started
 * [Getting Started] (Getting Started) - how to start using sysdig right now.
 
