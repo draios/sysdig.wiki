@@ -16,6 +16,11 @@ yum clean expire-cache
 yum -y install sysdig
 ```
 
+**OSX
+```
+brew upgrade sysdig
+```
+
 ##Uninstallation
 
 Here are the instructions for the various distributions.
