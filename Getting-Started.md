@@ -9,15 +9,15 @@ The easiest way to get started using sysdig is with **csysdig**:
 
 `~$ csysdig`
 
-Csysdig is a **simple, intuitive, and fully customizable curses UI for sysdig**. Here's an [overview of csysdig] (https://github.com/draios/sysdig/wiki/Csysdig%20Overview) including a video and the man page.
+Csysdig is a **simple, intuitive, and fully customizable curses UI for sysdig**. We highly recommend you just try running csysdig and playing around with it for yourself. Here's an [overview of csysdig] (https://github.com/draios/sysdig/wiki/Csysdig%20Overview) including a video and the man page.
 
 You can also run sysdig in its raw form:
 
 `~$ sysdig`
 
-Here's an [overview of sysdig] (https://github.com/draios/sysdig/wiki/Sysdig%20Overview) and a [user guide] (https://github.com/draios/sysdig/wiki/Sysdig%20User%20Guide) to get you started.
+To take advantage of this information, you'll want to learn how to use filters and chisels. Here's an [overview of sysdig] (https://github.com/draios/sysdig/wiki/Sysdig%20Overview) and a [user guide] (https://github.com/draios/sysdig/wiki/Sysdig%20User%20Guide) to get you started.
 
-And finally, here are some other resources to help get you off to a good start:
+And finally, here are some other resources that tend to be helpful for new sysdig users:
 
 ### Videos
 [Sysdig Youtube channel] (https://www.youtube.com/channel/UCDbiexphNqm5BkSFpQuxRAA)
