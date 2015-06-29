@@ -15,7 +15,7 @@ You can also run sysdig in its raw form:
 
 `~$ sysdig`
 
-To take advantage of this information, you'll want to learn how to use filters and chisels. Here's an [overview of sysdig] (https://github.com/draios/sysdig/wiki/Sysdig%20Overview) and a [user guide] (https://github.com/draios/sysdig/wiki/Sysdig%20User%20Guide) to get you started.
+To take advantage of this information, you'll want to learn how to use filters and chisels. Here are some [cool examples] (Sysdig Examples) to get you started. You might also want to check out this [overview of sysdig] (https://github.com/draios/sysdig/wiki/Sysdig%20Overview) and the [user guide] (https://github.com/draios/sysdig/wiki/Sysdig%20User%20Guide).
 
 And finally, here are some other resources that tend to be helpful for new sysdig users:
 
