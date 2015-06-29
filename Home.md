@@ -16,6 +16,9 @@ Like what sysdig is doing? [We are hiring] (http://sysdig.com/jobs/).
   
 Sysdig Documentation Wiki
 ---
+####Getting Started
+* [Getting Started With Sysdig] (Getting Started)
+
 ####Overview
 * [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
 * [About Csysdig](Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
