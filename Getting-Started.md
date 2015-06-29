@@ -25,7 +25,7 @@ And finally, here are some other resources that tend to be helpful for new sysdi
 * Sysdig intro video: https://www.youtube.com/watch?v=TX6Y8E9ijkk
 
 ### Support documents
-[Sysdig wiki] (https://github.com/draios/sysdig/wiki)
+[Full sysdig wiki] (https://github.com/draios/sysdig/wiki)
 * [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
 * [User Guide](Sysdig User Guide)  
 * [Cool Sysdig Examples](Sysdig Examples)
