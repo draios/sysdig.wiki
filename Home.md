@@ -17,7 +17,7 @@ Like what sysdig is doing? [We are hiring] (http://sysdig.com/jobs/).
 Sysdig Documentation Wiki
 ---
 ####Getting Started
-* [Getting Started With Sysdig] (Getting Started)
+* [Getting Started] (Getting Started) - Jump into the deep end: minimal instructions on how to start using sysdig right now.
 
 ####Overview
 * [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
