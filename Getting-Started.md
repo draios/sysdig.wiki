@@ -2,7 +2,7 @@ Welcome to **sysdig**! Sysdig is a universal system visibility tool with native 
 
 First, if you haven't already, you'll need to [install sysdig] (http://www.sysdig.org/install/).
 
-Once installed, the easiest way to get started using sysdig is with *csysdig*:
+Once installed, the easiest way to get started using sysdig is with **csysdig**:
 
 `~$ csysdig`
 
