@@ -1,12 +1,15 @@
-Welcome to **sysdig**! Sysdig is a universal system visibility tool with native support for containers. If this is your first time trying to use sysdig, then you've come to the right place.
+Welcome to **sysdig**! Sysdig is a **universal system visibility tool with native support for containers**. If this is your first time trying to use sysdig, then you've come to the right place.
+
+### Install
 
 First, if you haven't already, you'll need to [install sysdig] (http://www.sysdig.org/install/).
 
-Once installed, the easiest way to get started using sysdig is with **csysdig**:
+### Running Sysdig
+The easiest way to get started using sysdig is with **csysdig**:
 
 `~$ csysdig`
 
-Csysdig is a simple, intuitive, and fully customizable curses UI for sysdig. Here's an [overview of csysdig] (https://github.com/draios/sysdig/wiki/Csysdig%20Overview) including a video and the man page.
+Csysdig is a **simple, intuitive, and fully customizable curses UI for sysdig**. Here's an [overview of csysdig] (https://github.com/draios/sysdig/wiki/Csysdig%20Overview) including a video and the man page.
 
 You can also run sysdig in its raw form:
 
