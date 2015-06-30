@@ -27,7 +27,8 @@ And finally, here are some other resources that tend to be helpful for new sysdi
 ### Support documents
 [Full sysdig wiki] (Home)
 * [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
-* [User Guide](Sysdig User Guide)  
+* [About Csysdig] (Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
+* [Sysdig User Guide](Sysdig User Guide)  
 * [Cool Sysdig Examples](Sysdig Examples)
 * [Csysdig Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md) 
 * [Sysdig Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
