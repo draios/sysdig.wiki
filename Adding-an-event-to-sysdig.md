@@ -69,3 +69,6 @@ If your event requires special parsing or contains information that influences s
 ## Step 7: add filter fields
 
 If you want to add new filter fields related to your event, the place to edit is [libsinsp/filterchecks.cpp](https://github.com/draios/sysdig/blob/master/userspace/libsinsp/filterchecks.cpp). This is the file where currently every filter field is implemented, and you can use the existing filtering classes as references.
+
+## An example
+[This commit](https://github.com/draios/sysdig/commit/a353da7dfac9a2862b52008ef7b0f2a23bae339b) adds the support of the setns system call to the driver. It offers a good summary of the step listed above.
