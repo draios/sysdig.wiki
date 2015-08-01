@@ -4,6 +4,7 @@
 
 Got another interesting idea? Anything that you would find useful and that isn't here? Feel free to add to this list, or send a message to the [sysdig mailing](https://groups.google.com/forum/#!forum/sysdig) list to discuss!
   
+_Note_: make sure you also take a look at [csysdig](https://www.youtube.com/watch?v=UJ4wVrbP-Q8), which packs a lot of useful functionality into a simple to use UI.  
 _Note_: the command lines on this page return live data. However, you can use them with trace files too by just adding the -r<filename> switch.  
 _Note_: if you need a list of basic sysdig commands, for instance to learn how to create a trace file, see the [quick reference guide](sysdig Quick Reference Guide#wiki-basic-command-list)
   
@@ -151,4 +152,3 @@ as ASCII:
 * Applied use of sysdig for forensics analysis:
   * [Fishing for Hackers: Analysis of a Linux Server Attack](http://draios.com/fishing-for-hackers/)
   * [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
-
