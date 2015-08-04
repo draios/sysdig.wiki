@@ -78,7 +78,7 @@ Other Resources
  * [LinuxTips: Entendendo e utilizando o Sysdig (youtube.com)]  (https://www.youtube.com/watch?v=fwTB0NCeGQ8&feature=youtu.be)
  * [sysdig - exemplos de uso] (http://joaomarcucci.blogspot.com.br/2014/12/sysdig-exemplos-de-uso.html)
 * Russian / русский язык
- * [Sysdig — инструмент для диагностики Linux-систем (habrahabr.ru)]  (http://blog.selectel.ru/sysdig-instrument-dlya-diagnostiki-linux-sistem/)
+ * [Sysdig — инструмент для диагностики Linux-систем (blog.selectel.ru)]  (http://blog.selectel.ru/sysdig-instrument-dlya-diagnostiki-linux-sistem/)
 * Turkish / Türk
  * [Sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı (syslogs.org)] 
 (http://www.syslogs.org/sysdig-sistem-seviyesi-analiz-ve-sorun-giderme-araci/)
