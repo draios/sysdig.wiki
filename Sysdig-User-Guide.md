@@ -74,6 +74,16 @@ If you want to limit the number of events saved to the file to 100, you can use 
 
 >$ sysdig –n 100 –w myfile.scap
 
+The -C command line flag lets you split a capture into files of a specific size. For example, use this to generate files that are 1MB in size:
+
+> sudo sysdig -C 1 -w dump.scap
+
+You can combine the -C flag with the -W one to tell sysdig how many files to keep. For example, this command line captures events into files that are 1MB in size, and keeps only the last 5 files on disk:
+
+> sudo sysdig -C 1 -W 5 -w dump.scap
+
+[See here for more details on using file rotation for continuous capture.] (https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
+
 Reading a previously saved trace file can be done with the –r flag:
 
 >$ sysdig –r myfile.scap
