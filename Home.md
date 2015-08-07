@@ -29,24 +29,29 @@ Sysdig Documentation Wiki
 * [About Csysdig](Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
 
-####Sysdig Documentation
-* [User Guide](Sysdig User Guide)  
-* [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
-* [Cool Examples](Sysdig Examples)
-* [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
-* [Understanding System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
-
-####Csysdig Documentation
-* [3 minute overview video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8)
-* [Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md)  
-* [Customizing and extending csysdig](Csysdig View Format Reference)
-
 ####Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
 * [Install Sysdig (limited Windows/OSX version)](How to Install Sysdig for Windows and OSX)  
 * [Latest Packages] (Latest Packages)
 * [Compile the Source Code](How to Install Sysdig from the Source Code)  
 * [Update/Uninstall Sysdig](Sysdig Update and Uninstall)  
+
+####Sysdig Documentation
+* [User Guide](Sysdig User Guide)  
+* [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
+* [Cool Examples](Sysdig Examples)
+* Helpful blog posts
+ * [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
+ * [Understanding System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
+ * [Sysdig for Logs] (https://sysdig.com/sysdig-plus-logs/)
+ * [Sysdig for ps, lsof, and netstat - plus time travel] (https://sysdig.com/ps-lsof-netstat-time-travel/)
+ * [Sysdig for Containers] (https://sysdig.com/let-light-sysdig-adds-container-visibility/)
+ * [Continuous Capture with File Rotation] (https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
+
+####Csysdig Documentation
+* [3 minute overview video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8)
+* [Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md)  
+* [Customizing and extending csysdig](Csysdig View Format Reference)
 
 ####Chisels Documentation
 * [User Guide](Chisels User Guide)
