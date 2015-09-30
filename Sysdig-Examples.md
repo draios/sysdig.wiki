@@ -34,6 +34,12 @@ as ASCII:
 > sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
 
 ####Containers
+* View the list of containers running on the machine and their resource usage 
+> sudo csysdig -vcontainers
+
+* View the list of processes with container context 
+> sudo csysdig -pc
+
 * View the CPU usage of the processes running inside the wordpress1 container 
 > sudo sysdig -pc -c topprocs_cpu container.name=wordpress1
 
