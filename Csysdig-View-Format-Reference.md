@@ -133,36 +133,45 @@ Let's finish this manual with a simple working example: a view that will list al
 ```lua
 view_info = 
 {
-	id = "test_etc_open",
-	name = "/etc Open Count",
-	description = "This is a test view that shows how many times each process opens a file in /etc.",
-	view_type = "table",
-	filter = "evt.type=open and fd.name contains /etc",
-	applies_to = {"", "proc.pid"},
-	drilldown_target = "files",
-	use_defaults = true,
-	columns = 
-	{
-		{
-			name = "NA",
-			field = "proc.pid",
-			is_key = true
-		},
-		{
-			is_sorting = true,
-			name = "OPEN COUNT",
-			field = "evt.count",
-			description = "The number times the process has opened files in /etc.",
-			colsize = 12,
-			aggregation = "SUM"
-		},
-		{
-			name = "Command",
-			description = "The full command line of the process.",
-			field = "proc.exeline",
-			colsize = 200
-		}
-	}
+    id = "test_etc_open",
+    name = "/etc Open Count",
+    description = "This is a test view that shows how many times each process opens a file in /etc.",
+    view_type = "table",
+    filter = "evt.type=open and fd.name contains /etc",
+    applies_to = {"", "proc.pid"},
+    drilldown_target = "files",
+    use_defaults = true,
+    columns = 
+    {
+        {
+            name = "NA",
+            field = "proc.pid",
+            is_key = true
+        },
+        {
+            is_sorting = true,
+            name = "OPEN COUNT",
+            field = "evt.count",
+            description = "The number times the process has opened files in /etc.",
+            colsize = 12,
+            aggregation = "SUM"
+        },
+        {
+            name = "Command",
+            description = "The full command line of the process.",
+            field = "proc.exeline",
+            colsize = 200
+        }
+    },
+    actions = 
+    {
+        {
+            hotkey = "k",
+            command = "kill %proc.pid",
+            description = "kill",
+            wait_finish = false
+        },
+    },
 }
 ```
 
