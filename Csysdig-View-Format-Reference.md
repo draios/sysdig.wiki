@@ -81,6 +81,9 @@ This flag determines what happens when one of the column fields is not present f
 **columns**  
 The list of columns for this view. See the next section.
 
+**Actions**  
+The list of hotkey actions for this view. See the Action Fields section below.
+
 ### Column Fields
 
 **name**  
@@ -106,6 +109,20 @@ For numeric fields, this is the aggregation that the engine performs when adding
 
 **is_sorting**  
 If this field is set to _true_, the view will be sorted by this column.
+
+### Action Fields
+
+**hotkey**  
+The key associated with this action. Pressing the key in csysdig when this view is loaded will cause the action to start.
+
+**command**  
+The command line executed when the key is pressed. The command line can contain any of the views field, with the syntax _%field_. For example, assuming that the view contains a proc.pid column, you can include its value like this: "kill -9 %proc.pid".
+
+**description**  
+A human readable short description of the hotkey action, which will be shown when F7 or F8 are pressed.
+
+**wait_finish**  
+'false' if the executed command should return immediately. 'true' if the user should hit enter before returning to csysdig (so that he has time to read the output). This field is optional and the default value is true.
 
 ## Views Location
 Default csysdig views can be found in the sysdig chisel folder, _/usr/share/sysdig/chisels_. Alternatively, you can add your own views in ~/.chisels and csysdig will pick them up.
