@@ -180,5 +180,6 @@ Note how:
 - applies to is {"", "proc.pid"}. This means that the view will appear in the main view selector and when you drill down in a process.
 - drilldown_target is set to "files", a view that will show us the list of files that the selected process is opening in /etc. A nice exploration sequence! ;-)
 - the view has three columns, two of which are visible, and is sorted by the _OPEN COUNT_ column.
+- the view has an action, which lets you kill the selected process and is triggered by pressing the 'k' key.
 
 Now you just have to save this view in ~/.chisels (remember to give it a .lua extension), and you will be ready to enjoy your exploration!
