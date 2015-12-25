@@ -144,7 +144,7 @@ You may now proceed with 'Installation Instructions' in the Linux section above.
 
 **Requirements**
 * Windows 7 SP1 (x86 and x64) or higher
-* Visual Studio Express 2013 for Windows Desktop ([download page](http://www.visualstudio.com/downloads/download-visual-studio-vs#d-express-windows-desktop))
+* Visual Studio Express 2015 for Windows Desktop ([download page](http://www.visualstudio.com/downloads/download-visual-studio-vs#d-express-windows-desktop))
 * cmake for Windows ([download page](http://www.cmake.org/cmake/resources/software.html))
 
 
@@ -154,20 +154,20 @@ You may now proceed with 'Installation Instructions' in the Linux section above.
 3. Run the following below within the _Developer Command Prompt_ from the sysdig root dir  
 
 **Note:** _Developer Command Prompt_ normal location:  
-* "C:\Program Files (x86)\Microsoft Visual Studio 12.0\Common7\Tools\Shortcuts"
+* "C:\Program Files (x86)\Microsoft Visual Studio 14.0\Common7\Tools\Shortcuts"
 
 ````
 cd path_to/git/sysdig/
 md build
 cd build
-cmake -G "Visual Studio 12 Win64" ..
+cmake -G "Visual Studio 14 Win64" ..
 msbuild sysdig.sln /p:Configuration=Release
 ````
 
 The previous steps compile sysdig as a 64bit executable. If you want to build a 32bit executable, replace the `cmake` command with
 
 ````
-cmake -G"Visual Studio 12" ..
+cmake -G"Visual Studio 14" ..
 ````
 
 If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
