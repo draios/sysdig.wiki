@@ -1,5 +1,3 @@
-![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Examples?pixel)
-
 ####This is an ever growing list of cool things you can do with sysdig commands.  
 
 Got another interesting idea? Anything that you would find useful and that isn't here? Feel free to add to this list, or send a message to the [sysdig mailing](https://groups.google.com/forum/#!forum/sysdig) list to discuss!
