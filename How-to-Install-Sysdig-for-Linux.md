@@ -1,5 +1,3 @@
-![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/How-to-Install-Sysdig-for-Linux?pixel)
-
 **NOTE**: Run all commands as root or with sudo. See bottom of the page for instructions on how to use sysdig as non-root after installation.
 
 ## Table of Contents
