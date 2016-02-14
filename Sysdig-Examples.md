@@ -98,9 +98,6 @@ as ASCII:
 * See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
 
-* See the top processes for CPU 0
-> sysdig -c topprocs_cpu evt.cpu=0
-
 * Observe the standard output of a process
 > sysdig -s4096 -A -c stdout proc.name=cat
 
