@@ -1,5 +1,3 @@
-![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Quick-Reference-Guide?pixel)
-
 **Table of Contents**  
 * [Command Format](#wiki-command-format)  
 * [Command Options](#wiki-command-options)  

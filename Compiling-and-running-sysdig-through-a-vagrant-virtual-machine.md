@@ -1,5 +1,3 @@
-![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Compiling-and-running-sysdig-through-a-vagrant-virtual-machine?pixel)
-
 ## Install the dependencies on your host machine.
 
 ### Vagrant
