@@ -1,5 +1,3 @@
-![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-Overview?pixel)
-
 ###Sysdig is a simple tool for deep system visibility, with native support for containers.
 We built sysdig to give you _easy access_ to the actual behavior of your Linux systems and containers. Honestly, the best way to understand sysdig is to [try it](http://www.sysdig.org/install/) - its super easy! Or here's a quick video introduction to csysdig, the curses-based UI for sysdig:
 https://www.youtube.com/watch?v=UJ4wVrbP-Q8  
