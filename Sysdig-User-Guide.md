@@ -111,7 +111,7 @@ Now that we took care of the basics, let’s start having some fun. Sysdig’s f
 21383 13:10:15.385020047 1 cat (8298) > close fd=3(<f>/etc/ld.so.cache)  
 21384 13:10:15.385020556 1 cat (8298) < close res=0  
 
-As you can see, sysdig doesn’t attach to processes. It just captures everything and then lets you filter out what you’re not interested in. Filter statements can use the standard comparison operators(=, !=, <, <=, >, >=, contains) and can be combined using Boolean operators (and, or and not) and brackets. For example
+As you can see, sysdig doesn’t attach to processes. It just captures everything and then lets you filter out what you’re not interested in. Filter statements can use comparison operators(=, !=, <, <=, >, >=, contains, icontains, exists) and can be combined using Boolean operators (and, or and not) and brackets. For example
 
 >$ sysdig proc.name=cat or proc.name=vi
 
