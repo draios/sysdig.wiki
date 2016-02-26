@@ -42,7 +42,7 @@ _Notes_:
 * If optional is set to true, sysdig expects the argument to be specified on the command line after the chisel name, and will fail if the argument is not there. 
 * Each argument in _args_ generates a call to the on_set_arg() callback. 
 * _args_ can be empty if the chisel doesn't require any argument. 
-* If more than 1 argument is provided the argument list for chisels must be encapsulated with "". E.g. sysdig -c chisel_name "arg1 arge2 arg3"
+* If more than 1 argument is provided the argument list for chisels must be encapsulated with "". E.g. sysdig -c chisel_name "arg1 arg2 arg3"
 
 ## Callbacks
 Callbacks are the way sysdig uses to notify a chisel that something has happened. Most callbacks don't need to be registered. Just include the function in the chisel and, if present, the engine will call it. The only exception is on_interval(), which needs to be registered with sysdig.set_interval_s() or sysdig.set_interval_ns().
