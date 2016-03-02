@@ -39,7 +39,7 @@ args =
 ```
 
 _Notes_: 
-* If optional is set to true, sysdig expects the argument to be specified on the command line after the chisel name, and will fail if the argument is not there. 
+* If optional is set to false, sysdig expects the argument to be specified on the command line after the chisel name, and will fail if the argument is not there. 
 * Each argument in _args_ generates a call to the on_set_arg() callback. 
 * _args_ can be empty if the chisel doesn't require any argument. 
 * If more than 1 argument is provided the argument list for chisels must be encapsulated with "". E.g. sysdig -c chisel_name "arg1 arg2 arg3"
