@@ -26,7 +26,7 @@ As the name suggests, table views are perfect to render information that is tabu
 
 ### List Views
 
-Think about a table view as an array. When you throw something at it, it will be appended at the end. This image shows how a list view works:
+Think about a list view as an array. When you throw something at it, it will be appended at the end. This image shows how a list view works:
 
 [[images/arch_list.png]]
 
