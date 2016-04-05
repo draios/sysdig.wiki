@@ -5,7 +5,16 @@ Got another interesting idea? Anything that you would find useful and that isn't
 _Note_: make sure you also take a look at [csysdig](https://www.youtube.com/watch?v=UJ4wVrbP-Q8), which packs a lot of useful functionality into a simple to use UI.  
 _Note_: the command lines on this page return live data. However, you can use them with trace files too by just adding the -r<filename> switch.  
 _Note_: if you need a list of basic sysdig commands, for instance to learn how to create a trace file, see the [quick reference guide](sysdig Quick Reference Guide#wiki-basic-command-list)
-  
+
+ * [Networking](#networking)
+ * [Containers](#containers)
+ * [Application](#application)
+ * [Disk I/O](#disk)
+ * [Processes and CPU usage](#process)
+ * [Performance and Errors](#performance)
+ * [Security](#security)
+
+<a name="networking"></a>
 ####Networking
 * See the top processes in terms of network bandwidth usage
 > sysdig -c topprocs_net
@@ -31,6 +40,7 @@ as ASCII:
 * List all the incoming connections that are not served by apache.
 > sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
 
+<a name="containers"></a>
 ####Containers
 * View the list of containers running on the machine and their resource usage 
 > sudo csysdig -vcontainers
@@ -56,6 +66,7 @@ as ASCII:
 * Show all the interactive commands executed inside the wordpress1 container
 > sudo sysdig -pc -c spy_users container.name=wordpress1
 
+<a name="application"></a>
 ####Application
 * See all the GET HTTP requests made by the machine
 > sudo sysdig -s 2000 -A -c echo_fds fd.port=80 and evt.buffer contains GET
@@ -66,6 +77,7 @@ as ASCII:
 * See queries made via apache to an external MySQL server happening in real time
 > sysdig -s 2000 -A -c echo_fds fd.sip=192.168.30.5 and proc.name=apache2 and evt.buffer contains SELECT
 
+<a name="disk"></a>
 ####Disk I/O
 * See the top processes in terms of disk bandwidth usage
 > sysdig -c topprocs_file
@@ -94,6 +106,7 @@ as ASCII:
 * Display I/O activity by FD type  
 > sysdig -c fdbytes_by fd.type
 
+<a name="process"></a>
 ####Processes and CPU usage
 * See the top processes in terms of CPU usage
 > sysdig -c topprocs_cpu
@@ -101,6 +114,7 @@ as ASCII:
 * Observe the standard output of a process
 > sysdig -s4096 -A -c stdout proc.name=cat
 
+<a name="performance"></a>
 ####Performance and Errors
 
 * See the files where most time has been spent
@@ -133,6 +147,7 @@ as ASCII:
 * Print the file I/O calls that have a latency greater than 1ms:
 > sysdig -c fileslower 1
 
+<a name="security"></a>
 ####Security
 
 * Show the directories that the user "root" visits
