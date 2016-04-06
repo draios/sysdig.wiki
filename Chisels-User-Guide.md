@@ -3,7 +3,7 @@ If you’ve used system tracing tools like dtrace, you’re probably familiar wi
 
 * A well known scripting language can be used instead of a custom one. In fact, sysdig’s chisels are Lua scripts. Lua is well known, powerful, stable and extremely efficient.
 * Chisels can leverage the broad collection of Lua libraries.
-* Chisels work well on live systems, but can also be used with trace files for offline analysis.  
+* Chisels work well on live systems, but can also be used with capture files for offline analysis.  
 
 To get the list of available chisels, just type
 
