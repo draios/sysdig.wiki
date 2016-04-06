@@ -2,7 +2,7 @@
 
 ###Table of Contents  
 * [The Basics](#wiki-the-basics)  
-* [Trace Files](#wiki-trace-files)  
+* [Capture Files](#wiki-capture-files)  
 * [Filtering](#wiki-filtering)  
 * [Output Formatting](#wiki-output-formatting)  
 * [Chisels](#wiki-chisels)
@@ -44,7 +44,7 @@ where:
 Not all of the system calls are currently decoded by sysdig. Non-decoded system calls are still shown in the output, but with no arguments.
 
 By looking at the output, you can immediately spot some key differences between this output and the strace one:
-* For most system calls, sysdig shows two separate entries: an enter one (marked with a ‘>’) and an exit one (marked with a ‘<’). This makes it easier to follow the trace in multi-process environments.
+* For most system calls, sysdig shows two separate entries: an enter one (marked with a ‘>’) and an exit one (marked with a ‘<’). This makes it easier to follow the output in multi-process environments.
 * File descriptors are resolved. This means that, whenever possible, the FD number is followed by a human-readable representation of the FD itself: the tuple for network connections, the name for files, and so on. 
 The exact format used to render an FD is the following: 
 num(\<type\>resolved_string)
@@ -65,7 +65,7 @@ At this point you should be able to understand the basics of sysdig output, but 
  * [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
  * [The Fascinating World of Linux System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
 
-###Trace Files
+###Capture Files
 Sysdig lets you save the captured events to disk so that they can be analyzed at a later time. The syntax is the following:
 
 >$ sysdig –w myfile.scap
@@ -84,16 +84,16 @@ You can combine the -C flag with the -W one to tell sysdig how many files to kee
 
 [See here for more details on using file rotation for continuous capture.] (https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
 
-Reading a previously saved trace file can be done with the –r flag:
+Reading a previously saved capture file can be done with the –r flag:
 
 >$ sysdig –r myfile.scap
 
 Note that sysdig saves a full snapshot of the OS in each capture file (running processes, open files, user names…), and this means that no information is lost when doing offline analysis.
-Note also that you can download a MAC and Windows version of sysdig. They won’t be able to do live capture, but they can be used to analyze trace files that have been captured under Linux.
+Note also that you can download a MAC and Windows version of sysdig. They won’t be able to do live capture, but they can be used to analyze capture files that have been gathered under Linux.
 
 ###Filtering
 
-Now that we took care of the basics, let’s start having some fun. Sysdig’s filtering system is powerful and versatile, and is designed to look for needles in a haystack. Filters are specified at the end of the command line, like in tcpdump, and can be applied to both a live capture or a trace file. For example, let’s look at the activity of a specific command, in this case cat:
+Now that we took care of the basics, let’s start having some fun. Sysdig’s filtering system is powerful and versatile, and is designed to look for needles in a haystack. Filters are specified at the end of the command line, like in tcpdump, and can be applied to both a live capture or a capture file. For example, let’s look at the activity of a specific command, in this case cat:
 > $ ./sysdig proc.name=cat  
 21368 13:10:15.384878134 1 cat (8298) < execve res=0 exe=cat args=index.html. tid=8298(cat) pid=8298(cat) ptid=1978(bash) cwd=/root fdlimit=1024  
 21371 13:10:15.384948635 1 cat (8298) > brk size=0  
@@ -892,7 +892,7 @@ Putting together filtering and output formatting makes sysdig a very flexible an
 
 >$ sysdig -A -s 65000 -p"%evt.buffer" "proc.name=cat and evt.type=write and fd.num=1"
 
-prints the standard output of a process (cat in this case). Note how we use the -A switch to render the result as a human readable string, and the –s switch to capture more than the usual 80 bytes of each write. Use -s with caution, it can generate huge trace files!
+prints the standard output of a process (cat in this case). Note how we use the -A switch to render the result as a human readable string, and the –s switch to capture more than the usual 80 bytes of each write. Use -s with caution, it can generate huge capture files!
 
 >$ sysdig -p"%user.name) %proc.name %proc.args" evt.type=execve and evt.arg.ptid=bash
 
