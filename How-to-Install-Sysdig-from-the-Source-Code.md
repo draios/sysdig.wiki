@@ -3,7 +3,7 @@
 ## Linux and OSX
 
 **Requirements**
-* GCC/G++ > 4.4 (Linux) or Clang (for OSX)
+* GCC/G++ > 4.8 (Linux) or Clang (for OSX)
 * Linux kernel headers
 * CMake > 2.8.2
 * For Linux, the following kernel options must be enabled (usually they are, unless a custom built kernel is used):
