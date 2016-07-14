@@ -49,6 +49,7 @@ Sysdig Documentation Wiki
  * [Sysdig for ps, lsof, and netstat - plus time travel] (https://sysdig.com/ps-lsof-netstat-time-travel/)
  * [Sysdig for Containers] (https://sysdig.com/let-light-sysdig-adds-container-visibility/)
  * [Continuous Capture with File Rotation] (https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
+ * [Sysdig Tracers](https://www.sysdig.com/blog/sysdig-tracers/)
 
 ####Csysdig Documentation
 * [3 minute overview video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8)
