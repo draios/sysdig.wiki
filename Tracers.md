@@ -18,13 +18,11 @@ If you've never heard of Sysdig tracers, you might want to start with [this intr
 ## Terminology and Basic Concepts
 Let's define some basic terms for context: **tracers**, **tracer events**, **spans**, and **traces**.
 
-A **tracer** is like a marker for a point in time in execution. Tracers always come in pairs: an entry tracer, which delimits the beginning of a **span**, and a corresponding exit tracer, which closes the span. A span, therefore, is the interval of execution delimited by two corresponding tracers. 
+A **tracer** is like a marker for a point in time in execution. Tracers always come in pairs: an entry tracer, which delimits the beginning of a span, and a corresponding exit tracer, which closes the span. A **span**, therefore, is the interval of execution delimited by two corresponding tracers. Spans can be nested, which means that a span can contain other spans. The root of a span tree is called a **trace**.
 
 Tracers are created by writing specially formatted text strings to /dev/null. If you can write to /dev/null, you can emit a tracer. Sysdig automatically monitors /dev/null and captures tracers before they are discarded.
 
 When sysdig captures a tracer, it is parsed and converted into a special **tracer event** that becomes part of the sysdig events stream. These tracer events can be filtered and visualized in sysdig and csydig as if they were standard events. However, they also carry additional state that makes them useful for tracing. Tracers, and therefore spans, have properties (*ID*, *tags*, *arguments*) that will be described below in this document.
-
-Spans can be nested, which means that a span can contain other spans. The root of a span tree is called a **trace**.
 
 <a name="emitting"></a>
 ## Emitting Tracers
