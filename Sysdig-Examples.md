@@ -230,6 +230,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
 ####Tracing
 
 * Create a trace to measure website latency:
+
       echo ">::website-latency::" > /dev/null
 	
       curl -s http://sysdig.org > /dev/null	
