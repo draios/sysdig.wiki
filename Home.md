@@ -20,6 +20,8 @@ Sysdig Documentation Wiki
 **Csysdig** is a simple, intuitive, and fully customizable curses UI for sysdig:  
 `~$ csysdig`
 
+**Tracers** let you track and measure spans of execution in a distributed software system
+
 ####Getting Started
 * [Getting Started] (Getting Started) - how to start using sysdig right now.
 
@@ -27,6 +29,7 @@ Sysdig Documentation Wiki
 * [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
 * [About Csysdig](Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
+* [[About Tracers](https://github.com/draios/sysdig/wiki/Tracers#emitting)] - Measure spans of execution in your distributed software system.
 
 ####Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
