@@ -231,11 +231,16 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
 
 * Create a trace to measure the time of accessing a web site:
      # Start a span named 'website-latency'
-	echo ">::website-latency::" > /dev/null
+	
+     echo ">::website-latency::" > /dev/null
+     
      # Download the sysdig home page
-	curl -s http://sysdig.org > /dev/null
+	
+     curl -s http://sysdig.org > /dev/null
+     
      # End the the span
-	echo "<::website-latency::" > /dev/null
+	
+     echo "<::website-latency::" > /dev/null
 
 * Measure a span defined by a login attempt, identified by the thread:
         echo ">:t:login:username=loris:" > /dev/null
