@@ -199,10 +199,10 @@ List the files accessed in the spans that are part of the trace with ID 123, sor
 `> sudo sysdig -c topfiles_bytes evtin.span.id=123`
 
 Print all the data sent or received on the network by spans with tag 'query':  
-`> sudo sysdig -c echo_fds evtin.span.tag=srvc_node7`
+`> sudo sysdig -c echo_fds evtin.span.tag=query`
 
 Print all the data sent or received on the network by spans with tag 'query' and their child spans:  
-`> sudo sysdig -c echo_fds evtin.span.tag[0]=srvc_node7`
+`> sudo sysdig -c echo_fds evtin.span.tag[0]=query`
 
 <a name="log"></a>
 ## Trace-Aware Log Collection
