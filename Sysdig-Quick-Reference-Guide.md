@@ -113,7 +113,7 @@ The list of available fields can be obtained with 'sysdig -l'.
 Checks can use one of these comparison operators: _=_, _!=_, _<_, _<=_, _>_, _>=_ and _contains_. e.g.
 > $ sysdig fd.name contains /etc
 
-Multiple checks can be combined through brakets and the following boolean operators: _and_, _or_, _not_. e.g.
+Multiple checks can be combined through parentheses and the following boolean operators: _and_, _or_, _not_. e.g.
 > $ sysdig "not(fd.name contains /proc or fd.name contains /dev)"
 
 ###Chisels
