@@ -39,7 +39,7 @@ curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sud
 1) Trust the Draios GPG key, configure the apt repository, and update the package list
 ```
 curl -s https://s3.amazonaws.com/download.draios.com/DRAIOS-GPG-KEY.public | apt-key add -  
-curl -s -o /etc/apt/sources.list.d/draios.list http://download.draios.com/stable/deb/draios.list  
+curl -s -o /etc/apt/sources.list.d/draios.list https://s3.amazonaws.com/download.draios.com/stable/deb/draios.list  
 apt-get update
 ```
 2) Install kernel headers
@@ -59,7 +59,7 @@ apt-get -y install sysdig
 1) Trust the Draios GPG key, configure the yum repository
 ```
 rpm --import https://s3.amazonaws.com/download.draios.com/DRAIOS-GPG-KEY.public  
-curl -s -o /etc/yum.repos.d/draios.repo http://download.draios.com/stable/rpm/draios.repo
+curl -s -o /etc/yum.repos.d/draios.repo https://s3.amazonaws.com/download.draios.com/stable/rpm/draios.repo
 ```
 
 2) Install the EPEL repository
@@ -67,7 +67,7 @@ curl -s -o /etc/yum.repos.d/draios.repo http://download.draios.com/stable/rpm/dr
 Note: The following command is required only if DKMS is not available in the distribution. You can verify if DKMS is available with `yum list dkms`
 
 ```
-rpm -i http://mirror.us.leaseweb.net/epel/6/i386/epel-release-6-8.noarch.rpm
+rpm -i https://mirror.us.leaseweb.net/epel/6/i386/epel-release-6-8.noarch.rpm
 ```
 
 3) Install kernel headers
