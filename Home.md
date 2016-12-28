@@ -82,6 +82,7 @@ Other Resources
 (http://sysadvent.blogspot.com/2014/12/day-3-so-server-tell-me-about-yourself.html)
 * Spanish / Español
  * [Sysdig ¿La Herramienta Definitiva del Sysadmin en Linux? (agente404.com)]  (http://agente404.com/sysdig-la-herramienta-definitiva-del-sysadmin-en-linux/)
+ * [Monitorización de aplicaciones con sysdig (forondarena.net)] (http://www.forondarena.net/monitorizacion-de-aplicaciones-con-sysdig.html)
 * Portuguese / Português
  * [LinuxTips: Entendendo e utilizando o Sysdig (youtube.com)]  (https://www.youtube.com/watch?v=fwTB0NCeGQ8&feature=youtu.be)
  * [sysdig - exemplos de uso] (http://joaomarcucci.blogspot.com.br/2014/12/sysdig-exemplos-de-uso.html)
