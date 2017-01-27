@@ -17,7 +17,7 @@ New Container Specific Chisels
 
 Updated Chisels Supporting Containers
 -------------------------------------
-Specifically this means each one of these are container aware with either the **-pc** pr **-pcontainer** sysdig option flag.
+Specifically this means each one of these are container aware with either the **-pc** or **-pcontainer** sysdig option flag.
 * echo_fds: Print the data read and written by processes.
 * fileslower: Trace slow file I/O.
 * list_login_shells: List the login shell IDs.
