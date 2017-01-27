@@ -60,7 +60,7 @@ Sysdig Documentation Wiki
 * [User Guide](Chisels User Guide)
 * [How to Write a Chisel](Writing a Sysdig Chisel, a Tutorial)  
 * [Chisel API Reference Manual](Sysdig Chisel API Reference Manual)
-* [Container Enabled Chisels](https://github.com/draios/sysdig/wiki/Container-Enabled-Chisels)
+* [Container Enabled Chisels](Container Enabled Chisels)
 
 ####Releases
 * [List of sysdig releases](https://github.com/draios/sysdig/releases)
@@ -92,4 +92,4 @@ Other Resources
  * [Sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı (syslogs.org)] 
 (http://www.syslogs.org/sysdig-sistem-seviyesi-analiz-ve-sorun-giderme-araci/)
 
- 
+
