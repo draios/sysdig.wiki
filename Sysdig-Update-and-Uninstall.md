@@ -8,7 +8,7 @@ apt-get update
 apt-get -y install sysdig
 ```
 
-**CentOS, RHEL, Fedora, Amazon Linux**
+**CentOS, RHEL, Fedora, Amazon Linux, Oracle**
 ```
 yum clean expire-cache
 yum -y install sysdig
