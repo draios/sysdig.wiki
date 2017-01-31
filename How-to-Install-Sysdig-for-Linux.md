@@ -22,6 +22,7 @@ The following distributions are supported:
 * Oracle Linux, from 6
 * Linux Mint, from 9
 * CoreOS
+* Oracle, From 6.0 (UEK kernels R3+, all RHCK kernels)
 
 ## Automatic Installation  
 To install sysdig automatically in one step, simply run the following command. This is the recommended installation method.
