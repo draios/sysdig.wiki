@@ -12,7 +12,7 @@ To get the list of available chisels, just type
 You will get a short description for each of the available chisels.  
 If you need a detailed description and the list of arguments for one of the chisels, you use the -i command line switch:
 
->$ sysdig -ispy_ip
+>$ sysdig -i spy_ip
 
 To run one of the chisels, you use the –c flag. For instance, let’s run the topfiles_bytes chisel:
 
