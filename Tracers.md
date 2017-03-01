@@ -44,7 +44,7 @@ During the rest of the document I will use the simple format in the examples.
 
 ### Fields Explanation
 * **direction** can be `>` (to specify an entry tracer event) or `<` (to specify an exit tracer event)
-* **ID** is a 64-bit integer number that you can use to uniquely identify a span and its children, on the same machine or across multiple machines. The ID is optional and set to zero if you don't specify it. You can use any number, but if you want to track things across multiple spans it should unique. When correlating spans, it's your responsibility to propagate the ID across tiers. The following special IDs are are available to simplify the creation of locally unique IDs:
+* **ID** is a 64-bit integer number that you can use to uniquely identify a span and its children, on the same machine or across multiple machines. The ID is optional and set to zero if you don't specify it. You can use any number, but if you want to track things across multiple spans it should be unique. When correlating spans, it's your responsibility to propagate the ID across tiers. The following special IDs are are available to simplify the creation of locally unique IDs:
     * **t**: use the thread ID as the tracer ID. This works well in multi-threaded servers.
     * **p**: use the process PID as the tracer ID. This works well with single process applications.
     * **pp**: use the parent PID as the tracer ID. This works well in shell scripts.
