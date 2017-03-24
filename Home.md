@@ -1,4 +1,4 @@
-#Welcome to the **sysdig** wiki!
+# Welcome to the **sysdig** wiki!
 On this wiki, you can find information about sysdig, csysdig, and their APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
 
 **Support / Join the Community**
@@ -22,23 +22,23 @@ Sysdig Documentation Wiki
 
 **Tracers** let you track and measure spans of execution in a distributed software system
 
-####Getting Started
+#### Getting Started
 * [Getting Started] (Getting Started) - how to start using sysdig right now.
 
-####Overview
+#### Overview
 * [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
 * [About Csysdig](Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
 * [About Chisels](Chisels Overview) - Scripting on top of sysdig.
 * [About Tracers](https://github.com/draios/sysdig/wiki/Tracers) - Measure spans of execution in your distributed software system.
 
-####Setup 
+#### Setup 
 * [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
 * [Install Sysdig (limited Windows/OSX version)](How to Install Sysdig for Windows and OSX)  
 * [Latest Packages] (Latest Packages)
 * [Compile the Source Code](How to Install Sysdig from the Source Code)  
 * [Update/Uninstall Sysdig](Sysdig Update and Uninstall)  
 
-####Sysdig Documentation
+#### Sysdig Documentation
 * [User Guide](Sysdig User Guide)  
 * [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
 * [Cool Examples](Sysdig Examples)
@@ -51,26 +51,26 @@ Sysdig Documentation Wiki
  * [Continuous Capture with File Rotation] (https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
  * [Sysdig Tracers](https://www.sysdig.com/blog/sysdig-tracers/)
 
-####Csysdig Documentation
+#### Csysdig Documentation
 * [3 minute overview video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8)
 * [Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md)  
 * [Customizing and extending csysdig](Csysdig View Format Reference)
 
-####Chisels Documentation
+#### Chisels Documentation
 * [User Guide](Chisels User Guide)
 * [How to Write a Chisel](Writing a Sysdig Chisel, a Tutorial)  
 * [Chisel API Reference Manual](Sysdig Chisel API Reference Manual)
 * [Container Enabled Chisels](Container Enabled Chisels)
 
-####Releases
+#### Releases
 * [List of sysdig releases](https://github.com/draios/sysdig/releases)
 
-####Integrations
+#### Integrations
 * [Ansible] (https://galaxy.ansible.com/list#/roles/692)
 * [Puppet] (https://forge.puppetlabs.com/garethr/sysdig) ([source] (https://github.com/garethr/garethr-sysdig))
 * [Logstash config to parse sysdig output and ship it to ElasticSearch] (https://gist.github.com/jordansissel/5f260954e95085294096)
 
-####Coding Conventions
+#### Coding Conventions
 * [Sysdig User Level Coding Conventions] (https://github.com/draios/sysdig/blob/master/coding_conventions.md)
 
 Other Resources
