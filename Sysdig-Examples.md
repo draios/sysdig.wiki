@@ -4,7 +4,7 @@ Got another interesting idea? Anything that you would find useful and that isn't
   
 _Note_: Make sure you also take a look at [csysdig](https://www.youtube.com/watch?v=UJ4wVrbP-Q8), which packs a lot of useful functionality into a simple to use UI.  
 _Note_: The command lines on this page return live data. However, you can use them with trace files too by just adding the -r<filename> switch.  
-_Note_: If you need a list of basic sysdig commands, for instance to learn how to create a trace file, see the [quick reference guide](sysdig Quick Reference Guide#wiki-basic-command-list)
+_Note_: If you need a list of basic sysdig commands, for instance to learn how to create a trace file, see the [[quick reference guide | sysdig Quick Reference Guide#wiki-basic-command-list]]
 
  * [Networking](#networking)
  * [Containers](#containers)
