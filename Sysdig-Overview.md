@@ -1,4 +1,4 @@
-###Sysdig is a simple tool for deep system visibility, with native support for containers.
+### Sysdig is a simple tool for deep system visibility, with native support for containers.
 We built sysdig to give you _easy access_ to the actual behavior of your Linux systems and containers. Honestly, the best way to understand sysdig is to [try it](http://www.sysdig.org/install/) - its super easy! Or here's a quick video introduction to csysdig, the curses-based UI for sysdig:
 https://www.youtube.com/watch?v=UJ4wVrbP-Q8  
 
@@ -15,10 +15,10 @@ Sysdig provides additional value by focusing on a few key principles:
 
 Think about sysdig as strace + tcpdump + htop + iftop + lsof + ...awsesome sauce.
 
-###How does it work?
+### How does it work?
 Sysdig instruments your physical and virtual machines at the OS level by installing into the Linux kernel and capturing system calls and other OS events. Then, using sysdig's command line interface or curses-based UI, csysdig, you can filter and decode these events in order to extract useful information. Sysdig can be used to inspect systems live in real-time, or to generate trace files that can be analyzed at a later stage.
 
-###How can I get the most out of sysdig?
+### How can I get the most out of sysdig?
 Please explore this wiki where you will find a variety of documents that will walk you through the full functionality of sysdig. For example, [here are some examples](sysdig Examples) of cool things you can do with sysdig, and [here's a user guide](Sysdig User Guide) that will introduce you to using the tool.
 
 Happy digging!
