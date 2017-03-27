@@ -9,7 +9,7 @@ The easiest way to get started using sysdig is with **csysdig**:
 
 `~$ csysdig`
 
-Csysdig is a **simple, intuitive, and fully customizable curses UI for sysdig**. We highly recommend you just try running csysdig and playing around with it for yourself. Here's an [overview of csysdig] (Csysdig Overview) including a video and the man page.
+Csysdig is a **simple, intuitive, and fully customizable curses UI for sysdig**. We highly recommend you just try running csysdig and playing around with it for yourself. Here's an [[overview of csysdig|Csysdig Overview]] including a video and the man page.
 
 You can also run sysdig in its raw form:
 
@@ -25,14 +25,14 @@ And finally, here are some other resources that tend to be helpful for new sysdi
 * Sysdig intro video: https://www.youtube.com/watch?v=TX6Y8E9ijkk
 
 ### Support documents
-[Full sysdig wiki] (Home)
-* [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
-* [About Csysdig] (Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
-* [Sysdig User Guide](Sysdig User Guide)  
-* [Cool Sysdig Examples](Sysdig Examples)
+[[Full sysdig wiki | Home]]
+* [[About Sysdig | Sysdig Overview]] - Why we built it and what it can do.
+* [[About Csysdig | Csysdig Overview]] - The sysdig UI that will fill all of your command line monitoring needs.
+* [[Sysdig User Guide | Sysdig User Guide]]
+* [[Cool Sysdig Examples | Sysdig Examples]]
 * [Csysdig Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md) 
 * [Sysdig Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
-* [Chisels User Guide](Chisels User Guide)
+* [[Chisels User Guide | Chisels User Guide]]
 
 ### Blog posts
 [Official sysdig Blog](https://sysdig.com/blog/)
