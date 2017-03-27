@@ -2,7 +2,7 @@ Welcome to **sysdig**! Sysdig is a **universal system visibility tool with nativ
 
 ### Install
 
-First, if you haven't already, you'll need to [install sysdig] (http://www.sysdig.org/install/).
+First, if you haven't already, you'll need to [install sysdig](http://www.sysdig.org/install/).
 
 ### Running Sysdig
 The easiest way to get started using sysdig is with **csysdig**:
@@ -20,7 +20,7 @@ To take advantage of this information, you'll want to learn how to use filters a
 And finally, here are some other resources that tend to be helpful for new sysdig users:
 
 ### Videos
-[Sysdig Youtube channel] (https://www.youtube.com/channel/UCDbiexphNqm5BkSFpQuxRAA)
+[Sysdig Youtube channel](https://www.youtube.com/channel/UCDbiexphNqm5BkSFpQuxRAA)
 * Csysdig intro video: https://www.youtube.com/watch?v=UJ4wVrbP-Q8
 * Sysdig intro video: https://www.youtube.com/watch?v=TX6Y8E9ijkk
 
@@ -35,10 +35,10 @@ And finally, here are some other resources that tend to be helpful for new sysdi
 * [Chisels User Guide](Chisels User Guide)
 
 ### Blog posts
-[Official sysdig Blog] (https://sysdig.com/blog/)
-* [Announcing csysdig] (https://sysdig.com/announcing-csysdig-strace-htop-lua-container-support/)
-* [Sysdig for ps, lsof, netstat + time travel] (https://sysdig.com/ps-lsof-netstat-time-travel/)
-* [Sysdig + Logs: Advanced Log Analysis Made Easy] (https://sysdig.com/sysdig-plus-logs/)
-* [Fishing for Hackers: Analysis of a Linux Server Attack] (https://sysdig.com/fishing-for-hackers/)
-* [Sysdig vs DTrace vs Strace: a Technical Discussion] (https://sysdig.com/sysdig-vs-dtrace-vs-strace-a-technical-discussion/)
-* [Announcing sysdig] (https://sysdig.com/announcing-sysdig/)
+[Official sysdig Blog](https://sysdig.com/blog/)
+* [Announcing csysdig](https://sysdig.com/announcing-csysdig-strace-htop-lua-container-support/)
+* [Sysdig for ps, lsof, netstat + time travel](https://sysdig.com/ps-lsof-netstat-time-travel/)
+* [Sysdig + Logs: Advanced Log Analysis Made Easy](https://sysdig.com/sysdig-plus-logs/)
+* [Fishing for Hackers: Analysis of a Linux Server Attack](https://sysdig.com/fishing-for-hackers/)
+* [Sysdig vs DTrace vs Strace: a Technical Discussion](https://sysdig.com/sysdig-vs-dtrace-vs-strace-a-technical-discussion/)
+* [Announcing sysdig](https://sysdig.com/announcing-sysdig/)
