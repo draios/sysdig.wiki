@@ -1,4 +1,4 @@
-###This is an ever growing list of cool things you can do with sysdig commands.  
+### This is an ever growing list of cool things you can do with sysdig commands.  
 
 Got another interesting idea? Anything that you would find useful and that isn't here? Feel free to add to this list, or send a message to the [sysdig mailing](https://groups.google.com/forum/#!forum/sysdig) list to discuss!
   
@@ -16,7 +16,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
  * [Tracing](#tracing)
 
 <a name="networking"></a>
-####Networking
+#### Networking
 
 * See the top processes in terms of network bandwidth usage
 
@@ -57,7 +57,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
         sysdig -p"%proc.name %fd.name" "evt.type=accept and proc.name!=httpd"
 
 <a name="containers"></a>
-####Containers
+#### Containers
 
 * View the list of containers running on the machine and their resource usage 
 
@@ -92,7 +92,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
         sudo sysdig -pc -c spy_users container.name=wordpress1
 
 <a name="application"></a>
-####Application
+#### Application
 
 * See all the GET HTTP requests made by the machine
 
@@ -107,7 +107,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
         sysdig -s 2000 -A -c echo_fds fd.sip=192.168.30.5 and proc.name=apache2 and evt.buffer contains SELECT
 
 <a name="disk"></a>
-####Disk I/O
+#### Disk I/O
 
 * See the top processes in terms of disk bandwidth usage
 
@@ -146,7 +146,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
         sysdig -c fdbytes_by fd.type
 
 <a name="process"></a>
-####Processes and CPU usage
+#### Processes and CPU usage
 
 * See the top processes in terms of CPU usage
 
@@ -157,7 +157,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
         sysdig -s4096 -A -c stdout proc.name=cat
 
 <a name="performance"></a>
-####Performance and Errors
+#### Performance and Errors
 
 * See the files where most time has been spent
 
@@ -200,7 +200,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
         sysdig -c fileslower 1
 
 <a name="security"></a>
-####Security
+#### Security
 
 * Show the directories that the user "root" visits
 
@@ -227,7 +227,7 @@ _Note_: If you need a list of basic sysdig commands, for instance to learn how t
   * [Fishing for Hackers (Part 2): Quickly Identify Suspicious Activity With Sysdig](http://draios.com/fishing-for-hackers-part-2/)
 
 <a name="tracing"></a>
-####Tracing
+#### Tracing
 
 * Create a trace to measure website latency:
 
