@@ -110,7 +110,7 @@ docker pull sysdig/sysdig
 docker run -i -t --name sysdig --privileged -v /var/run/docker.sock:/host/var/run/docker.sock -v /dev:/host/dev -v /proc:/host/proc:ro -v /boot:/host/boot:ro -v /lib/modules:/host/lib/modules:ro -v /usr:/host/usr:ro sysdig/sysdig
 ```
 
-##Use sysdig as non-root##
+## Use sysdig as non-root
 
 Sysdig must be run as root, because:
  * It needs to scan the full `/proc` file system
