@@ -1,4 +1,4 @@
-##Update
+## Update
 
 Updates are installed as part of the normal system updates available with _apt-get_ and _yum_. If you want to force an update here are the instructions for the various distributions.
 
@@ -19,7 +19,7 @@ yum -y install sysdig
 brew upgrade sysdig
 ```
 
-##Uninstallation
+## Uninstallation
 
 Here are the instructions for the various distributions.
 
