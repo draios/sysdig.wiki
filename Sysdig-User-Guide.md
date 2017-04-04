@@ -1,6 +1,6 @@
 ![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-User-Guide?pixel)
 
-###Table of Contents  
+### Table of Contents  
 * [The Basics](#wiki-the-basics)  
 * [Capture Files](#wiki-capture-files)  
 * [Filtering](#wiki-filtering)  
@@ -65,7 +65,7 @@ At this point you should be able to understand the basics of sysdig output, but 
  * [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
  * [The Fascinating World of Linux System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
 
-###Capture Files
+### Capture Files
 Sysdig lets you save the captured events to disk so that they can be analyzed at a later time. The syntax is the following:
 
 >$ sysdig –w myfile.scap
@@ -91,7 +91,7 @@ Reading a previously saved capture file can be done with the –r flag:
 Note that sysdig saves a full snapshot of the OS in each capture file (running processes, open files, user names…), and this means that no information is lost when doing offline analysis.
 Note also that you can download a MAC and Windows version of sysdig. They won’t be able to do live capture, but they can be used to analyze capture files that have been gathered under Linux.
 
-###Filtering
+### Filtering
 
 Now that we took care of the basics, let’s start having some fun. Sysdig’s filtering system is powerful and versatile, and is designed to look for needles in a haystack. Filters are specified at the end of the command line, like in tcpdump, and can be applied to both a live capture or a capture file. For example, let’s look at the activity of a specific command, in this case cat:
 > $ ./sysdig proc.name=cat  
@@ -848,7 +848,7 @@ And, for your reference, here’s the list, where ‘>’ indicates an enter eve
 < tracer(INT64 id, <NA> tags, <NA> args)
 ```
 
-###Output Formatting 
+### Output Formatting 
 
 Did you take some time to experiment with filtering and filter fields? Good, because now we’re going to learn how to use the same fields to customize what sysdig prints to the screen. Another really nice benefit of the type system sysdig uses to encode fields is that they can all be used to customize the program output. Output customization happens with the –p command line flag, and works somewhat similarly to the C printf syntax. Here’s an example:
 
@@ -912,7 +912,7 @@ lists TCP/IP endpoint information for all the connections received by apache.
 I can go on and on, but, well, you get the idea. :-)
 Are you interested in learning more useful sysdig one-liners? Visit the sysdig website or, even better, follow us on twitter. We’ll post new one-liners on a regular basis.
 
-###Chisels
+### Chisels
 
 Sysdig’s chisels are little scripts that analyze the sysdig event stream to perform useful actions. Essentially, they enable you to do really cool stuff with your sysdig data. Just dig the data up, and then use a chisel to shape it into something beautiful. Get it? Awesome!
 
