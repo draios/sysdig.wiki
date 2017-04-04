@@ -28,14 +28,14 @@ When sysdig captures a tracer, it is parsed and converted into a special **trace
 ## Emitting Tracers
 To create a tracer, you need to write a text string to /dev/null. Sysdig supports two tracer formats: *simple* and *JSON*. The two formats share the same fields; what changes is the syntax to express them. The simple format is a bit more human friendly and is a bit faster (both to generate and to parse), while the JSON one is a bit more machine friendly and slightly more flexible with special characters.
 
-###Simple Format
+### Simple Format
 This is the syntax of the simple format:
 
 `<direction>:<ID>:<tag1>.<tag2>...:<argname1>=<val1>,<argname2>=<val2>...`
 
 Note that if you want to use reserved chacters like `.`, `,` or `=` you need to prepend them with a '\'.
 
-###JSON Format
+### JSON Format
 This is the syntax of the simple format:
 
 `["<direction>", <ID>, ["tag1", "tag2"...], [{\"argname1\":\"argval1\"}, {\"argname2\":\"argval2\"}...]]`
