@@ -23,25 +23,25 @@ Sysdig Documentation Wiki
 **Tracers** let you track and measure spans of execution in a distributed software system
 
 #### Getting Started
-* [Getting Started](Getting Started) - how to start using sysdig right now.
+* [Getting Started](Getting-Started) - how to start using sysdig right now.
 
 #### Overview
-* [About Sysdig](Sysdig Overview) - Why we built it and what it can do.
-* [About Csysdig](Csysdig Overview) - The sysdig UI that will fill all of your command line monitoring needs.
-* [About Chisels](Chisels Overview) - Scripting on top of sysdig.
+* [About Sysdig](Sysdig-Overview) - Why we built it and what it can do.
+* [About Csysdig](Csysdig-Overview) - The sysdig UI that will fill all of your command line monitoring needs.
+* [About Chisels](Chisels-Overview) - Scripting on top of sysdig.
 * [About Tracers](https://github.com/draios/sysdig/wiki/Tracers) - Measure spans of execution in your distributed software system.
 
 #### Setup 
-* [Install Sysdig (standard Linux version)](How to Install Sysdig for Linux)  
-* [Install Sysdig (limited Windows/OSX version)](How to Install Sysdig for Windows and OSX)  
-* [Latest Packages] (Latest Packages)
-* [Compile the Source Code](How to Install Sysdig from the Source Code)  
-* [Update/Uninstall Sysdig](Sysdig Update and Uninstall)  
+* [Install Sysdig (standard Linux version)](How-to-Install-Sysdig-for-Linux)  
+* [Install Sysdig (limited Windows/OSX version)](How-to-Install-Sysdig-for-Windows-and-OSX)  
+* [Latest Packages](Latest-packages)
+* [Compile the Source Code](How-to-Install-Sysdig-from-the-Source-Code)  
+* [Update/Uninstall Sysdig](Sysdig-Update-and-Uninstall)  
 
 #### Sysdig Documentation
-* [User Guide](Sysdig User Guide)  
+* [User Guide](Sysdig-User-Guide)  
 * [Manual Page](https://github.com/draios/sysdig/blob/master/userspace/sysdig/man/sysdig.md)  
-* [Cool Examples](Sysdig Examples)
+* [Cool Examples](Sysdig-Examples)
 * Helpful blog posts
   * [Interpreting Sysdig Output](http://sysdigcloud.com/interpreting-sysdig-output/)
   * [Understanding System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
@@ -54,13 +54,13 @@ Sysdig Documentation Wiki
 #### Csysdig Documentation
 * [3 minute overview video](https://www.youtube.com/watch?v=UJ4wVrbP-Q8)
 * [Manual Page](https://github.com/draios/sysdig/blob/dev/userspace/sysdig/man/csysdig.md)  
-* [Customizing and extending csysdig](Csysdig View Format Reference)
+* [Customizing and extending csysdig](Csysdig-View-Format-Reference)
 
 #### Chisels Documentation
-* [User Guide](Chisels User Guide)
-* [How to Write a Chisel](Writing a Sysdig Chisel, a Tutorial)  
-* [Chisel API Reference Manual](Sysdig Chisel API Reference Manual)
-* [Container Enabled Chisels](Container Enabled Chisels)
+* [User Guide](Chisels-User-Guide)
+* [How to Write a Chisel](Writing-a-Sysdig-Chisel,-a-Tutorial)  
+* [Chisel API Reference Manual](Sysdig-Chisel-API-Reference-Manual)
+* [Container Enabled Chisels](Container-Enabled-Chisels)
 
 #### Releases
 * [List of sysdig releases](https://github.com/draios/sysdig/releases)
