@@ -136,9 +136,9 @@ usermod -aG sysdig bob
 
 3) Every member of the group sysdig is now allowed to use the `sudo` command, but only for the sysdig binary.
 
-##Troubleshooting##
+## Troubleshooting
 
-###Missing asm/asm-offsets.h###
+### Missing asm/asm-offsets.h
 On Ubuntu 10.04 with customized upstream kernels (such as AWS) you may need to symlink the asm headers to the correct location:
 
 ```
