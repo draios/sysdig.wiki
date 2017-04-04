@@ -41,6 +41,6 @@ Specifically this means each one of these are container aware with either the **
 * topscalls_time: Top system calls by time.
 
 #### Chisels Documentation
-* [User Guide](Chisels User Guide)
-* [How to Write a Chisel](Writing a Sysdig Chisel, a Tutorial)  
-* [Chisel API Reference Manual](Sysdig Chisel API Reference Manual)
+* [User Guide](Chisels-User-Guide)
+* [How to Write a Chisel](Writing-a-Sysdig-Chisel,-a-Tutorial)  
+* [Chisel API Reference Manual](Sysdig-Chisel-API-Reference-Manual)
