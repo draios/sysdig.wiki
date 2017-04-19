@@ -74,8 +74,8 @@ Similar to the last example, these two tracers identify a login request. Assumin
 This last example shows how use tags to define nesting. We are reporting a data request and a SQL query which is part of it. Note how we use the same ID, but the parent request has only one tag while the child one has two:
 > \>:123:datarequest::  
 > \>:123:datarequest.dbquery:query=SELECT * FROM alldata:  
-> \>:123:datarequest.dbquery::  
-> \>:123:datarequest::
+> \<:123:datarequest.dbquery::  
+> \<:123:datarequest::
 
 ### Emitting Tracers From Containers
 Assuming /dev/null is available in the container (which should always be the case), you don't need to do anything different to emit tracers from inside a container. Sysdig will automatically tag the tracers with the proper container information, and you will be able to consume the tracers you emit from the same container, from a separate container or from the main host.
