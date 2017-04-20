@@ -921,4 +921,4 @@ Sysdig’s chisels are little scripts that analyze the sysdig event stream to pe
 
 Chisels are written in Lua, a well known, powerful, and extremely efficient scripting language.
 
-[Go here][[Chisels User Guide]] for a full tutorial.
+[[Go here |Chisels User Guide]] for a full tutorial.
