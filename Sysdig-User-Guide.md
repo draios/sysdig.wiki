@@ -1,6 +1,7 @@
 ![](https://ga-beacon.appspot.com/UA-40398182-5/sysdig/Sysdig-User-Guide?pixel)
 
 ### Table of Contents  
+
 * [The Basics](#wiki-the-basics)  
 * [Capture Files](#wiki-capture-files)  
 * [Filtering](#wiki-filtering)  
@@ -8,6 +9,7 @@
 * [Chisels](#wiki-chisels)
 
 ### The Basics
+
 The simplest way to use sysdig is by invoking it without any argument. Doing this will cause sysdig to capture every event and write it to standard output, very much like strace does.
 
 > $ sysdig  
@@ -66,6 +68,7 @@ At this point you should be able to understand the basics of sysdig output, but 
  * [The Fascinating World of Linux System Calls](http://sysdigcloud.com/fascinating-world-linux-system-calls/)
 
 ### Capture Files
+
 Sysdig lets you save the captured events to disk so that they can be analyzed at a later time. The syntax is the following:
 
 >$ sysdig –w myfile.scap
@@ -82,7 +85,7 @@ You can combine the -C flag with the -W one to tell sysdig how many files to kee
 
 > sudo sysdig -C 1 -W 5 -w dump.scap
 
-[See here for more details on using file rotation for continuous capture.] (https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
+[See here for more details on using file rotation for continuous capture.](https://sysdig.com/sysdig-continuous-capture-with-file-rotation/)
 
 Reading a previously saved capture file can be done with the –r flag:
 
@@ -918,4 +921,4 @@ Sysdig’s chisels are little scripts that analyze the sysdig event stream to pe
 
 Chisels are written in Lua, a well known, powerful, and extremely efficient scripting language.
 
-[Go here](Chisels User Guide) for a full tutorial.
+[Go here][[Chisels User Guide]] for a full tutorial.
