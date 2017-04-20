@@ -23,7 +23,7 @@ Sysdig Documentation Wiki
 **Tracers** let you track and measure spans of execution in a distributed software system
 
 #### Getting Started
-* [Getting Started](Getting-Started) - how to start using sysdig right now.
+* [[Getting Started | Getting-Started]] - how to start using sysdig right now.
 
 #### Overview
 * [About Sysdig](Sysdig-Overview) - Why we built it and what it can do.
