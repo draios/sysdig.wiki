@@ -89,5 +89,7 @@ Other Resources
   - [Sysdig — инструмент для диагностики Linux-систем (blog.selectel.ru)](http://blog.selectel.ru/sysdig-instrument-dlya-diagnostiki-linux-sistem/)
 - Turkish / Türk
   - [Sysdig: Sistem Seviyesi Analiz ve Sorun Giderme Aracı (syslogs.org)](http://www.syslogs.org/sysdig-sistem-seviyesi-analiz-ve-sorun-giderme-araci/)
+- Chinese / 中文
+  - [使用 sysdig 进行监控和调试 linux 机器(cizixs.com)](http://cizixs.com/2017/04/27/sysdig-for-linux-system-monitor-and-analysis)
 
 
