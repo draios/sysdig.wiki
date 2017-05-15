@@ -128,7 +128,8 @@ This basic Vagrantfile will instantiate an Ubuntu 13.10 build environment, popul
 Vagrant.configure(2) do |config|
 
   config.vm.box = "utopic64"
-  config.vm.box_url = "https://cloud-images.ubuntu.com/vagrant/utopic/current/utopic-server-cloudimg-amd64-vagrant-disk1.box"
+  #The following url might be different as the current version of ubuntu changes
+  config.vm.box_url = "https://cloud-images.ubuntu.com/vagrant/trusty/current/trusty-server-cloudimg-amd64-vagrant-disk1.box"
 
   config.vm.provision "shell", inline: <<-SHELL
     sudo apt-get update
