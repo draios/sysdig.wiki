@@ -2,7 +2,7 @@
 
 ## Table of Contents
 * [Automatic Installation](#automatic-installation)
-* [Manual Installation](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#manual-installation)
+* [Manual Installation](#user-content-manual-installation)
 * [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
 * [Installation inside a Docker container](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#installation-inside-a-docker-container)
 * [Troubleshooting](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#troubleshooting)
