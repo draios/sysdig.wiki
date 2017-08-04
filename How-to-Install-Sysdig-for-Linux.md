@@ -24,6 +24,7 @@ The following distributions are supported:
 * CoreOS
 * Oracle, From 6.0 (UEK kernels R3+, all RHCK kernels)
 
+<a name="automatic-installation"></a>
 ## Automatic Installation  
 To install sysdig automatically in one step, simply run the following command. This is the recommended installation method.
 
