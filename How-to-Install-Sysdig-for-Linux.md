@@ -1,11 +1,11 @@
 **NOTE**: Run all commands as root or with sudo. See bottom of the page for instructions on how to use sysdig as non-root after installation.
 
 ## Table of Contents
-* [Automatic Installation](#automatic-installation)
+* [Automatic Installation](#user-content-automatic-installation)
 * [Manual Installation](#user-content-manual-installation)
-* [Use sysdig as non-root](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#use-sysdig-as-non-root)
-* [Installation inside a Docker container](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#installation-inside-a-docker-container)
-* [Troubleshooting](https://github.com/draios/sysdig/wiki/How%20to%20Install%20Sysdig%20for%20Linux#troubleshooting)
+* [Use sysdig as non-root](user-content-use-sysdig-as-non-root)
+* [Installation inside a Docker container](user-content-installation-inside-a-docker-container)
+* [Troubleshooting](user-content-troubleshooting)
 
 ## Requirements
 
@@ -24,7 +24,6 @@ The following distributions are supported:
 * CoreOS
 * Oracle, From 6.0 (UEK kernels R3+, all RHCK kernels)
 
-<a name="automatic-installation"></a>
 ## Automatic Installation  
 To install sysdig automatically in one step, simply run the following command. This is the recommended installation method.
 
