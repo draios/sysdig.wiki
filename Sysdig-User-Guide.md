@@ -2,7 +2,7 @@
 
 ### Table of Contents  
 
-* [The Basics](#wiki-the-basics)  
+* [The Basics](#user-content-the-basics)  
 * [Capture Files](#wiki-capture-files)  
 * [Filtering](#wiki-filtering)  
 * [Output Formatting](#wiki-output-formatting)  
