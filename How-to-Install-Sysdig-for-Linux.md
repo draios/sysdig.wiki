@@ -3,9 +3,9 @@
 ## Table of Contents
 * [Automatic Installation](#user-content-automatic-installation)
 * [Manual Installation](#user-content-manual-installation)
-* [Use sysdig as non-root](user-content-use-sysdig-as-non-root)
-* [Installation inside a Docker container](user-content-installation-inside-a-docker-container)
-* [Troubleshooting](user-content-troubleshooting)
+* [Use sysdig as non-root](#user-content-use-sysdig-as-non-root)
+* [Installation inside a Docker container](#user-content-installation-inside-a-docker-container)
+* [Troubleshooting](#user-content-troubleshooting)
 
 ## Requirements
 
