@@ -3,10 +3,10 @@
 ### Table of Contents  
 
 * [The Basics](#user-content-the-basics)  
-* [Capture Files](#wiki-capture-files)  
-* [Filtering](#wiki-filtering)  
-* [Output Formatting](#wiki-output-formatting)  
-* [Chisels](#wiki-chisels)
+* [Capture Files](#user-content-capture-files)  
+* [Filtering](#user-content-filtering)  
+* [Output Formatting](#user-content-output-formatting)  
+* [Chisels](#user-content-chisels)
 
 ### The Basics
 
