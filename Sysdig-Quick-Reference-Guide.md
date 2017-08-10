@@ -1,10 +1,10 @@
 **Table of Contents**  
-* [Command Format](#wiki-command-format)  
-* [Command Options](#wiki-command-options)  
-* [Basic Command List](#wiki-basic-command-list)  
-* [Output Format](#wiki-output-format)  
-* [Filtering](#wiki-filtering)  
-* [Chisels](#wiki-chisels)  
+* [Command Format](#user-content-command-format)  
+* [Command Options](#user-content-command-options)  
+* [Basic Command List](#user-content-basic-command-list)  
+* [Output Format](#user-content-output-format)  
+* [Filtering](#user-content-filtering)  
+* [Chisels](#user-content-chisels)  
 
 ### Command Format
 
