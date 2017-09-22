@@ -7,7 +7,7 @@ On this wiki, you can find information about sysdig, csysdig, and their APIs. If
 * This is our [blog](http://sysdigcloud.com/blog/). There are many like it, but this one is ours.
 
 **Sysdig Cloud**  
-Want a distributed version of sysdig with dashboards and alerts? Check out [Sysdig Cloud](http://sysdig.com).  
+Want a distributed version of sysdig with dashboards and alerts? Check out [Sysdig Monitor](http://sysdig.com/product).  
   
 Like what sysdig is doing? [We are hiring](http://sysdig.com/jobs/).  
   
