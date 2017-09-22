@@ -139,7 +139,7 @@ fd.type         type of FD. Can be 'file', 'directory', 'ipv4', 'ipv6', 'unix',
 fd.typechar     type of FD as a single character. Can be 'f' for file, 4 for IP
                 v4 socket, 6 for IPv6 socket, 'u' for unix socket, p for pipe,
                 'e' for eventfd, 's' for signalfd, 'l' for eventpoll, 'i' for i
-                notify, 'o' for uknown.
+                notify, 'o' for unknown.
 fd.name         FD full name. If the fd is a file, this field contains the full
                  path. If the FD is a socket, this field contain the connection
                  tuple.
@@ -203,6 +203,8 @@ proc.nchilds    the number of child threads that the process generating the eve
 proc.ppid       the pid of the parent of the process generating the event.
 proc.pname      the name (excluding the path) of the parent of the process gene
                 rating the event.
+proc.pcmdline   the full command line (proc.name + proc.args) of the parent of
+                the process generating the event.
 proc.apid       the pid of one of the process ancestors. E.g. proc.apid[1] retu
                 rns the parent pid, proc.apid[2] returns the grandparent pid, a
                 nd so on. proc.apid[0] is the pid of the current process. proc.
@@ -256,7 +258,12 @@ thread.vmsize   For the process main thread, this is the total virtual memory f
 thread.vmrss    For the process main thread, this is the resident non-swapped m
                 emory for the process (as kb). For the other threads, this fiel
                 d is zero.
-
+proc.sid        the session id of the process generating the event.
+proc.sname      the name of the current process's session leader. This is eithe
+                r the process with pid=proc.sid or the eldest ancestor that has
+                 the same sid as the current process.
+proc.tty        The controlling terminal of the process. 0 for processes withou
+                t a terminal.
 ----------------------
 Field Class: evt
 
@@ -303,12 +310,12 @@ evt.category    The event category. Example values are 'file' (for file operati
                 .
 evt.cpu         number of the CPU where this event happened.
 evt.args        all the event arguments, aggregated into a single string.
-evt.arg         (FILTER ONLY) one of the event arguments specified by name or b
-                y number. Some events (e.g. return codes or FDs) will be conver
-                ted into a text representation when possible. E.g. 'evt.arg.fd'
-                 or 'evt.arg[0]'.
-evt.rawarg      (FILTER ONLY) one of the event arguments specified by name. E.g
-                . 'evt.rawarg.fd'.
+evt.arg         one of the event arguments specified by name or by number. Some
+                 events (e.g. return codes or FDs) will be converted into a tex
+                t representation when possible. E.g. 'evt.arg.fd' or 'evt.arg[0
+                ]'.
+evt.rawarg      one of the event arguments specified by name. E.g. 'evt.rawarg.
+                fd'.
 evt.info        for most events, this field returns the same value as evt.args.
                  However, for some events (like writes to /dev/log) it provides
                  higher level information coming from decoding the arguments.
@@ -367,9 +374,15 @@ evt.around      (FILTER ONLY) Accepts the event if it's around the specified ti
                 ill return the events with timestamp with one second before the
                  timestamp and one second after it, for a total of two seconds
                 of capture.
-evt.abspath     (FILTER ONLY) Absolute path calculated from dirfd and name duri
-                ng syscalls like renameat and symlinkat. Use 'evt.abspath.src'
-                or 'evt.abspath.dst' for syscalls that support multiple paths.
+evt.abspath     Absolute path calculated from dirfd and name during syscalls li
+                ke renameat and symlinkat. Use 'evt.abspath.src' or 'evt.abspat
+                h.dst' for syscalls that support multiple paths.
+evt.is_open_read
+                'true' for open/openat events where the path was opened for rea
+                ding
+evt.is_open_write
+                'true' for open/openat events where the path was opened for wri
+                ting
 
 ----------------------
 Field Class: user
@@ -402,8 +415,44 @@ Field Class: container
 
 container.id    the container id.
 container.name  the container name.
-container.image the container image.
+container.image the container image name (e.g. sysdig/sysdig:latest for docker,
+                 ).
+container.image.id
+                the container image id (e.g. 6f7e2741b66b).
 container.type  the container type, eg: docker or rkt
+container.privileged
+                true for containers running as privileged, false otherwise
+container.mounts
+                A space-separated list of mount information. Each item in the l
+                ist has the format <source>:<dest>:<mode>:<rdrw>:<propagation>
+container.mount Information about a single mount, specified by number (e.g. con
+                tainer.mount[0]) or mount source (container.mount[/usr/local]).
+                 The pathname can be a glob (container.mount[/usr/local/*]), in
+                 which case the first matching mount will be returned. The info
+                rmation has the format <source>:<dest>:<mode>:<rdrw>:<propagati
+                on>. If there is no mount with the specified index or matching
+                the provided source, returns the string "none" instead of a NUL
+                L value.
+container.mount.source
+                the mount source, specified by number (e.g. container.mount.des
+                t[0]) or mount destination (container.mount.source[/usr/local])
+                . The pathname can be a glob.
+container.mount.dest
+                the mount destination, specified by number (e.g. container.moun
+                t.dest[0]) or mount source (container.mount.dest[/usr/local]).
+                The pathname can be a glob.
+container.mount.mode
+                the mount mode, specified by number (e.g. container.mount.mode[
+                0]) or mount source (container.mount.mode[/usr/local]). The pat
+                hname can be a glob.
+container.mount.rdwr
+                the mount rdwr value, specified by number (e.g. container.mount
+                .rdwr[0]) or mount source (container.mount.rdwr[/usr/local]). T
+                he pathname can be a glob.
+container.mount.propagation
+                the mount propagation value, specified by number (e.g. containe
+                r.mount.propagation[0]) or mount source (container.mount.propag
+                ation[/usr/local]). The pathname can be a glob.
 
 ----------------------
 Field Class: fdlist
@@ -449,6 +498,20 @@ k8s.ns.id       Kubernetes namespace id.
 k8s.ns.label    Kubernetes namespace label. E.g. 'k8s.ns.label.foo'.
 k8s.ns.labels   Kubernetes namespace comma-separated key/value labels. E.g. 'fo
                 o1:bar1,foo2:bar2'.
+k8s.rs.name     Kubernetes replica set name.
+k8s.rs.id       Kubernetes replica set id.
+k8s.rs.label    Kubernetes replica set label. E.g. 'k8s.rs.label.foo'.
+k8s.rs.labels   Kubernetes replica set comma-separated key/value labels. E.g. '
+                foo1:bar1,foo2:bar2'.
+k8s.deployment.name
+                Kubernetes deployment name.
+k8s.deployment.id
+                Kubernetes deployment id.
+k8s.deployment.label
+                Kubernetes deployment label. E.g. 'k8s.rs.label.foo'.
+k8s.deployment.labels
+                Kubernetes deployment comma-separated key/value labels. E.g. 'f
+                oo1:bar1,foo2:bar2'.
 
 ----------------------
 Field Class: mesos
@@ -480,21 +543,23 @@ marathon.group.id
 ----------------------
 Field Class: span
 
-span.id         tracer ID. This is a unique identifier that is used to match th
-                e enter and exit tracer events for this span. It can also be us
-                ed to match different spans belonging to a trace.
+span.id         ID of the span. This is a unique identifier that is used to mat
+                ch the enter and exit tracer events for this span. It can also
+                be used to match different spans belonging to a trace.
+span.time       time of the span's enter tracer as a human readable string that
+                 includes the nanosecond part.
 span.ntags      number of tags that this span has.
 span.nargs      number of arguments that this span has.
-span.tags       dot-separated list of the span's tags.
+span.tags       dot-separated list of all of the span's tags.
 span.tag        one of the span's tags, specified by 0-based offset, e.g. 'span
                 .tag[1]'. You can use a negative offset to pick elements from t
                 he end of the tag list. For example, 'span.tag[-1]' returns the
                  last tag.
-span.args       comma-separated list of event arguments.
+span.args       comma-separated list of the span's arguments.
 span.arg        one of the span arguments, specified by name or by 0-based offs
-                et. E.g. 'span.tag.mytag' or 'span.tag[1]'. You can use a negat
-                ive offset to pick elements from the end of the tag list. For e
-                xample, 'span.arg[-1]' returns the last argument.
+                et. E.g. 'span.arg.xxx' or 'span.arg[1]'. You can use a negativ
+                e offset to pick elements from the end of the tag list. For exa
+                mple, 'span.arg[-1]' returns the last argument.
 span.enterargs  comma-separated list of the span's enter tracer event arguments
                 . For enter tracers, this is the same as evt.args. For exit tra
                 cers, this is the evt.args of the corresponding enter tracer.
@@ -509,95 +574,115 @@ span.duration.human
                 , as a human readable string (e.g. 10.3ms).
 
 ----------------------
-Field Class: evt
+Field Class: evtin
 
-evtin.span.id   (FILTER ONLY) the ID of the trace span containing the event.
+evtin.span.id   accepts all the events that are between the enter and exit trac
+                ers of the spans with the given ID and are generated by the sam
+                e thread that generated the tracers.
 evtin.span.ntags
-                (FILTER ONLY) the number of tags of the trace span containing t
-                he event.
+                accepts all the events that are between the enter and exit trac
+                ers of the spans with the given number of tags and are generate
+                d by the same thread that generated the tracers.
 evtin.span.nargs
-                (FILTER ONLY) the number of arguments of the trace span contain
-                ing the event.
-evtin.span.tags (FILTER ONLY) the comma-separated list of tags of the trace spa
-                n containing the event.
-evtin.span.tag  (FILTER ONLY) one of the tags of the trace span containing the
-                event, specified by offset. E.g. 'evtin.span.tag[1]'. You can u
-                se a negative offset to pick elements from the end of the tag l
-                ist. For example, 'evtin.span.tag[-1]' returns the last tag.
-evtin.span.args (FILTER ONLY) the full list of arguments of the trace span cont
-                aining the event.
-evtin.span.arg  (FILTER ONLY) one of the arguments of the trace span containing
-                 the event, specified by name or by offset. E.g. 'evtin.span.ta
-                g.mytag' or 'evtin.span.tag[1]'. You can use a negative offset
-                to pick elements from the end of the tag list. For example, 'ev
-                tin.span.arg[-1]' returns the last argument.
-evtin.span.t.id (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the thread that produced the span.
-evtin.span.t.ntags
-                (FILTER ONLY) same as evtin.span.ntags, but accepts only the ev
-                ents generated by the thread that produced the span.
-evtin.span.t.nargs
-                (FILTER ONLY) same as evtin.span.nargs, but accepts only the ev
-                ents generated by the thread that produced the span.
-evtin.span.t.tags
-                (FILTER ONLY) same as evtin.span.tags, but accepts only the eve
-                nts generated by the thread that produced the span.
-evtin.span.t.tag
-                (FILTER ONLY) same as evtin.span.tag, but accepts only the even
-                ts generated by the thread that produced the span.
-evtin.span.t.args
-                (FILTER ONLY) same as evtin.span.args, but accepts only the eve
-                nts generated by the thread that produced the span.
-evtin.span.t.arg
-                (FILTER ONLY) same as evtin.span.arg, but accepts only the even
-                ts generated by the thread that produced the span.
-evtin.span.p.id (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the process that produced the span.
+                accepts all the events that are between the enter and exit trac
+                ers of the spans with the given number of arguments and are gen
+                erated by the same thread that generated the tracers.
+evtin.span.tags accepts all the events that are between the enter and exit trac
+                ers of the spans with the given tags and are generated by the s
+                ame thread that generated the tracers.
+evtin.span.tag  accepts all the events that are between the enter and exit trac
+                ers of the spans with the given tag and are generated by the sa
+                me thread that generated the tracers. See the description of sp
+                an.tag for information about the syntax accepted by this field.
+evtin.span.args accepts all the events that are between the enter and exit trac
+                ers of the spans with the given arguments and are generated by
+                the same thread that generated the tracers.
+evtin.span.arg  accepts all the events that are between the enter and exit trac
+                ers of the spans with the given argument and are generated by t
+                he same thread that generated the tracers. See the description
+                of span.arg for information about the syntax accepted by this f
+                ield.
+evtin.span.p.id same as evtin.span.id, but also accepts events generated by oth
+                er threads in the same process that produced the span.
 evtin.span.p.ntags
-                (FILTER ONLY) same as evtin.span.ntags, but accepts only the ev
-                ents generated by the process that produced the span.
+                same as evtin.span.ntags, but also accepts events generated by
+                other threads in the same process that produced the span.
 evtin.span.p.nargs
-                (FILTER ONLY) same as evtin.span.nargs, but accepts only the ev
-                ents generated by the process that produced the span.
+                same as evtin.span.nargs, but also accepts events generated by
+                other threads in the same process that produced the span.
 evtin.span.p.tags
-                (FILTER ONLY) same as evtin.span.tags, but accepts only the eve
-                nts generated by the process that produced the span.
+                same as evtin.span.tags, but also accepts events generated by o
+                ther threads in the same process that produced the span.
 evtin.span.p.tag
-                (FILTER ONLY) same as evtin.span.tag, but accepts only the even
-                ts generated by the process that produced the span.
+                same as evtin.span.tag, but also accepts events generated by ot
+                her threads in the same process that produced the span.
 evtin.span.p.args
-                (FILTER ONLY) same as evtin.span.args, but accepts only the eve
-                nts generated by the process that produced the span.
+                same as evtin.span.args, but also accepts events generated by o
+                ther threads in the same process that produced the span.
 evtin.span.p.arg
-                (FILTER ONLY) same as evtin.span.arg, but accepts only the even
-                ts generated by the process that produced the span.
-evtin.span.s.id (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.arg, but also accepts events generated by ot
+                her threads in the same process that produced the span.
+evtin.span.s.id same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
 evtin.span.s.ntags
-                (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
 evtin.span.s.nargs
-                (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
 evtin.span.s.tags
-                (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
 evtin.span.s.tag
-                (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
 evtin.span.s.args
-                (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
 evtin.span.s.arg
-                (FILTER ONLY) same as evtin.span.id, but accepts only the event
-                s generated by the script that produced the span, i.e. by the p
-                rocesses whose parent PID is the one of the span.
+                same as evtin.span.id, but also accepts events generated by the
+                 script that produced the span, i.e. by the processes whose par
+                ent PID is the same as the one of the process generating the sp
+                an.
+evtin.span.m.id same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
+evtin.span.m.ntags
+                same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
+evtin.span.m.nargs
+                same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
+evtin.span.m.tags
+                same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
+evtin.span.m.tag
+                same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
+evtin.span.m.args
+                same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
+evtin.span.m.arg
+                same as evtin.span.id, but accepts all the events generated on
+                the machine during the span, including other threads and other
+                processes.
 ```
 
 As you can see, enough to do plenty of creative digging. For example, thanks to the fact that sysdig resolves file descriptors, you can do stuff like this:
