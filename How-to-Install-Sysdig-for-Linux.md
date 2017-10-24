@@ -19,7 +19,6 @@ The following distributions are supported:
 * RHEL, from 6
 * Fedora, from 13
 * Amazon Linux, any version available from the AWS Marketplace 
-* Oracle Linux, from 6
 * Linux Mint, from 9
 * CoreOS
 * Oracle, From 6.0 (UEK kernels R3+, all RHCK kernels)
