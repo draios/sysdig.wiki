@@ -13,7 +13,7 @@ Sysdig provides additional value by focusing on a few key principles:
 * including a rich library of Lua scripts to solve common problems, which we call [[chisels | Chisels Overview]] (to carve up the data you unearthed... get it?).
 * offering an simple, intuitive, and fully customizable curses-based UI called [[csysdig | Csysdig Overview]]
 
-Think about sysdig as strace + tcpdump + htop + iftop + lsof + ...awsesome sauce.
+Think about sysdig as strace + tcpdump + htop + iftop + lsof + ...awesome sauce.
 
 ### How does it work?
 Sysdig instruments your physical and virtual machines at the OS level by installing into the Linux kernel and capturing system calls and other OS events. Then, using sysdig's command line interface or curses-based UI, csysdig, you can filter and decode these events in order to extract useful information. Sysdig can be used to inspect systems live in real-time, or to generate trace files that can be analyzed at a later stage.
