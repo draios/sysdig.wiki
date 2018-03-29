@@ -180,6 +180,10 @@ fd.cnet         client IP network.
 fd.snet         server IP network.
 fd.lnet         local IP network.
 fd.rnet         remote IP network.
+fd.connected    for TCP/UDP FDs, 'true' if the socket is connected.
+fd.name_changed True when an event changes the name of an fd used by this event.
+                This can occur in some cases such as udp connections where the
+                connection tuple changes.
 
 ----------------------
 Field Class: process
