@@ -89,9 +89,6 @@ gianluca@sid:~/build$ make
 [100%] Built target bpf
 ...
 
-gianluca@sid:~/build$ ls driver/bpf/probe.o 
-driver/bpf/probe.o
-
 gianluca@sid:~/build$ file driver/bpf/probe.o 
 driver/bpf/probe.o: ELF 64-bit LSB relocatable, *unknown arch 0xf7* version 1 (SYSV), with debug_info, not stripped
 ```
