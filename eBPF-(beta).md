@@ -1,6 +1,6 @@
 ## Intro
 
-Sysdig now supports the ability to run the fully featured system event capture engine using eBPF as a backend technology as opposed to the traditional kernel module. During the setup phase, an "eBPF probe" is compiled based on the currently running kernel. The eBPF probe is an ELF object that contains a series of eBPF programs that are loaded inside the kernel using the `bpf()` system call, and subsequently attached to relevant tracepoints inside the kernel, such as system call events, context switches, page faults, ...
+Sysdig now supports the ability to run the fully featured system event capture engine using eBPF as a backend technology as opposed to the traditional kernel module. During the setup phase, an "eBPF probe" is compiled based on the currently running kernel. The eBPF probe is an ELF object that contains a series of eBPF programs that are loaded inside the kernel using the `bpf()` system call, and subsequently attached to relevant tracepoints, such as system call events, context switches, page faults, ...
 
 ## Requirements
 
@@ -21,7 +21,7 @@ docker run -it --name sysdig --privileged --net=host -v /var/run/docker.sock:/ho
 
 The specific changes from the traditional container installation are:
 
-* `-e SYSDIG_BPF_PROBE=""`: needed to instruct the docker entry point to bootstrap the eBPF probe instead of the standard dkms kernel module builder/loader
+* `-e SYSDIG_BPF_PROBE=""`: needed to instruct the docker entry point to setup the eBPF probe instead of the standard dkms kernel module builder/loader
 * `--net=host`: needed to enable eBPF JIT at runtime for performance reasons. Can be skipped if eBPF JIT is enabled from outside the container (e.g. via `/proc/sys/net/core/bpf_jit_enable`)
 * `-v /etc:/host/etc:ro`: needed to correctly detect the kernel version for the eBPF probe on Google Container OS (COS). Can be skipped if not running on Google COS
 
@@ -43,9 +43,15 @@ root@sid:/# sysdig
 
 ## Running sysdig + eBPF - native installation
 
+If installing sysdig through a traditional tarball/deb/rpm package, in order to run with eBPF support we first need to manually setup the eBPF probe. This is done by setting the environment variable `SYSDIG_BPF_PROBE` (this can be persisted in your shell initialization script) and then running the `sysdig-probe-loader script`:
+
+This will compile the eBPF probe for the currently running kernel, and will put it in `~/.sysdig/`, where the sysdig binary will later be able to use it. sysdig can then be run from a normal shell where the `SYSDIG_BPF_PROBE`
+
+`sysdig-probe-loader` script must manually be invoked after every kernel update, to make sure the eBPF probe is kept updated. sysdig will refuse starting with an eBPF probe compiled for a different kernel than the running one. This is much like the kernel module workflow, except that we can't effectively use dkms. We might look into ways to leverage dkms for the eBPF probe, but there are future plans to work on a "generic" eBPF probe, which might make this work obsolete.
+
 ## Running sysdig + eBPF - development
 
-The overall workflow from [here](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-from-the-Source-Code) is still largely applicable. The main difference is that to compile BPF we need to explicitly enable the option in cmake. Also, it is important to have a recent working Clang + LLVM setup (recommended version is >= 7, but older versions might work as well). Once the dependencies are taken care of, sysdig can be compiled with:
+The overall workflow from [here](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-from-the-Source-Code) is still largely applicable. The main difference is that to compile the eBPF probe we need to explicitly enable the `BUILD_BPF` option in cmake:
 
 ```
 mkdir build
