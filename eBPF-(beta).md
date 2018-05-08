@@ -79,7 +79,7 @@ cmake -DBUILD_BPF=ON ..
 make
 ```
 
-Among the various steps, this also runs a "bpf" compilation step shown as below, which creates the `probe.o` eBPF probe object that is loaded inside the kernel:
+Among the various steps, this also runs a "bpf" compilation step shown as below, which triggers Clang + LLVM to create the `probe.o` eBPF probe ELF object that is then loaded inside the kernel:
 
 ```
 gianluca@sid:~/build$ make
