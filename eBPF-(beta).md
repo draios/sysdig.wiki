@@ -11,7 +11,9 @@ The requirements are:
 - Kernel headers must be installed and available (this might be again relaxed in the future)
 - If not using the sysdig container, a recent working Clang + LLVM setup (recommended version is >= 7, but older versions might work as well)
 
-## Running sysdig + eBPF - container mode (recommended)
+## Running sysdig + eBPF
+
+### Container mode (recommended)
 
 This is by far the easiest and most recommended way to run sysdig with eBPF support. The command line is:
 
@@ -41,7 +43,7 @@ root@sid:/# sysdig
 ...
 ```
 
-## Running sysdig + eBPF - native installation
+### Native installation
 
 If installing sysdig through a traditional tarball/deb/rpm package, in order to run with eBPF support we first need to manually setup the eBPF probe. This is done by setting the environment variable `SYSDIG_BPF_PROBE` (this can be persisted in your shell initialization script) and then running the `sysdig-probe-loader script`:
 
@@ -49,7 +51,7 @@ This will compile the eBPF probe for the currently running kernel, and will put 
 
 `sysdig-probe-loader` script must manually be invoked after every kernel update, to make sure the eBPF probe is kept updated. sysdig will refuse starting with an eBPF probe compiled for a different kernel than the running one. This is much like the kernel module workflow, except that we can't effectively use dkms. We might look into ways to leverage dkms for the eBPF probe, but there are future plans to work on a "generic" eBPF probe, which might make this work obsolete.
 
-## Running sysdig + eBPF - development
+### Development
 
 The overall workflow from [here](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-from-the-Source-Code) is still largely applicable. The main difference is that to compile the eBPF probe we need to explicitly enable the `BUILD_BPF` option in cmake:
 
