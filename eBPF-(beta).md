@@ -1,8 +1,10 @@
+## Intro
+
+Sysdig now supports the ability to run the fully featured system event capture engine using eBPF as a backend technology as opposed to the traditional kernel module. During the setup phase, an "eBPF probe" is compiled based on the currently running kernel. The eBPF probe is an ELF object that contains a series of eBPF programs that are loaded inside the kernel using the `bpf()` system call, and subsequently attached to relevant tracepoints inside the kernel, such as system call events, context switches, page faults, ...
+
 ## Requirements
 
-Sysdig now supports the ability to run the fully featured system event capture engine using eBPF as a backend technology as opposed to the traditional kernel module.
-
-The runtime requirements are:
+The requirements are:
 
 - Kernel version >= 4.14 (we might be able to relax this up to 4.12, but at the moment we don't think there's enough interest due to those kernels not being longterm, please get in touch if you feel otherwise)
 - Kernel with eBPF support enabled, in particular `CONFIG_BPF=y`, `CONFIG_BPF_JIT=y` and `CONFIG_BPF_SYSCALL=y`
@@ -11,13 +13,13 @@ The runtime requirements are:
 
 ## Running sysdig + eBPF - container mode (recommended)
 
-This is by far the easiest and most recommended way to run sysdig with eBPF support. There is a slight change in the command line:
+This is by far the easiest and most recommended way to run sysdig with eBPF support. The command line is:
 
 ```
 docker run -it --name sysdig --privileged --net=host -v /var/run/docker.sock:/host/var/run/docker.sock -v /dev:/host/dev -v /proc:/host/proc:ro -v /boot:/host/boot:ro -v /lib/modules:/host/lib/modules:ro -v /usr:/host/usr:ro -v /etc:/host/etc:ro -e SYSDIG_BPF_PROBE="" sysdig/sysdig
 ```
 
-The specific changes are:
+The specific changes from the traditional container installation are:
 
 * `-e SYSDIG_BPF_PROBE=""`: needed to instruct the docker entry point to bootstrap the eBPF probe instead of the standard dkms kernel module builder/loader
 * `--net=host`: needed to enable eBPF JIT at runtime for performance reasons. Can be skipped if eBPF JIT is enabled from outside the container (e.g. via `/proc/sys/net/core/bpf_jit_enable`)
@@ -68,7 +70,25 @@ driver/bpf/probe.o: ELF 64-bit LSB relocatable, *unknown arch 0xf7* version 1 (S
 $ gianluca@sid:~/build$
 ```
 
-The probe.o can then be passed to the just built sysdig using a combination of `-B` and `--bpf` command line switches, or the environment variable `SYSDIG_BPF_PROBE`:
+The probe.o can then be passed to the just built sysdig using a combination of `-B` and `--bpf` command line switches, or the environment variable `SYSDIG_BPF_PROBE`, for example:
 
 ```
+gianluca@sid:~/build$ sudo ./userspace/sysdig/sysdig --bpf=driver/bpf/probe.o
+17 15:43:19.240898250 0 sysdig (5669) > switch next=0 pgft_maj=0 pgft_min=1249 vm_size=178628 vm_rss=11104 vm_swap=0
+18 15:43:19.246693116 3 <NA> (0) > switch next=9 pgft_maj=0 pgft_min=0 vm_size=0 vm_rss=0 vm_swap=0
+...
+```
+
+```
+gianluca@sid:~/build$ sudo ./userspace/sysdig/sysdig -Bdriver/bpf/probe.o
+17 15:43:26.292088538 0 sysdig (5678) > switch next=0 pgft_maj=0 pgft_min=1252 vm_size=178628 vm_rss=11160 vm_swap=0
+18 15:43:26.295238906 3 <NA> (0) > switch next=9 pgft_maj=0 pgft_min=0 vm_size=0 vm_rss=0 vm_swap=0
+...
+```
+
+```
+gianluca@sid:~/build$ sudo SYSDIG_BPF_PROBE="driver/bpf/probe.o" ./userspace/sysdig/sysdig
+17 15:43:45.511666007 0 sysdig (5686) > switch next=0 pgft_maj=0 pgft_min=1252 vm_size=178628 vm_rss=11076 vm_swap=0
+18 15:43:45.514424330 3 <NA> (0) > switch next=9 pgft_maj=0 pgft_min=0 vm_size=0 vm_rss=0 vm_swap=0
+...
 ```
