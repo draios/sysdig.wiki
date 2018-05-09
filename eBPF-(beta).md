@@ -12,6 +12,7 @@ The requirements are:
 - Kernel with eBPF support enabled, in particular `CONFIG_BPF=y`, `CONFIG_BPF_JIT=y` and `CONFIG_BPF_SYSCALL=y`
 - Kernel headers must be installed and available (this might be again relaxed in the future)
 - If not using the sysdig container, a recent working Clang + LLVM setup (recommended version is >= 7, but older versions might work as well)
+- x86-64 target platform, no other platforms are supported at the moment
 
 ## Running sysdig + eBPF
 
