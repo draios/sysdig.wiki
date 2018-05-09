@@ -67,7 +67,7 @@ gianluca@sid:~$ sudo -E sysdig
 
 This compiles the eBPF probe for the currently running kernel, and puts it in `~/.sysdig/`, where the sysdig binary is later able to use it. sysdig can then be run from a normal shell where the `SYSDIG_BPF_PROBE` is defined.
 
-The `sysdig-probe-loader` script must manually be invoked after every kernel update, to make sure the eBPF probe is kept updated. sysdig will refuse to start with an eBPF probe compiled for a different kernel than the running one. This is much like the kernel module workflow, except that we can't effectively use dkms with eBPF. We might look into ways to leverage dkms for the eBPF probe, but there are future plans to work on a "generic" eBPF probe, which might make this work obsolete.
+The `sysdig-probe-loader` script must manually be invoked after every kernel update, to make sure the eBPF probe is kept updated. sysdig will refuse to start with an eBPF probe compiled for a different kernel than the running one.
 
 ### Development
 
