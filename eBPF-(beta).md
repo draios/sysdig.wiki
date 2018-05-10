@@ -71,7 +71,7 @@ The `sysdig-probe-loader` script must manually be invoked after every kernel upd
 
 ### Development
 
-The overall workflow from [here](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-from-the-Source-Code) is still largely applicable. The main difference is that to compile the eBPF probe you need to explicitly enable the `BUILD_BPF` option in cmake:
+The overall workflow from [here](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-from-the-Source-Code) is still largely applicable. `libelf-dev` is a new requirement. The main difference is that to compile the eBPF probe you need to explicitly enable the `BUILD_BPF` option in cmake:
 
 ```
 mkdir build
