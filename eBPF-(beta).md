@@ -49,25 +49,22 @@ root@sid:/# sysdig
 
 ### Native installation
 
-If installing sysdig through a traditional tarball/deb/rpm package, you need to manually setup the eBPF probe. This is done by setting the environment variable `SYSDIG_BPF_PROBE` (tip: it can be persisted in your shell initialization script) and then running the `sysdig-probe-loader` script:
+If installing sysdig through a traditional tarball/deb/rpm package, you need to have Clang + LLVM in your path. Then, you can either run sysdig using the `--bpf` or `-B` command line parameters, or set the environment variable `SYSDIG_BPF_PROBE` (tip: it can be persisted in your shell initialization script):
 
 ```
-gianluca@sid:~$ export SYSDIG_BPF_PROBE=""
-
-gianluca@sid:~$ sudo -E sysdig-probe-loader
+gianluca@sid:~$ sudo sysdig -B
 * Mounting debugfs
 Found kernel config at /boot/config-4.15.0-1006-gcp
 * Trying to compile BPF probe sysdig-probe-bpf (sysdig-probe-bpf-0.1.1dev-x86_64-4.15.0-1006-gcp-610846bd0fce75bc94cba8639ca7347b.o)
 * BPF probe located, it's now possible to start sysdig
 
-gianluca@sid:~$ sudo -E sysdig
 16 17:31:24.809317422 0 sysdig (18052) > switch next=0 pgft_maj=0 pgft_min=1039 vm_size=75220 vm_rss=9192 vm_swap=0 
 ...
 ```
 
-This compiles the eBPF probe for the currently running kernel, and puts it in `~/.sysdig/`, where the sysdig binary is later able to use it. sysdig can then be run from a normal shell where the `SYSDIG_BPF_PROBE` is defined.
+This compiles the eBPF probe for the currently running kernel by leveraging the sysdig-probe-loader script, and puts it in `~/.sysdig/`. 
 
-The `sysdig-probe-loader` script must manually be invoked after every kernel update, to make sure the eBPF probe is kept updated. sysdig will refuse to start with an eBPF probe compiled for a different kernel than the running one.
+The probe will be automatically recompiled after each sysdig or kernel update.
 
 ### Development
 
@@ -94,7 +91,7 @@ gianluca@sid:~/build$ file driver/bpf/probe.o
 driver/bpf/probe.o: ELF 64-bit LSB relocatable, *unknown arch 0xf7* version 1 (SYSV), with debug_info, not stripped
 ```
 
-The `probe.o` can then be passed to the just built sysdig using a combination of `-B` and `--bpf` command line switches, or the environment variable `SYSDIG_BPF_PROBE`. For example:
+The `probe.o` can then be passed to the just built sysdig using a combination of `-B` and `--bpf` command line parameters, or the environment variable `SYSDIG_BPF_PROBE`. For example:
 
 ```
 gianluca@sid:~/build$ sudo ./userspace/sysdig/sysdig --bpf=driver/bpf/probe.o
