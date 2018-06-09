@@ -6,6 +6,7 @@
 * GCC/G++ > 4.8 (Linux) or Clang (for OSX)
 * Linux kernel headers
 * CMake > 2.8.2
+* libelf1 headers (package libelf-dev on Debian, elfutils-libelf-devel on Red-Hat)
 * For Linux, the following kernel options must be enabled (usually they are, unless a custom built kernel is used):
  * `CONFIG_TRACEPOINTS`
  * `CONFIG_HAVE_SYSCALL_TRACEPOINTS`
