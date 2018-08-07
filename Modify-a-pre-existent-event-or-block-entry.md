@@ -26,7 +26,7 @@ The only allowed change is appending parameters to the enter/exit events (and pl
 
 ### Step1: Modify the event table
 
-Find the related `ppm_event_info` entry in [event_table.h](https://github.com/draios/sysdig/blob/master/driver/event_table.h) and append the new parameter info to the event's parameter list. Don't forget to bump the number of parameters as well in [ppm_events_public.h](https://github.com/draios/sysdig/blob/master/driver/ppm_events_public.h).
+Find the related `ppm_event_info` entry in [event_table.c](https://github.com/draios/sysdig/blob/master/driver/event_table.c) and append the new parameter info to the event's parameter list. Don't forget to bump the `nparams` field as well.
 
 ### Step2: Modify the filler
 If needed, add the parsing of the new parameter in the related driver ([ppm_fillers.c](https://github.com/draios/sysdig/blob/master/driver/ppm_fillers.c)) and bpf ([fillers.h](https://github.com/draios/sysdig/blob/master/bpf/fillers.h)) filler.
