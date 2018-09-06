@@ -60,3 +60,6 @@ As with events, this step is a little bit more tricky because the change need to
 Checking against the list entry size it's the way to verify if the new field is available: when reading an entry, the number of bytes read is accounted for while the fields are read, so the new field will be available based on how much space is left before reaching the list entry size.
 
 ### Step3: Done!
+
+## Example code
+An example of the steps above, that modifies both an event and a capture block entry, can be found on [#1189](https://github.com/draios/sysdig/pull/1189).
