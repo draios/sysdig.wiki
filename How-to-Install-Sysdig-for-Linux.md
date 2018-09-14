@@ -99,6 +99,19 @@ Or, on RHEL-like distributions:
 yum -y install kernel-devel-$(uname -r)
 ```
 
+Then install & start docker:
+
+```
+apt-get install docker
+systemctl start docker
+```
+
+Or, on RHEL-like distributions:
+```
+yum install docker
+systemctl start docker
+```
+
 sysdig can then be run with:
 
 ```
