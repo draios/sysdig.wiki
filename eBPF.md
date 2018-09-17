@@ -1,6 +1,6 @@
 ## Introduction
 
-Sysdig now supports the ability to run the fully featured system event capture engine using eBPF as instrumentation backend as opposed to the traditional kernel module. During the setup phase, an "eBPF probe" is compiled based on the currently running kernel. The eBPF probe is an ELF object that contains a series of eBPF programs that are loaded inside the kernel using the `bpf()` system call, and subsequently attached to relevant tracepoints, such as system call events, context switches, page faults, ...
+Sysdig now supports (in beta) the ability to run the fully featured system event capture engine using eBPF as instrumentation backend as opposed to the traditional kernel module. During the setup phase, an "eBPF probe" is compiled based on the currently running kernel. The eBPF probe is an ELF object that contains a series of eBPF programs that are loaded inside the kernel using the `bpf()` system call, and subsequently attached to relevant tracepoints, such as system call events, context switches, page faults, ...
 
 **Warning**: the feature is currently in beta, and the steps described below could change at any time.
 
