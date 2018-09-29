@@ -14,7 +14,7 @@
 **Installation Instructions**  
 1. Download the sysdig github repository to your local machine  
 2. From the command line, navigate to the sysdig repository on your local machine  
-3. Run the following commands:  
+3. Be connected to the internet (some downloading is required) and run the following commands:  
 
 ```
 mkdir build
