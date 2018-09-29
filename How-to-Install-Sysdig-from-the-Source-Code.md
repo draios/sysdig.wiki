@@ -24,6 +24,8 @@ make
 make install
 ```
 
+*Note: Sysdig's build can get confused with GNU make's parallel job option (-j). If you are getting build errors with a -j# option try again without it.*
+
 This will just install sysdig and chisels, the compiled kernel module (needed for live capture and built on Linux only) will stay in `build/driver/sysdig-probe.ko` (which can be manually loaded with `insmod`).
 If you want to install the driver in the current kernel modules directory, then use (as root):
 
