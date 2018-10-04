@@ -129,6 +129,7 @@ shows all the files that are opened by programs that are not cat. Filter fields 
 As a reference, here’s a list of the fields you can use (*Note: The list changes with every new release, so make sure to use the program for the most updated one*):
 
 ```
+
 ----------------------
 Field Class: fd
 
@@ -137,7 +138,7 @@ fd.type         type of FD. Can be 'file', 'directory', 'ipv4', 'ipv6', 'unix',
                  'pipe', 'event', 'signalfd', 'eventpoll', 'inotify' or 'signal
                 fd'.
 fd.typechar     type of FD as a single character. Can be 'f' for file, 4 for IP
-                v4 socket, 6 for IPv6 socket, 'u' for unix socket, p for pipe,
+                v4 socket, 6 for IPv6 socket, 'u' for unix socket, p for pipe, 
                 'e' for eventfd, 's' for signalfd, 'l' for eventpoll, 'i' for i
                 notify, 'o' for unknown.
 fd.name         FD full name. If the fd is a file, this field contains the full
@@ -145,7 +146,8 @@ fd.name         FD full name. If the fd is a file, this field contains the full
                  tuple.
 fd.directory    If the fd is a file, the directory that contains it.
 fd.filename     If the fd is a file, the filename without the path.
-fd.ip           matches the ip address (client or server) of the fd.
+fd.ip           (FILTER ONLY) matches the ip address (client or server) of the 
+                fd.
 fd.cip          client IP address.
 fd.sip          server IP address.
 fd.lip          local IP address.
@@ -159,7 +161,7 @@ fd.rport        for TCP/UDP FDs, the remote port.
 fd.l4proto      the IP protocol of a socket. Can be 'tcp', 'udp', 'icmp' or 'ra
                 w'.
 fd.sockfamily   the socket family for socket events. Can be 'ip' or 'unix'.
-fd.is_server    'true' if the process owning this FD is the server endpoint in
+fd.is_server    'true' if the process owning this FD is the server endpoint in 
                 the connection.
 fd.uid          a unique identifier for the FD, created by chaining the FD numb
                 er and the thread ID.
@@ -175,15 +177,20 @@ fd.cproto       for TCP/UDP FDs, the client protocol.
 fd.sproto       for TCP/UDP FDs, server protocol.
 fd.lproto       for TCP/UDP FDs, the local protocol.
 fd.rproto       for TCP/UDP FDs, the remote protocol.
-fd.net          matches the IP network (client or server) of the fd.
-fd.cnet         client IP network.
-fd.snet         server IP network.
-fd.lnet         local IP network.
-fd.rnet         remote IP network.
+fd.net          (FILTER ONLY) matches the IP network (client or server) of the 
+                fd.
+fd.cnet         (FILTER ONLY) matches the client IP network of the fd.
+fd.snet         (FILTER ONLY) matches the server IP network of the fd.
+fd.lnet         (FILTER ONLY) matches the local IP network of the fd.
+fd.rnet         (FILTER ONLY) matches the remote IP network of the fd.
 fd.connected    for TCP/UDP FDs, 'true' if the socket is connected.
-fd.name_changed True when an event changes the name of an fd used by this event.
-                This can occur in some cases such as udp connections where the
-                connection tuple changes.
+fd.name_changed True when an event changes the name of an fd used by this event
+                . This can occur in some cases such as udp connections where th
+                e connection tuple changes.
+fd.cip.name     Domain name associated with the client IP address.
+fd.sip.name     Domain name associated with the server IP address.
+fd.lip.name     Domain name associated with the local IP address.
+fd.rip.name     Domain name associated with the remote IP address.
 
 ----------------------
 Field Class: process
@@ -191,7 +198,7 @@ Field Class: process
 proc.pid        the id of the process generating the event.
 proc.exe        the first command line argument (usually the executable name or
                  a custom one).
-proc.name       the name (excluding the path) of the executable generating the
+proc.name       the name (excluding the path) of the executable generating the 
                 event.
 proc.args       the arguments passed on the command line when starting the proc
                 ess generating the event.
@@ -207,21 +214,21 @@ proc.nchilds    the number of child threads that the process generating the eve
 proc.ppid       the pid of the parent of the process generating the event.
 proc.pname      the name (excluding the path) of the parent of the process gene
                 rating the event.
-proc.pcmdline   the full command line (proc.name + proc.args) of the parent of
+proc.pcmdline   the full command line (proc.name + proc.args) of the parent of 
                 the process generating the event.
 proc.apid       the pid of one of the process ancestors. E.g. proc.apid[1] retu
                 rns the parent pid, proc.apid[2] returns the grandparent pid, a
                 nd so on. proc.apid[0] is the pid of the current process. proc.
-                apid without arguments can be used in filters only and matches
+                apid without arguments can be used in filters only and matches 
                 any of the process ancestors, e.g. proc.apid=1234.
-proc.aname      the name (excluding the path) of one of the process ancestors.
+proc.aname      the name (excluding the path) of one of the process ancestors. 
                 E.g. proc.aname[1] returns the parent name, proc.aname[2] retur
                 ns the grandparent name, and so on. proc.aname[0] is the name o
                 f the current process. proc.aname without arguments can be used
                  in filters only and matches any of the process ancestors, e.g.
                  proc.aname=bash.
 proc.loginshellid
-                the pid of the oldest shell among the ancestors of the current
+                the pid of the oldest shell among the ancestors of the current 
                 process, if there is one. This field can be used to separate di
                 fferent user sessions, and is useful in conjunction with chisel
                 s like spy_user.
@@ -268,6 +275,10 @@ proc.sname      the name of the current process's session leader. This is eithe
                  the same sid as the current process.
 proc.tty        The controlling terminal of the process. 0 for processes withou
                 t a terminal.
+proc.exepath    The full executable path of the process.
+proc.vpgid      the process group id of the process generating the event, as se
+                en from its current PID namespace.
+
 ----------------------
 Field Class: evt
 
@@ -283,12 +294,12 @@ evt.reltime     number of nanoseconds from the beginning of the capture.
 evt.reltime.s   number of seconds from the beginning of the capture.
 evt.reltime.ns  fractional part (in ns) of the time from the beginning of the c
                 apture.
-evt.latency     delta between an exit event and the correspondent enter event,
+evt.latency     delta between an exit event and the correspondent enter event, 
                 in nanoseconds.
 evt.latency.s   integer part of the event latency delta.
 evt.latency.ns  fractional part of the event latency delta.
 evt.latency.human
-                delta between an exit event and the correspondent enter event,
+                delta between an exit event and the correspondent enter event, 
                 as a human readable string (e.g. 10.3ms).
 evt.deltatime   delta between this event and the previous event, in nanoseconds
                 .
@@ -326,7 +337,7 @@ evt.info        for most events, this field returns the same value as evt.args.
 evt.buffer      the binary data buffer for events that have one, like read(), r
                 ecvfrom(), etc. Use this field in filters with 'contains' to se
                 arch into I/O data buffers.
-evt.buflen      the length of the binary data buffer for events that have one,
+evt.buflen      the length of the binary data buffer for events that have one, 
                 like read(), recvfrom(), etc.
 evt.res         event return value, as a string. If the event failed, the resul
                 t is an error code string (e.g. 'ENOENT'), otherwise the result
@@ -339,7 +350,7 @@ evt.is_io       'true' for events that read or write to FDs, like read(), send,
 evt.is_io_read  'true' for events that read from FDs, like read(), recv(), recv
                 from(), etc.
 evt.is_io_write 'true' for events that write to FDs, like write(), send(), etc.
-evt.io_dir      'r' for events that read from FDs, like read(); 'w' for events
+evt.io_dir      'r' for events that read from FDs, like read(); 'w' for events 
                 that write to FDs, like write().
 evt.is_wait     'true' for events that make the thread wait, e.g. sleep(), sele
                 ct(), poll().
@@ -376,7 +387,7 @@ evt.around      (FILTER ONLY) Accepts the event if it's around the specified ti
                 e returned by %evt.rawtime for the event and D is a delta in mi
                 lliseconds. For example, evt.around[1404996934793590564]=1000 w
                 ill return the events with timestamp with one second before the
-                 timestamp and one second after it, for a total of two seconds
+                 timestamp and one second after it, for a total of two seconds 
                 of capture.
 evt.abspath     Absolute path calculated from dirfd and name during syscalls li
                 ke renameat and symlinkat. Use 'evt.abspath.src' or 'evt.abspat
@@ -395,6 +406,8 @@ user.uid        user ID.
 user.name       user name.
 user.homedir    home directory of the user.
 user.shell      user's shell.
+user.loginuid   audit user id (auid).
+user.loginname  audit user name (auid).
 
 ----------------------
 Field Class: group
@@ -434,17 +447,17 @@ container.mount Information about a single mount, specified by number (e.g. con
                  The pathname can be a glob (container.mount[/usr/local/*]), in
                  which case the first matching mount will be returned. The info
                 rmation has the format <source>:<dest>:<mode>:<rdrw>:<propagati
-                on>. If there is no mount with the specified index or matching
+                on>. If there is no mount with the specified index or matching 
                 the provided source, returns the string "none" instead of a NUL
                 L value.
 container.mount.source
-                the mount source, specified by number (e.g. container.mount.des
-                t[0]) or mount destination (container.mount.source[/usr/local])
-                . The pathname can be a glob.
+                the mount source, specified by number (e.g. container.mount.sou
+                rce[0]) or mount destination (container.mount.source[/host/lib/
+                modules]). The pathname can be a glob.
 container.mount.dest
                 the mount destination, specified by number (e.g. container.moun
-                t.dest[0]) or mount source (container.mount.dest[/usr/local]).
-                The pathname can be a glob.
+                t.dest[0]) or mount source (container.mount.dest[/lib/modules])
+                . The pathname can be a glob.
 container.mount.mode
                 the mount mode, specified by number (e.g. container.mount.mode[
                 0]) or mount source (container.mount.mode[/usr/local]). The pat
@@ -457,6 +470,13 @@ container.mount.propagation
                 the mount propagation value, specified by number (e.g. containe
                 r.mount.propagation[0]) or mount source (container.mount.propag
                 ation[/usr/local]). The pathname can be a glob.
+container.image.repository
+                the container image repository (e.g. sysdig/sysdig).
+container.image.tag
+                the container image tag (e.g. stable, latest).
+container.image.digest
+                the container image registry digest (e.g. sha256:d977378f890d44
+                5c15e51795296e4e5062f109ce6da83e0a355fc4ad8699d27).
 
 ----------------------
 Field Class: fdlist
@@ -493,7 +513,7 @@ k8s.svc.name    Kubernetes service name (can return more than one value, concat
                 enated).
 k8s.svc.id      Kubernetes service id (can return more than one value, concaten
                 ated).
-k8s.svc.label   Kubernetes service label. E.g. 'k8s.svc.label.foo' (can return
+k8s.svc.label   Kubernetes service label. E.g. 'k8s.svc.label.foo' (can return 
                 more than one value, concatenated).
 k8s.svc.labels  Kubernetes service comma-separated key/value labels. E.g. 'foo1
                 :bar1,foo2:bar2'.
@@ -548,7 +568,7 @@ marathon.group.id
 Field Class: span
 
 span.id         ID of the span. This is a unique identifier that is used to mat
-                ch the enter and exit tracer events for this span. It can also
+                ch the enter and exit tracer events for this span. It can also 
                 be used to match different spans belonging to a trace.
 span.time       time of the span's enter tracer as a human readable string that
                  includes the nanosecond part.
@@ -599,20 +619,20 @@ evtin.span.tag  accepts all the events that are between the enter and exit trac
                 me thread that generated the tracers. See the description of sp
                 an.tag for information about the syntax accepted by this field.
 evtin.span.args accepts all the events that are between the enter and exit trac
-                ers of the spans with the given arguments and are generated by
+                ers of the spans with the given arguments and are generated by 
                 the same thread that generated the tracers.
 evtin.span.arg  accepts all the events that are between the enter and exit trac
                 ers of the spans with the given argument and are generated by t
-                he same thread that generated the tracers. See the description
+                he same thread that generated the tracers. See the description 
                 of span.arg for information about the syntax accepted by this f
                 ield.
 evtin.span.p.id same as evtin.span.id, but also accepts events generated by oth
                 er threads in the same process that produced the span.
 evtin.span.p.ntags
-                same as evtin.span.ntags, but also accepts events generated by
+                same as evtin.span.ntags, but also accepts events generated by 
                 other threads in the same process that produced the span.
 evtin.span.p.nargs
-                same as evtin.span.nargs, but also accepts events generated by
+                same as evtin.span.nargs, but also accepts events generated by 
                 other threads in the same process that produced the span.
 evtin.span.p.tags
                 same as evtin.span.tags, but also accepts events generated by o
@@ -660,33 +680,34 @@ evtin.span.s.arg
                  script that produced the span, i.e. by the processes whose par
                 ent PID is the same as the one of the process generating the sp
                 an.
-evtin.span.m.id same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+evtin.span.m.id same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
 evtin.span.m.ntags
-                same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+                same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
 evtin.span.m.nargs
-                same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+                same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
 evtin.span.m.tags
-                same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+                same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
 evtin.span.m.tag
-                same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+                same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
 evtin.span.m.args
-                same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+                same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
 evtin.span.m.arg
-                same as evtin.span.id, but accepts all the events generated on
-                the machine during the span, including other threads and other
+                same as evtin.span.id, but accepts all the events generated on 
+                the machine during the span, including other threads and other 
                 processes.
+
 ```
 
 As you can see, enough to do plenty of creative digging. For example, thanks to the fact that sysdig resolves file descriptors, you can do stuff like this:
