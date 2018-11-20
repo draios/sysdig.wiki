@@ -1,4 +1,6 @@
-**NOTE**: Run all commands as root or with sudo. See bottom of the page for instructions on how to use sysdig as non-root after installation.
+**NOTE**: The below instructions are for the open source Sysdig tool for system call capturing and performance analysis. To install the [commercial Sysdig agent](https://sysdig.com/platform/), please refer to the [agent install guide](https://sysdigdocs.atlassian.net/wiki/spaces/Platform/pages/190775522/Agent+Installation).
+
+**NOTE #2**: Run all commands as root or with sudo. See bottom of the page for instructions on how to use sysdig as non-root after installation.
 
 ## Table of Contents
 * [Automatic Installation](#user-content-automatic-installation)
