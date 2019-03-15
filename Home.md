@@ -66,7 +66,7 @@ Sysdig Documentation Wiki
 * [List of sysdig releases](https://github.com/draios/sysdig/releases)
 
 #### Integrations
-* [Ansible](https://galaxy.ansible.com/list#/roles/692)
+* [Ansible](https://galaxy.ansible.com/jebovic/sysdig)
 * [Puppet](https://forge.puppetlabs.com/garethr/sysdig) ([source](https://github.com/garethr/garethr-sysdig))
 * [Logstash config to parse sysdig output and ship it to ElasticSearch](https://gist.github.com/jordansissel/5f260954e95085294096)
 
