@@ -41,7 +41,7 @@ curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sud
 1) Trust the Draios GPG key, configure the apt repository, and update the package list
 ```
 curl -s https://s3.amazonaws.com/download.draios.com/DRAIOS-GPG-KEY.public | sudo apt-key add -  
-curl -s -o /etc/apt/sources.list.d/draios.list https://s3.amazonaws.com/download.draios.com/stable/deb/draios.list  
+sudo curl -s -o /etc/apt/sources.list.d/draios.list https://s3.amazonaws.com/download.draios.com/stable/deb/draios.list  
 sudo apt-get update
 ```
 2) Install kernel headers
