@@ -10,6 +10,7 @@
 * For Linux, the following kernel options must be enabled (usually they are, unless a custom built kernel is used):
  * `CONFIG_TRACEPOINTS`
  * `CONFIG_HAVE_SYSCALL_TRACEPOINTS`
+> The single-line apt-get you're probably looking for is `$ sudo apt install -y cmake libelf-dev linux-headers`
 
 **Installation Instructions**  
 1. Download the sysdig github repository to your local machine  
