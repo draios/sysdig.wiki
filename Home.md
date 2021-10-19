@@ -1,4 +1,4 @@
-# Welcome to the **sysdig** wiki!!
+# Welcome to the **sysdig** wiki!
 On this wiki, you can find information about sysdig, csysdig, and their APIs. If this is your first time hearing about sysdig, we recommend you [start with the website](http://www.sysdig.org).  
 
 **Support / Join the Community**
@@ -65,7 +65,7 @@ Sysdig Documentation Wiki
 #### Releases
 * [List of sysdig releases](https://github.com/draios/sysdig/releases)
 
-#### Integrationss
+#### Integrations
 * [Ansible](https://galaxy.ansible.com/jebovic/sysdig)
 * [Puppet](https://forge.puppetlabs.com/garethr/sysdig) ([source](https://github.com/garethr/garethr-sysdig))
 * [Logstash config to parse sysdig output and ship it to ElasticSearch](https://gist.github.com/jordansissel/5f260954e95085294096)
