@@ -31,7 +31,7 @@ To install sysdig automatically in one step, simply run the following command. T
 **Warning**: The installation script will _only_ install the sysdig package from the Draios APT/YUM repository after verifying all the requirements. For step-by-step manual installation, see the guide below. To install sysdig from the source code, see the instructions [here](How to Install sysdig from the Source Code).
 
 ```
-curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sudo bash
+curl -s https://download.sysdig.com/stable/install-sysdig | sudo bash
 ```
 
 ## Manual Installation
@@ -40,7 +40,7 @@ curl -s https://s3.amazonaws.com/download.draios.com/stable/install-sysdig | sud
 
 1) Trust the Draios GPG key, configure the apt repository, and update the package list
 ```
-curl -s https://s3.amazonaws.com/download.draios.com/DRAIOS-GPG-KEY.public | sudo apt-key add -  
+curl -s https://download.sysdig.com/download.draios.com/DRAIOS-GPG-KEY.public | sudo apt-key add -  
 sudo curl -s -o /etc/apt/sources.list.d/draios.list https://s3.amazonaws.com/download.draios.com/stable/deb/draios.list  
 sudo apt-get update
 ```
@@ -60,7 +60,7 @@ sudo apt-get -y install sysdig
 
 1) Trust the Draios GPG key, configure the yum repository
 ```
-rpm --import https://s3.amazonaws.com/download.draios.com/DRAIOS-GPG-KEY.public  
+rpm --import https://download.sysdig.com/download.draios.com/DRAIOS-GPG-KEY.public  
 curl -s -o /etc/yum.repos.d/draios.repo https://s3.amazonaws.com/download.draios.com/stable/rpm/draios.repo
 ```
 
