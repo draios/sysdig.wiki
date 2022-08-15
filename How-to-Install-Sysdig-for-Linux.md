@@ -61,7 +61,7 @@ sudo apt-get -y install sysdig
 1) Trust the Draios GPG key, configure the yum repository
 ```
 rpm --import https://download.sysdig.com/DRAIOS-GPG-KEY.public  
-curl -s -o /etc/yum.repos.d/draios.repo https://s3.amazonaws.com/download.draios.com/stable/rpm/draios.repo
+curl -s -o /etc/yum.repos.d/draios.repo https://download.sysdig.com/stable/rpm/draios.repo
 ```
 
 2) Install the EPEL repository
