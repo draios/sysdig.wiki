@@ -28,7 +28,7 @@ The following distributions are supported:
 ## Automatic Installation  
 To install sysdig automatically in one step, simply run the following command. This is the recommended installation method.
 
-**Warning**: The installation script will _only_ install the sysdig package from the Draios APT/YUM repository after verifying all the requirements. For step-by-step manual installation, see the guide below. To install sysdig from the source code, see the instructions [here](How to Install sysdig from the Source Code).
+**Warning**: The installation script will _only_ install the sysdig package from the Draios APT/YUM repository after verifying all the requirements. For step-by-step manual installation, see the guide below. To install sysdig from the source code, see the instructions [How to Install Sysdig from the Source Code](https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-from-the-Source-Code).
 
 ```
 curl -s https://download.sysdig.com/stable/install-sysdig | sudo bash
