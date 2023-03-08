@@ -11,7 +11,9 @@
 * For Linux, the following kernel options must be enabled (usually they are, unless a custom built kernel is used):
  * `CONFIG_TRACEPOINTS`
  * `CONFIG_HAVE_SYSCALL_TRACEPOINTS`
-> The single-line apt-get you're probably looking for is `$ sudo apt install -y g++ linux-headers cmake libelf-dev pkg-config`
+* For Linux, the following kernel option must be enabled to use the modern bpf driver:
+ * `CONFIG_DEBUG_INFO_BTF`
+> The single-line apt-get you're probably looking for is `$ sudo apt install -y g++ linux-headers cmake libelf-dev pkg-config clang`
 
 **Installation Instructions**  
 1. Download the sysdig github repository to your local machine  
@@ -19,16 +21,20 @@
 3. Be connected to the internet (some downloading is required) and run the following commands:  
 
 ```
+mkdir build-skeleton
+cd build-skeleton
+cmake -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=ON ..
+cd ..
 mkdir build
 cd build
-cmake ..
+cmake -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=ON -DMODERN_BPF_SKEL_DIR=../skeleton-build/skel_dir ..
 make
 make install
 ```
 
 *Note: Sysdig's build can get confused with GNU make's parallel job option (-j). If you are getting build errors with a -j# option try again without it.*
 
-This will just install sysdig and chisels, the compiled kernel module (needed for live capture and built on Linux only) will stay in `build/driver/sysdig-probe.ko` (which can be manually loaded with `insmod`).
+This will just install sysdig and chisels, the compiled kernel module (needed for live capture and built on Linux only) will stay in `build/driver/scap.ko` (which can be manually loaded with `insmod`).
 If you want to install the driver in the current kernel modules directory, then use (as root):
 
 ```
@@ -42,87 +48,50 @@ make install_driver
 3. Run the following commands to build, **but do not install**:  
 
 ```
+mkdir build-skeleton
+cd build-skeleton
+cmake -DUSE_BUNDLED_DEPS=ON -DBUILD_FALCO_MODERN_BPF=ON -DCREATE_TEST_TARGETS=Off ..
+cd ..
 mkdir build
 cd build
-cmake ..
+cmake -DUSE_BUNDLED_DEPS=ON -DBUILD_SYSDIG_MODERN_BPF=ON -DMODERN_BPF_SKEL_DIR=../skeleton-build/skel_dir ..
 make
 ```
 * Run sysdig from the following path as root {gitpath}/sysdig/build/userspace/sysdig
 
 **Development Kernel Module install/help**
-* sysdig-probe.ko is located in {gitpath}/sysdig/driver
+* scap.ko is located in {gitpath}/sysdig/driver
 ```
 # Check if the sysdig module is loaded
-lsmod | grep sysdig
+lsmod | grep scap
 
 # Remove the sysdig kernel module
-rmmod sysdig_probe
+rmmod scap
 
 # Load the sysdig module
-insmod sysdig-probe.ko
+insmod scap.ko
 ```
 
-**Build options**
+**CMake Build options**
 
-To manually specify the installation target directory, use:
+| Variable                        | Example          | Explaination                                                                                |
+|---                              |---               |------------                                                                                 |
+| `CMAKE_INSTALL_PREFIX`          | /my/prefix       | Installation target directory                                                               |
+| `BUILD_DRIVER`                  | OFF              | Enable/disable kernel module compilation (needed for live capture)                          |
+| `USE_BUNDLED_LUAJIT`            | OFF              | Use the system LuaJIT (OFF) or the default bundled statically built and linked one (ON)     |
+| `LUAJIT_PREFIX`                 | /opt/superluajit | Specify LuaJIT path                                                                         |
+| `USE_BUNDLED_JSONCPP`           | OFF              | Use the system JsonCpp (OFF) or the default bundled statically built and linked one (ON)    |
+| `JSONCPP_PREFIX`                | /opt/superjson   | Specify JsonCpp path                                                                        |
+| `USE_BUNDLED_ZLIB`              | OFF              | Use the system Zlib (OFF) or the default bundled statically built and linked one (ON)       |
+| `ZLIB_PREFIX`                   | /opt/superzlib   | Specify Zlib path                                                                           |
+| `USE_BUNDLED_NCURSES`           | OFF              | Use the system ncurses (OFF) or the default bundled statically built and linked one (ON)    |
+| `CMAKE_BUILD_TYPE`              | Debug            | If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues |
+| `BUILD_SYSDIG_MODERN_BPF`       | ON               | Enable/disable the modern bpf driver                                                        |
+| `CMAKE_VERBOSE_MAKEFILE`        | ON               | Enable/disable Verbose Makefile                                                             |
+| `USE_BUNDLED_DEPS`              | ON               | Use the system libraries (OFF) or the default bundled statically built and linked ones (ON) |
+| `FALCOSECURITY_LIBS_SOURCE_DIR` | /src/superlibs   | Specify libs source code path                                                               |
 
-```
-cmake -DCMAKE_INSTALL_PREFIX=/my/prefix ..
-```
 
-By default the `make` target will compile the kernel module as well. If you prefer to not do that (e.g. you're not interested in the live capture feature or you are making a package), then you can do:
-
-```
-cmake -DBUILD_DRIVER=OFF
-```
-
-By default the bundled version of LuaJIT will be built and linked statically. If you prefer to use the system one, then you can do:
-
-```
-cmake -DUSE_BUNDLED_LUAJIT=OFF ..
-```
-
-Or, if LuaJIT is installed in a non-standard path:
-
-```
-cmake -DUSE_BUNDLED_LUAJIT=OFF -DLUAJIT_PREFIX=/opt/superluajit ..
-```
-
-By default the bundled version of JsonCpp will be built and linked statically. If you prefer to use the system one, then you can do:
-
-```
-cmake -DUSE_BUNDLED_JSONCPP=OFF ..
-```
-
-Or, if JsonCpp is installed in a non-standard path:
-
-```
-cmake -DUSE_BUNDLED_JSONCPP=OFF -DJSONCPP_PREFIX=/opt/superjson ..
-```
-
-By default the bundled version of zlib will be built and linked statically. If you prefer to use the system one, then you can do:
-
-```
-cmake -DUSE_BUNDLED_ZLIB=OFF ..
-```
-
-Or, if zlib is installed in a non-standard path:
-
-```
-cmake -DUSE_BUNDLED_ZLIB=OFF -DZLIB_PREFIX=/opt/superzlib ..
-```
-
-By default the bundled version of ncurses will be built and linked statically. If you prefer to use the system one, then you can do:
-
-```
-cmake -DUSE_BUNDLED_NCURSES=OFF ..
-```
-
-If you plan on making changes to the sysdig code, it can be handy to compile everything in debug mode, so that assertions are enabled and can save you some time troubleshooting issues:
-
-```
-cmake -DCMAKE_BUILD_TYPE=Debug ..
-```
 ## Vagrant
 
 This basic Vagrantfile will instantiate an Ubuntu 13.10 build environment, populating it with all necessary software requirements:
@@ -132,13 +101,12 @@ This basic Vagrantfile will instantiate an Ubuntu 13.10 build environment, popul
 
 Vagrant.configure(2) do |config|
 
-  config.vm.box = "utopic64"
+  config.vm.box = "ubuntu/jammy64"
   #The following url might be different as the current version of ubuntu changes
-  config.vm.box_url = "https://cloud-images.ubuntu.com/vagrant/trusty/current/trusty-server-cloudimg-amd64-vagrant-disk1.box"
 
   config.vm.provision "shell", inline: <<-SHELL
     sudo apt-get update
-    sudo apt-get -y install linux-headers-$(uname -r) cmake g++ git
+    sudo apt-get -y install linux-headers-$(uname -r) cmake g++ git clang
   SHELL
 end
 ```
