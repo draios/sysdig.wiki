@@ -28,7 +28,7 @@ make install
 
 *Note: Sysdig's build can get confused with GNU make's parallel job option (-j). If you are getting build errors with a -j# option try again without it.*
 
-This will just install sysdig and chisels, the compiled kernel module (needed for live capture and built on Linux only) will stay in `build/driver/sysdig-probe.ko` (which can be manually loaded with `insmod`).
+This will just install sysdig and chisels, the compiled kernel module (needed for live capture and built on Linux only) will stay in `build/driver/scap.ko` (which can be manually loaded with `insmod`).
 If you want to install the driver in the current kernel modules directory, then use (as root):
 
 ```
@@ -50,16 +50,17 @@ make
 * Run sysdig from the following path as root {gitpath}/sysdig/build/userspace/sysdig
 
 **Development Kernel Module install/help**
-* sysdig-probe.ko is located in {gitpath}/sysdig/driver
+
+* scap.ko is located in {gitpath}/sysdig/driver
 ```
-# Check if the sysdig module is loaded
-lsmod | grep sysdig
+# Check if the sysdig kernel module is loaded
+lsmod | grep scap
 
 # Remove the sysdig kernel module
-rmmod sysdig_probe
+rmmod scap
 
-# Load the sysdig module
-insmod sysdig-probe.ko
+# Load the sysdig kernel module
+insmod scap.ko
 ```
 
 **Build options**
